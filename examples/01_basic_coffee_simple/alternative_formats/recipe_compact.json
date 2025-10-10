@@ -1,0 +1,78 @@
+{
+  "MasterRecipe": {
+    "ID": "COFFEE_BASIC_001",
+    "Description": "Basic Coffee Making Recipe - Minimal Complexity Example",
+    "Formula": {
+      "Parameter": [
+        {
+          "ID": "COFFEE_GROUNDS",
+          "Description": "Ground coffee beans",
+          "ParameterType": "Material",
+          "Value": {
+            "QuantityString": "2",
+            "UnitOfMeasure": "tablespoons"
+          }
+        },
+        {
+          "ID": "WATER",
+          "Description": "Hot water",
+          "ParameterType": "Material",
+          "Value": {
+            "QuantityString": "8",
+            "UnitOfMeasure": "ounces"
+          }
+        },
+        {
+          "ID": "BREW_TEMP",
+          "Description": "Water temperature",
+          "ParameterType": "ProcessParameter",
+          "Value": {
+            "QuantityString": "200",
+            "UnitOfMeasure": "F"
+          }
+        }
+      ]
+    },
+    "ProcedureLogic": {
+      "Step": [
+        {
+          "ID": "HEAT_WATER",
+          "Name": "Heat Water",
+          "EquipmentRequirement": "KETTLE_001"
+        },
+        {
+          "ID": "ADD_GROUNDS",
+          "Name": "Add Coffee Grounds",
+          "EquipmentRequirement": "COFFEE_MAKER_001"
+        },
+        {
+          "ID": "POUR_WATER",
+          "Name": "Pour Hot Water",
+          "EquipmentRequirement": "COFFEE_MAKER_001"
+        },
+        {
+          "ID": "BREW",
+          "Name": "Brew Coffee",
+          "EquipmentRequirement": "COFFEE_MAKER_001"
+        }
+      ],
+      "Transition": [
+        {
+          "ID": "HEAT_TO_GROUNDS",
+          "FromID": "HEAT_WATER",
+          "ToID": "ADD_GROUNDS"
+        },
+        {
+          "ID": "GROUNDS_TO_POUR",
+          "FromID": "ADD_GROUNDS",
+          "ToID": "POUR_WATER"
+        },
+        {
+          "ID": "POUR_TO_BREW",
+          "FromID": "POUR_WATER",
+          "ToID": "BREW"
+        }
+      ]
+    }
+  }
+}

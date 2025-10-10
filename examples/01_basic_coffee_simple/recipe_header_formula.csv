@@ -1,0 +1,5 @@
+Section,MasterRecipe.ID,Description,Parameter.ID,Parameter.Description,Parameter.Type,Parameter.QuantityString,Parameter.UnitOfMeasure
+Header,COFFEE_BASIC_001,Basic Coffee Making Recipe - Minimal Complexity Example,,,,,
+Formula.Parameter,COFFEE_BASIC_001,Basic Coffee Making Recipe - Minimal Complexity Example,COFFEE_GROUNDS,Ground coffee beans,Material,2,tablespoons
+Formula.Parameter,COFFEE_BASIC_001,Basic Coffee Making Recipe - Minimal Complexity Example,WATER,Hot water,Material,8,ounces
+Formula.Parameter,COFFEE_BASIC_001,Basic Coffee Making Recipe - Minimal Complexity Example,BREW_TEMP,Water temperature,ProcessParameter,200,F

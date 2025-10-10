@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B2MML Recipe Analysis: 1</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.5em;
+        }
+
+        .header .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+            margin: 0;
+        }
+
+        .meta-info {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .meta-item {
+            padding: 10px;
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            border-radius: 4px;
+        }
+
+        .meta-item strong {
+            display: block;
+            color: #495057;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+
+        .meta-item span {
+            font-size: 1.1em;
+            color: #212529;
+        }
+
+        .nav-section {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .nav-links a {
+            color: #667eea;
+            text-decoration: none;
+            padding: 8px 16px;
+            border: 1px solid #667eea;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .table-section {
+            background: white;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .table-section h3 {
+            margin: 0;
+            padding: 20px 25px 10px 25px;
+            color: #2c3e50;
+            font-size: 1.4em;
+            border-bottom: 2px solid #ecf0f1;
+        }
+
+        .table-summary {
+            padding: 0 25px 15px 25px;
+            margin: 0;
+            color: #6c757d;
+            font-size: 0.9em;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            padding: 0 25px 25px 25px;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9em;
+        }
+
+        .data-table th {
+            background: #34495e;
+            color: white;
+            padding: 12px 8px;
+            text-align: left;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .data-table td {
+            padding: 8px;
+            border-bottom: 1px solid #ecf0f1;
+            vertical-align: top;
+        }
+
+        .data-table tr.even {
+            background: #f8f9fa;
+        }
+
+        .data-table tr:hover {
+            background: #e3f2fd;
+        }
+
+        .no-data {
+            text-align: center;
+            color: #6c757d;
+            font-style: italic;
+            padding: 20px;
+        }
+
+        .schema-insights {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .schema-insights h2 {
+            color: #2c3e50;
+            margin-top: 0;
+        }
+
+        .insight-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .insight-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 4px solid #28a745;
+        }
+
+        .insight-card h4 {
+            margin: 0 0 10px 0;
+            color: #495057;
+        }
+
+        .insight-card p {
+            margin: 0;
+            color: #6c757d;
+            font-size: 0.9em;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #6c757d;
+            font-size: 0.9em;
+            border-top: 1px solid #ecf0f1;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .nav-links {
+                flex-direction: column;
+            }
+
+            .meta-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>B2MML Recipe Analysis</h1>
+        <p class="subtitle">Database Schema Development Example: cough_syrup_batchml</p>
+    </div>
+
+    <div class="meta-info">
+        <h2>Analysis Overview</h2>
+        <div class="meta-grid">
+            <div class="meta-item">
+                <strong>Recipe ID</strong>
+                <span>1</span>
+            </div>
+            <div class="meta-item">
+                <strong>Source XML</strong>
+                <span>cough syrup pmw.xml</span>
+            </div>
+            <div class="meta-item">
+                <strong>Generated</strong>
+                <span>2025-10-09 20:38:26</span>
+            </div>
+            <div class="meta-item">
+                <strong>Tool Version</strong>
+                <span>b2mml_recipe_to_tables_nested.py</span>
+            </div>
+            <div class="meta-item">
+                <strong>Header Rows</strong>
+                <span>1</span>
+            </div>
+            <div class="meta-item">
+                <strong>Elements</strong>
+                <span>81</span>
+            </div>
+            <div class="meta-item">
+                <strong>Process Steps</strong>
+                <span>80</span>
+            </div>
+            <div class="meta-item">
+                <strong>Transitions</strong>
+                <span>58</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="nav-section">
+        <h3>Quick Navigation</h3>
+        <div class="nav-links">
+            <a href="#header">Header & Formula</a>
+            <a href="#elements">Recipe Elements</a>
+            <a href="#steps">Process Steps</a>
+            <a href="#transitions">Transitions</a>
+            <a href="#insights">Schema Insights</a>
+        </div>
+    </div>
+
+    
+    <div class="table-section">
+        <h3 id="header">Header & Formula</h3>
+        <p class="table-summary">Rows: 1 | Columns: 8</p>
+        <div class="table-container">
+            <table class="data-table">
+                <thead>
+                    <tr><th>Section</th><th>MasterRecipe.ID</th><th>Description</th><th>Parameter.ID</th><th>Parameter.Description</th><th>Parameter.Type</th><th>Parameter.QuantityString</th><th>Parameter.UnitOfMeasure</th></tr>
+                </thead>
+                <tbody>
+        <tr class="even"><td>Header</td><td>1</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    
+    <div class="table-section">
+        <h3 id="elements">Recipe Elements Catalog (Hierarchical)</h3>
+        <p class="table-summary">Rows: 81 | Columns: 5</p>
+        <div class="table-container">
+            <table class="data-table">
+                <thead>
+                    <tr><th>recipe_path</th><th>level</th><th>RecipeElement.ID</th><th>RecipeElement.Name</th><th>RecipeElement.Description</th></tr>
+                </thead>
+                <tbody>
+        <tr class="even"><td>1</td><td>0</td><td>1</td><td>MasterRecipeRoot</td><td></td></tr>
+        <tr class="odd"><td>1/1202243312359-C3</td><td>1</td><td>1202243312359-C3</td><td></td><td></td></tr>
+        <tr class="even"><td>1/1202243309812-C1</td><td>1</td><td>1202243309812-C1</td><td></td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f</td><td>1</td><td>1204071096890-C2f</td><td></td><td>Cough Syrup</td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071130828-C31</td><td>2</td><td>1204071130828-C31</td><td></td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071133109-C33</td><td>2</td><td>1204071133109-C33</td><td></td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35</td><td>2</td><td>1204071143625-C35</td><td></td><td>Make Suspension</td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C89</td><td>3</td><td>1204071208453-C89</td><td></td><td>Hold Slurry</td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C89/1204075353125-Cb4</td><td>4</td><td>1204075353125-Cb4</td><td></td><td>Hold Slurry</td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C89/1204075355546-Cb6</td><td>4</td><td>1204075355546-Cb6</td><td></td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C89/1204075373265-Cbd</td><td>4</td><td>1204075373265-Cbd</td><td></td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C88</td><td>3</td><td>1204071208453-C88</td><td></td><td>Mix Slurry 2</td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C88/1206462727812-Cce</td><td>4</td><td>1206462727812-Cce</td><td></td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C88/1206462727812-Ccf</td><td>4</td><td>1206462727812-Ccf</td><td></td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C88/1206462727812-Cd0</td><td>4</td><td>1206462727812-Cd0</td><td></td><td>Mix Slurry A2</td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C88/1206462727812-Cd1</td><td>4</td><td>1206462727812-Cd1</td><td></td><td>Slurry Utility</td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C88/1206462727812-Cd2</td><td>4</td><td>1206462727812-Cd2</td><td></td><td>Partial WIP Confirmation</td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C88/1206462727812-Cd3</td><td>4</td><td>1206462727812-Cd3</td><td></td><td>Mark / Label WIP</td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C87</td><td>3</td><td>1204071208453-C87</td><td></td><td>Blend Slurry</td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C87/1206462777125-Cfa</td><td>4</td><td>1206462777125-Cfa</td><td></td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C87/1206462777140-Cfb</td><td>4</td><td>1206462777140-Cfb</td><td></td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C87/1206462777140-Cfd</td><td>4</td><td>1206462777140-Cfd</td><td></td><td>Blend Slurry</td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C87/1206462777140-Cfe</td><td>4</td><td>1206462777140-Cfe</td><td></td><td>Partial WIP Confirmation</td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C87/1206462777140-Cff</td><td>4</td><td>1206462777140-Cff</td><td></td><td>Mark / Label WIP</td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C86</td><td>3</td><td>1204071208453-C86</td><td></td><td>Mix Slurry 1</td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C86/1206460567734-C17</td><td>4</td><td>1206460567734-C17</td><td></td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C86/1206460571531-C19</td><td>4</td><td>1206460571531-C19</td><td></td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C86/1206460577906-C1b</td><td>4</td><td>1206460577906-C1b</td><td></td><td>Mix Slurry A1</td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C86/1206460581531-C1e</td><td>4</td><td>1206460581531-C1e</td><td></td><td>Slurry Utility</td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C86/1206460630984-C21</td><td>4</td><td>1206460630984-C21</td><td></td><td>Partial WIP Confirmation</td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C86/1206460665656-C24</td><td>4</td><td>1206460665656-C24</td><td></td><td>Mark / Label WIP</td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C85</td><td>3</td><td>1204071208453-C85</td><td></td><td>Setup Make</td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C85/1206462570546-Cae</td><td>4</td><td>1206462570546-Cae</td><td></td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C85/1206462570546-Caf</td><td>4</td><td>1206462570546-Caf</td><td></td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C85/1206462570546-Cb0</td><td>4</td><td>1206462570546-Cb0</td><td></td><td>Setup Processing Area</td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C85/1206462570546-Cb1</td><td>4</td><td>1206462570546-Cb1</td><td></td><td>Setup Slurry A1</td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C85/1206462570546-Cb2</td><td>4</td><td>1206462570546-Cb2</td><td></td><td>Setup Slurry A2</td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C84</td><td>3</td><td>1204071208453-C84</td><td></td><td>Qualify Make</td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C84/1206462084562-C94</td><td>4</td><td>1206462084562-C94</td><td></td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C84/1206462219515-C96</td><td>4</td><td>1206462219515-C96</td><td></td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C84/1206462250468-C98</td><td>4</td><td>1206462250468-C98</td><td></td><td>Qualify Operator</td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C84/1206462253125-C9b</td><td>4</td><td>1206462253125-C9b</td><td></td><td>Stage Materials</td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C84/1206462256250-C9e</td><td>4</td><td>1206462256250-C9e</td><td></td><td>Check-in Equipment</td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C83</td><td>3</td><td>1204071208453-C83</td><td></td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C82</td><td>3</td><td>1204071208453-C82</td><td></td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35/1206463047312-C126</td><td>3</td><td>1206463047312-C126</td><td></td><td>Close Slurry</td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35/1206463047312-C126/1206463204218-C12c</td><td>4</td><td>1206463204218-C12c</td><td></td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35/1206463047312-C126/1206463204218-C12d</td><td>4</td><td>1206463204218-C12d</td><td></td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35/1206463047312-C126/1206463204218-C12e</td><td>4</td><td>1206463204218-C12e</td><td></td><td>Slurry Close</td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35/1206463047312-C126/1206463204218-C12f</td><td>4</td><td>1206463204218-C12f</td><td></td><td>Create WIP</td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35/1206463047312-C126/1206463204234-C130</td><td>4</td><td>1206463204234-C130</td><td></td><td>Mark and Label WIP</td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071146625-C37</td><td>2</td><td>1204071146625-C37</td><td></td><td>Package Suspension</td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071146625-C37/1204071184109-C3c</td><td>3</td><td>1204071184109-C3c</td><td></td><td>Close Pack</td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071146625-C37/1204071184109-C3c/1206464324625-C1c9</td><td>4</td><td>1206464324625-C1c9</td><td></td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071146625-C37/1204071184109-C3c/1206464324625-C1ca</td><td>4</td><td>1206464324625-C1ca</td><td></td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071146625-C37/1204071184109-C3c/1206464324625-C1cb</td><td>4</td><td>1206464324625-C1cb</td><td></td><td>Pack Close</td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071146625-C37/1204071184109-C3c/1206464324625-C1cc</td><td>4</td><td>1206464324625-C1cc</td><td></td><td>Final Confirmation</td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071146625-C37/1204071184109-C3c/1206464324625-C1cd</td><td>4</td><td>1206464324625-C1cd</td><td></td><td>Mark and Label FG</td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071146625-C37/1204071184093-C3b</td><td>3</td><td>1204071184093-C3b</td><td></td><td>Pack Operation</td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071146625-C37/1204071184093-C3b/1206464043796-C1a3</td><td>4</td><td>1206464043796-C1a3</td><td></td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071146625-C37/1204071184093-C3b/1206464043796-C1a4</td><td>4</td><td>1206464043796-C1a4</td><td></td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071146625-C37/1204071184093-C3b/1206464043796-C1a5</td><td>4</td><td>1206464043796-C1a5</td><td></td><td>Package</td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071146625-C37/1204071184093-C3b/1206464043796-C1a6</td><td>4</td><td>1206464043796-C1a6</td><td></td><td>FG Confirmation</td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071146625-C37/1204071184093-C3b/1206464043796-C1a7</td><td>4</td><td>1206464043796-C1a7</td><td></td><td>Mark / Label FG</td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071146625-C37/1204071184093-C3a</td><td>3</td><td>1204071184093-C3a</td><td></td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071146625-C37/1204071184093-C39</td><td>3</td><td>1204071184093-C39</td><td></td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071146625-C37/1204071184109-C3f</td><td>3</td><td>1204071184109-C3f</td><td></td><td>Setup Pack</td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071146625-C37/1204071184109-C3f/1204071184109-C40</td><td>4</td><td>1204071184109-C40</td><td></td><td>Setup Labeller</td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071146625-C37/1204071184109-C3f/1204071184109-C41</td><td>4</td><td>1204071184109-C41</td><td></td><td>Setup Cartoner</td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071146625-C37/1204071184109-C3f/1204071184109-C42</td><td>4</td><td>1204071184109-C42</td><td></td><td>Setup Pack Area</td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071146625-C37/1204071184109-C3f/1204071184109-C43</td><td>4</td><td>1204071184109-C43</td><td></td><td>Setup Filler</td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071146625-C37/1204071184109-C3f/1204071184109-C44</td><td>4</td><td>1204071184109-C44</td><td></td><td>Setup Capper</td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071146625-C37/1204071184109-C3f/1204071184109-C45</td><td>4</td><td>1204071184109-C45</td><td></td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071146625-C37/1204071184109-C3f/1204071184109-C46</td><td>4</td><td>1204071184109-C46</td><td></td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071146625-C37/1204071184109-C3f/1206463811156-C19b</td><td>4</td><td>1206463811156-C19b</td><td></td><td>Setup Case Packer</td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071146625-C37/1206463369218-C177</td><td>3</td><td>1206463369218-C177</td><td></td><td>Qualify Pack</td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071146625-C37/1206463369218-C177/1206463469281-C181</td><td>4</td><td>1206463469281-C181</td><td></td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071146625-C37/1206463369218-C177/1206463469296-C182</td><td>4</td><td>1206463469296-C182</td><td></td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071146625-C37/1206463369218-C177/1206463469296-C183</td><td>4</td><td>1206463469296-C183</td><td></td><td>Qualify Pack Operator</td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071146625-C37/1206463369218-C177/1206463469296-C184</td><td>4</td><td>1206463469296-C184</td><td></td><td>Stage Materials</td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071146625-C37/1206463369218-C177/1206463469296-C185</td><td>4</td><td>1206463469296-C185</td><td></td><td>Check-in Equipment</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    
+    <div class="table-section">
+        <h3 id="steps">Process Steps (with Equipment Requirements)</h3>
+        <p class="table-summary">Rows: 80 | Columns: 7</p>
+        <div class="table-container">
+            <table class="data-table">
+                <thead>
+                    <tr><th>recipe_path</th><th>parent_path</th><th>level</th><th>Step.ID</th><th>Step.Name</th><th>Step.RecipeElementID.ref</th><th>EquipmentRequirement.EquipmentID</th></tr>
+                </thead>
+                <tbody>
+        <tr class="even"><td>1</td><td></td><td>0</td><td>1202243312359-C4</td><td></td><td>1202243312359-C3</td><td></td></tr>
+        <tr class="odd"><td>1</td><td></td><td>0</td><td>1202243309812-C2</td><td></td><td>1202243309812-C1</td><td></td></tr>
+        <tr class="even"><td>1</td><td></td><td>0</td><td>1204071096890-C30</td><td></td><td>1204071096890-C2f</td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f</td><td>1</td><td>1</td><td>1204071130828-C32</td><td></td><td>1204071130828-C31</td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f</td><td>1</td><td>1</td><td>1204071133109-C34</td><td></td><td>1204071133109-C33</td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f</td><td>1</td><td>1</td><td>1204071143625-C36</td><td></td><td>1204071143625-C35</td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f</td><td>1</td><td>1</td><td>1204071146625-C38</td><td></td><td>1204071146625-C37</td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35</td><td>1/1204071096890-C2f</td><td>2</td><td>1204071208546-C95</td><td></td><td>1204071208453-C89</td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35</td><td>1/1204071096890-C2f</td><td>2</td><td>1204071208546-C96</td><td></td><td>1204071208453-C88</td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35</td><td>1/1204071096890-C2f</td><td>2</td><td>1204071208562-C97</td><td></td><td>1204071208453-C87</td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35</td><td>1/1204071096890-C2f</td><td>2</td><td>1204071208562-C98</td><td></td><td>1204071208453-C86</td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35</td><td>1/1204071096890-C2f</td><td>2</td><td>1204071208562-C99</td><td></td><td>1204071208453-C85</td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35</td><td>1/1204071096890-C2f</td><td>2</td><td>1204071208578-C9a</td><td></td><td>1204071208453-C84</td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35</td><td>1/1204071096890-C2f</td><td>2</td><td>1204071208578-C9b</td><td></td><td>1204071208453-C83</td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35</td><td>1/1204071096890-C2f</td><td>2</td><td>1204071208593-C9c</td><td></td><td>1204071208453-C82</td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35</td><td>1/1204071096890-C2f</td><td>2</td><td>1206463047312-C127</td><td></td><td>1206463047312-C126</td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C89</td><td>1/1204071096890-C2f/1204071143625-C35</td><td>3</td><td>1204075353125-Cb5</td><td></td><td>1204075353125-Cb4</td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C89</td><td>1/1204071096890-C2f/1204071143625-C35</td><td>3</td><td>1204075355546-Cb7</td><td></td><td>1204075355546-Cb6</td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C89</td><td>1/1204071096890-C2f/1204071143625-C35</td><td>3</td><td>1204075373265-Cbe</td><td></td><td>1204075373265-Cbd</td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C88</td><td>1/1204071096890-C2f/1204071143625-C35</td><td>3</td><td>1206462728359-Ce6</td><td></td><td>1206462727812-Cce</td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C88</td><td>1/1204071096890-C2f/1204071143625-C35</td><td>3</td><td>1206462728390-Ce7</td><td></td><td>1206462727812-Ccf</td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C88</td><td>1/1204071096890-C2f/1204071143625-C35</td><td>3</td><td>1206462728421-Ce8</td><td></td><td>1206462727812-Cd0</td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C88</td><td>1/1204071096890-C2f/1204071143625-C35</td><td>3</td><td>1206462728453-Ce9</td><td></td><td>1206462727812-Cd1</td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C88</td><td>1/1204071096890-C2f/1204071143625-C35</td><td>3</td><td>1206462728484-Cea</td><td></td><td>1206462727812-Cd2</td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C88</td><td>1/1204071096890-C2f/1204071143625-C35</td><td>3</td><td>1206462728515-Ceb</td><td></td><td>1206462727812-Cd3</td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C87</td><td>1/1204071096890-C2f/1204071143625-C35</td><td>3</td><td>1206462777687-C112</td><td></td><td>1206462777125-Cfa</td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C87</td><td>1/1204071096890-C2f/1204071143625-C35</td><td>3</td><td>1206462777718-C113</td><td></td><td>1206462777140-Cfb</td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C87</td><td>1/1204071096890-C2f/1204071143625-C35</td><td>3</td><td>1206462777781-C115</td><td></td><td>1206462777140-Cfd</td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C87</td><td>1/1204071096890-C2f/1204071143625-C35</td><td>3</td><td>1206462777812-C116</td><td></td><td>1206462777140-Cfe</td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C87</td><td>1/1204071096890-C2f/1204071143625-C35</td><td>3</td><td>1206462777843-C117</td><td></td><td>1206462777140-Cff</td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C86</td><td>1/1204071096890-C2f/1204071143625-C35</td><td>3</td><td>1206460567734-C18</td><td></td><td>1206460567734-C17</td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C86</td><td>1/1204071096890-C2f/1204071143625-C35</td><td>3</td><td>1206460571531-C1a</td><td></td><td>1206460571531-C19</td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C86</td><td>1/1204071096890-C2f/1204071143625-C35</td><td>3</td><td>1206460577921-C1c</td><td></td><td>1206460577906-C1b</td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C86</td><td>1/1204071096890-C2f/1204071143625-C35</td><td>3</td><td>1206460581531-C1f</td><td></td><td>1206460581531-C1e</td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C86</td><td>1/1204071096890-C2f/1204071143625-C35</td><td>3</td><td>1206460630984-C22</td><td></td><td>1206460630984-C21</td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C86</td><td>1/1204071096890-C2f/1204071143625-C35</td><td>3</td><td>1206460665656-C25</td><td></td><td>1206460665656-C24</td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C85</td><td>1/1204071096890-C2f/1204071143625-C35</td><td>3</td><td>1206462570734-Cba</td><td></td><td>1206462570546-Cae</td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C85</td><td>1/1204071096890-C2f/1204071143625-C35</td><td>3</td><td>1206462570765-Cbb</td><td></td><td>1206462570546-Caf</td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C85</td><td>1/1204071096890-C2f/1204071143625-C35</td><td>3</td><td>1206462570796-Cbc</td><td></td><td>1206462570546-Cb0</td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C85</td><td>1/1204071096890-C2f/1204071143625-C35</td><td>3</td><td>1206462570828-Cbd</td><td></td><td>1206462570546-Cb1</td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C85</td><td>1/1204071096890-C2f/1204071143625-C35</td><td>3</td><td>1206462570859-Cbe</td><td></td><td>1206462570546-Cb2</td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C84</td><td>1/1204071096890-C2f/1204071143625-C35</td><td>3</td><td>1206462084562-C95</td><td></td><td>1206462084562-C94</td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C84</td><td>1/1204071096890-C2f/1204071143625-C35</td><td>3</td><td>1206462219515-C97</td><td></td><td>1206462219515-C96</td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C84</td><td>1/1204071096890-C2f/1204071143625-C35</td><td>3</td><td>1206462250468-C99</td><td></td><td>1206462250468-C98</td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C84</td><td>1/1204071096890-C2f/1204071143625-C35</td><td>3</td><td>1206462253125-C9c</td><td></td><td>1206462253125-C9b</td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C84</td><td>1/1204071096890-C2f/1204071143625-C35</td><td>3</td><td>1206462256250-C9f</td><td></td><td>1206462256250-C9e</td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35/1206463047312-C126</td><td>1/1204071096890-C2f/1204071143625-C35</td><td>3</td><td>1206463204484-C138</td><td></td><td>1206463204218-C12c</td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35/1206463047312-C126</td><td>1/1204071096890-C2f/1204071143625-C35</td><td>3</td><td>1206463204515-C139</td><td></td><td>1206463204218-C12d</td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35/1206463047312-C126</td><td>1/1204071096890-C2f/1204071143625-C35</td><td>3</td><td>1206463204546-C13a</td><td></td><td>1206463204218-C12e</td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35/1206463047312-C126</td><td>1/1204071096890-C2f/1204071143625-C35</td><td>3</td><td>1206463204593-C13b</td><td></td><td>1206463204218-C12f</td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35/1206463047312-C126</td><td>1/1204071096890-C2f/1204071143625-C35</td><td>3</td><td>1206463204625-C13c</td><td></td><td>1206463204234-C130</td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071146625-C37</td><td>1/1204071096890-C2f</td><td>2</td><td>1204071184234-C55</td><td></td><td>1204071184109-C3c</td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071146625-C37</td><td>1/1204071096890-C2f</td><td>2</td><td>1204071184250-C56</td><td></td><td>1204071184093-C3b</td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071146625-C37</td><td>1/1204071096890-C2f</td><td>2</td><td>1204071184265-C57</td><td></td><td>1204071184093-C3a</td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071146625-C37</td><td>1/1204071096890-C2f</td><td>2</td><td>1204071184265-C58</td><td></td><td>1204071184093-C39</td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071146625-C37</td><td>1/1204071096890-C2f</td><td>2</td><td>1204071184265-C59</td><td></td><td>1204071184109-C3f</td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071146625-C37</td><td>1/1204071096890-C2f</td><td>2</td><td>1206463369375-C17b</td><td></td><td>1206463369218-C177</td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071146625-C37/1204071184109-C3c</td><td>1/1204071096890-C2f/1204071146625-C37</td><td>3</td><td>1206464325015-C1d5</td><td></td><td>1206464324625-C1c9</td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071146625-C37/1204071184109-C3c</td><td>1/1204071096890-C2f/1204071146625-C37</td><td>3</td><td>1206464325062-C1d6</td><td></td><td>1206464324625-C1ca</td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071146625-C37/1204071184109-C3c</td><td>1/1204071096890-C2f/1204071146625-C37</td><td>3</td><td>1206464325125-C1d7</td><td></td><td>1206464324625-C1cb</td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071146625-C37/1204071184109-C3c</td><td>1/1204071096890-C2f/1204071146625-C37</td><td>3</td><td>1206464325171-C1d8</td><td></td><td>1206464324625-C1cc</td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071146625-C37/1204071184109-C3c</td><td>1/1204071096890-C2f/1204071146625-C37</td><td>3</td><td>1206464325218-C1d9</td><td></td><td>1206464324625-C1cd</td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071146625-C37/1204071184093-C3b</td><td>1/1204071096890-C2f/1204071146625-C37</td><td>3</td><td>1206464044625-C1b8</td><td></td><td>1206464043796-C1a3</td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071146625-C37/1204071184093-C3b</td><td>1/1204071096890-C2f/1204071146625-C37</td><td>3</td><td>1206464044671-C1b9</td><td></td><td>1206464043796-C1a4</td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071146625-C37/1204071184093-C3b</td><td>1/1204071096890-C2f/1204071146625-C37</td><td>3</td><td>1206464044718-C1ba</td><td></td><td>1206464043796-C1a5</td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071146625-C37/1204071184093-C3b</td><td>1/1204071096890-C2f/1204071146625-C37</td><td>3</td><td>1206464044765-C1bb</td><td></td><td>1206464043796-C1a6</td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071146625-C37/1204071184093-C3b</td><td>1/1204071096890-C2f/1204071146625-C37</td><td>3</td><td>1206464044828-C1bc</td><td></td><td>1206464043796-C1a7</td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071146625-C37/1204071184109-C3f</td><td>1/1204071096890-C2f/1204071146625-C37</td><td>3</td><td>1204071184375-C74</td><td></td><td>1204071184109-C40</td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071146625-C37/1204071184109-C3f</td><td>1/1204071096890-C2f/1204071146625-C37</td><td>3</td><td>1204071184390-C75</td><td></td><td>1204071184109-C41</td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071146625-C37/1204071184109-C3f</td><td>1/1204071096890-C2f/1204071146625-C37</td><td>3</td><td>1204071184390-C76</td><td></td><td>1204071184109-C42</td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071146625-C37/1204071184109-C3f</td><td>1/1204071096890-C2f/1204071146625-C37</td><td>3</td><td>1204071184390-C77</td><td></td><td>1204071184109-C43</td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071146625-C37/1204071184109-C3f</td><td>1/1204071096890-C2f/1204071146625-C37</td><td>3</td><td>1204071184390-C78</td><td></td><td>1204071184109-C44</td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071146625-C37/1204071184109-C3f</td><td>1/1204071096890-C2f/1204071146625-C37</td><td>3</td><td>1204071184406-C79</td><td></td><td>1204071184109-C45</td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071146625-C37/1204071184109-C3f</td><td>1/1204071096890-C2f/1204071146625-C37</td><td>3</td><td>1204071184406-C7a</td><td></td><td>1204071184109-C46</td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071146625-C37/1204071184109-C3f</td><td>1/1204071096890-C2f/1204071146625-C37</td><td>3</td><td>1206463811343-C19f</td><td></td><td>1206463811156-C19b</td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071146625-C37/1206463369218-C177</td><td>1/1204071096890-C2f/1204071146625-C37</td><td>3</td><td>1206463469578-C18d</td><td></td><td>1206463469281-C181</td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071146625-C37/1206463369218-C177</td><td>1/1204071096890-C2f/1204071146625-C37</td><td>3</td><td>1206463469609-C18e</td><td></td><td>1206463469296-C182</td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071146625-C37/1206463369218-C177</td><td>1/1204071096890-C2f/1204071146625-C37</td><td>3</td><td>1206463469656-C18f</td><td></td><td>1206463469296-C183</td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071146625-C37/1206463369218-C177</td><td>1/1204071096890-C2f/1204071146625-C37</td><td>3</td><td>1206463469687-C190</td><td></td><td>1206463469296-C184</td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071146625-C37/1206463369218-C177</td><td>1/1204071096890-C2f/1204071146625-C37</td><td>3</td><td>1206463469734-C191</td><td></td><td>1206463469296-C185</td><td></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    
+    <div class="table-section">
+        <h3 id="transitions">Process Transitions (with Path Hints)</h3>
+        <p class="table-summary">Rows: 58 | Columns: 7</p>
+        <div class="table-container">
+            <table class="data-table">
+                <thead>
+                    <tr><th>recipe_path</th><th>level</th><th>Transition.ID</th><th>FromID</th><th>ToID</th><th>From.path_hint</th><th>To.path_hint</th></tr>
+                </thead>
+                <tbody>
+        <tr class="even"><td>1</td><td>0</td><td>1202243376031-Cb</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f</td><td>1</td><td>1206464645968-C1e5</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f</td><td>1</td><td>1206464652078-C1e7</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f</td><td>1</td><td>1206464714375-C1ed</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35</td><td>2</td><td>1204071208593-C9d</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35</td><td>2</td><td>1204071208609-C9e</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35</td><td>2</td><td>1204071208609-C9f</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35</td><td>2</td><td>1204071208625-Ca0</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35</td><td>2</td><td>1204071208625-Ca1</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35</td><td>2</td><td>1204071208625-Ca2</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35</td><td>2</td><td>1204071208640-Ca3</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35</td><td>2</td><td>1204071208640-Ca4</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35</td><td>2</td><td>1204071208640-Ca5</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C89</td><td>3</td><td>1204075358125-Cb8</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C89</td><td>3</td><td>1204075362750-Cb9</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C88</td><td>3</td><td>1206462728531-Cec</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C88</td><td>3</td><td>1206462728578-Ced</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C88</td><td>3</td><td>1206462728593-Cee</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C88</td><td>3</td><td>1206462728625-Cef</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C88</td><td>3</td><td>1206462728656-Cf0</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C87</td><td>3</td><td>1206462777875-C118</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C87</td><td>3</td><td>1206462777890-C119</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C87</td><td>3</td><td>1206462777937-C11a</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C87</td><td>3</td><td>1206462777968-C11b</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C86</td><td>3</td><td>1206460749453-C2a</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C86</td><td>3</td><td>1206460753359-C2c</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C86</td><td>3</td><td>1206461006781-C43</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C86</td><td>3</td><td>1206461027625-C47</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C86</td><td>3</td><td>1206461052578-C4b</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C85</td><td>3</td><td>1206462570875-Cbf</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C85</td><td>3</td><td>1206462570906-Cc0</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C85</td><td>3</td><td>1206462570937-Cc1</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C84</td><td>3</td><td>1206462360203-Ca1</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C84</td><td>3</td><td>1206462363296-Ca3</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35/1204071208453-C84</td><td>3</td><td>1206462368640-Ca5</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35/1206463047312-C126</td><td>3</td><td>1206463204656-C13d</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071143625-C35/1206463047312-C126</td><td>3</td><td>1206463204687-C13e</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071143625-C35/1206463047312-C126</td><td>3</td><td>1206463204734-C13f</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071146625-C37</td><td>2</td><td>1204071184281-C5a</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071146625-C37</td><td>2</td><td>1204071184281-C5b</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071146625-C37</td><td>2</td><td>1204071184296-C5c</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071146625-C37</td><td>2</td><td>1206463369421-C17c</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071146625-C37/1204071184109-C3c</td><td>3</td><td>1206464325281-C1da</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071146625-C37/1204071184109-C3c</td><td>3</td><td>1206464325328-C1db</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071146625-C37/1204071184109-C3c</td><td>3</td><td>1206464325390-C1dc</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071146625-C37/1204071184093-C3b</td><td>3</td><td>1206464044968-C1bf</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071146625-C37/1204071184093-C3b</td><td>3</td><td>1206464045015-C1c0</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071146625-C37/1204071184109-C3f</td><td>3</td><td>1204071184406-C7b</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071146625-C37/1204071184109-C3f</td><td>3</td><td>1204071184406-C7c</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071146625-C37/1204071184109-C3f</td><td>3</td><td>1204071184421-C7d</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071146625-C37/1204071184109-C3f</td><td>3</td><td>1204071184421-C7e</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071146625-C37/1204071184109-C3f</td><td>3</td><td>1204071184421-C7f</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071146625-C37/1204071184109-C3f</td><td>3</td><td>1204071184421-C80</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071146625-C37/1204071184109-C3f</td><td>3</td><td>1204071184437-C81</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071146625-C37/1204071184109-C3f</td><td>3</td><td>1206463811390-C1a0</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071146625-C37/1206463369218-C177</td><td>3</td><td>1206463469781-C192</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="even"><td>1/1204071096890-C2f/1204071146625-C37/1206463369218-C177</td><td>3</td><td>1206463469812-C193</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="odd"><td>1/1204071096890-C2f/1204071146625-C37/1206463369218-C177</td><td>3</td><td>1206463469859-C194</td><td></td><td></td><td></td><td></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+
+    <div class="schema-insights" id="insights">
+        <h2>Database Schema Insights</h2>
+        <p>This example demonstrates key concepts for mapping hierarchical B2MML process data into relational database structures.</p>
+
+        <div class="insight-grid">
+            <div class="insight-card">
+                <h4>Hierarchical Flattening</h4>
+                <p>Nested RecipeElements are flattened into rows with path and level information, maintaining parent-child relationships through structured columns.</p>
+            </div>
+
+            <div class="insight-card">
+                <h4>Process Flow Mapping</h4>
+                <p>Steps and transitions preserve process workflow information, enabling database-driven process execution and monitoring.</p>
+            </div>
+
+            <div class="insight-card">
+                <h4>Equipment Integration</h4>
+                <p>Equipment requirements are linked to specific process steps, supporting resource planning and scheduling operations.</p>
+            </div>
+
+            <div class="insight-card">
+                <h4>Parameter Management</h4>
+                <p>Formula parameters are extracted with full type information and units, enabling structured process variable management.</p>
+            </div>
+
+            <div class="insight-card">
+                <h4>Standards Compliance</h4>
+                <p>Schema design follows ISA-95 and ISA-88 standards as implemented in B2MML/BatchML specifications.</p>
+            </div>
+
+            <div class="insight-card">
+                <h4>Scalability Design</h4>
+                <p>Table structures support large-scale manufacturing operations with indexed relationships and normalized data.</p>
+            </div>
+        </div>
+
+        <h3>Key Database Design Patterns</h3>
+        <ul>
+            <li><strong>Path-based Hierarchies:</strong> Using recipe_path columns to maintain tree structures in flat tables</li>
+            <li><strong>Level Indicators:</strong> Numeric level fields enable depth-based queries and hierarchy traversal</li>
+            <li><strong>Reference Preservation:</strong> Original XML references maintained for traceability and debugging</li>
+            <li><strong>Equipment Normalization:</strong> Separate equipment tables prevent data duplication and support reuse</li>
+            <li><strong>Transition Modeling:</strong> From/To relationships enable process flow analysis and validation</li>
+        </ul>
+
+        <h3>Recommended Database Schema</h3>
+        <p>Based on this analysis, consider implementing the following table structure:</p>
+        <ul>
+            <li><strong>recipes:</strong> Master recipe metadata (header information)</li>
+            <li><strong>recipe_parameters:</strong> Formula parameters with types and units</li>
+            <li><strong>recipe_elements:</strong> Hierarchical element definitions with path/level</li>
+            <li><strong>process_steps:</strong> Individual steps with equipment assignments</li>
+            <li><strong>process_transitions:</strong> Flow control between steps</li>
+            <li><strong>equipment_catalog:</strong> Equipment definitions and capabilities</li>
+        </ul>
+    </div>
+
+    <div class="footer">
+        <p>Generated by B2MML Recipe Analysis Tool |
+           Based on MESA International B2MML Standards |
+           <a href="../README.md" style="color: #667eea;">View Project Documentation</a>
+        </p>
+    </div>
+</body>
+</html>

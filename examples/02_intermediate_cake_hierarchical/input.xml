@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BatchML xmlns="http://www.mesa.org/xml/B2MML-V0600" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <MasterRecipe>
+    <ID>DEMO_CAKE_001</ID>
+    <Description>Demonstration Cake Recipe for Database Schema Education</Description>
+
+    <Formula>
+      <Parameter>
+        <ID>FLOUR</ID>
+        <Description>All-purpose flour</Description>
+        <ParameterType>Material</ParameterType>
+        <Value>
+          <QuantityString>2.5</QuantityString>
+          <UnitOfMeasure>cups</UnitOfMeasure>
+        </Value>
+      </Parameter>
+      <Parameter>
+        <ID>SUGAR</ID>
+        <Description>Granulated sugar</Description>
+        <ParameterType>Material</ParameterType>
+        <Value>
+          <QuantityString>1.5</QuantityString>
+          <UnitOfMeasure>cups</UnitOfMeasure>
+        </Value>
+      </Parameter>
+      <Parameter>
+        <ID>EGGS</ID>
+        <Description>Large eggs</Description>
+        <ParameterType>Material</ParameterType>
+        <Value>
+          <QuantityString>3</QuantityString>
+          <UnitOfMeasure>each</UnitOfMeasure>
+        </Value>
+      </Parameter>
+      <Parameter>
+        <ID>BAKE_TEMP</ID>
+        <Description>Oven temperature</Description>
+        <ParameterType>ProcessParameter</ParameterType>
+        <Value>
+          <QuantityString>350</QuantityString>
+          <UnitOfMeasure>F</UnitOfMeasure>
+        </Value>
+      </Parameter>
+    </Formula>
+
+    <RecipeElement>
+      <ID>MIXING_PHASE</ID>
+      <Name>Mixing Phase</Name>
+      <Description>Combine dry and wet ingredients</Description>
+
+      <ProcedureLogic>
+        <Step>
+          <ID>DRY_MIX</ID>
+          <Name>Mix Dry Ingredients</Name>
+          <RecipeElementID>DRY_MIXING</RecipeElementID>
+          <EquipmentRequirement>
+            <EquipmentID>MIXER_001</EquipmentID>
+          </EquipmentRequirement>
+        </Step>
+        <Step>
+          <ID>WET_MIX</ID>
+          <Name>Mix Wet Ingredients</Name>
+          <RecipeElementID>WET_MIXING</RecipeElementID>
+          <EquipmentRequirement>
+            <EquipmentID>MIXER_002</EquipmentID>
+          </EquipmentRequirement>
+        </Step>
+        <Step>
+          <ID>COMBINE</ID>
+          <Name>Combine All Ingredients</Name>
+          <RecipeElementID>FINAL_MIXING</RecipeElementID>
+          <EquipmentRequirement>
+            <EquipmentID>MIXER_001</EquipmentID>
+          </EquipmentRequirement>
+        </Step>
+        <Transition>
+          <ID>DRY_TO_WET</ID>
+          <FromID>DRY_MIX</FromID>
+          <ToID>WET_MIX</ToID>
+        </Transition>
+        <Transition>
+          <ID>WET_TO_COMBINE</ID>
+          <FromID>WET_MIX</FromID>
+          <ToID>COMBINE</ToID>
+        </Transition>
+      </ProcedureLogic>
+
+      <RecipeElement>
+        <ID>DRY_MIXING</ID>
+        <Name>Dry Ingredient Mixing</Name>
+        <Description>Mix flour and other dry ingredients</Description>
+        <ProcedureLogic>
+          <Step>
+            <ID>ADD_FLOUR</ID>
+            <Name>Add Flour</Name>
+            <EquipmentRequirement>
+              <EquipmentID>MIXER_001</EquipmentID>
+            </EquipmentRequirement>
+          </Step>
+          <Step>
+            <ID>MIX_DRY</ID>
+            <Name>Mix Dry Components</Name>
+            <EquipmentRequirement>
+              <EquipmentID>MIXER_001</EquipmentID>
+            </EquipmentRequirement>
+          </Step>
+          <Transition>
+            <ID>FLOUR_TO_MIX</ID>
+            <FromID>ADD_FLOUR</FromID>
+            <ToID>MIX_DRY</ToID>
+          </Transition>
+        </ProcedureLogic>
+      </RecipeElement>
+
+      <RecipeElement>
+        <ID>WET_MIXING</ID>
+        <Name>Wet Ingredient Mixing</Name>
+        <Description>Mix eggs and other wet ingredients</Description>
+        <ProcedureLogic>
+          <Step>
+            <ID>CRACK_EGGS</ID>
+            <Name>Crack Eggs</Name>
+            <EquipmentRequirement>
+              <EquipmentID>MIXER_002</EquipmentID>
+            </EquipmentRequirement>
+          </Step>
+          <Step>
+            <ID>BEAT_EGGS</ID>
+            <Name>Beat Eggs</Name>
+            <EquipmentRequirement>
+              <EquipmentID>MIXER_002</EquipmentID>
+            </EquipmentRequirement>
+          </Step>
+          <Transition>
+            <ID>CRACK_TO_BEAT</ID>
+            <FromID>CRACK_EGGS</FromID>
+            <ToID>BEAT_EGGS</ToID>
+          </Transition>
+        </ProcedureLogic>
+      </RecipeElement>
+
+      <RecipeElement>
+        <ID>FINAL_MIXING</ID>
+        <Name>Final Mixing</Name>
+        <Description>Combine wet and dry ingredients</Description>
+        <ProcedureLogic>
+          <Step>
+            <ID>COMBINE_ALL</ID>
+            <Name>Combine Wet and Dry</Name>
+            <EquipmentRequirement>
+              <EquipmentID>MIXER_001</EquipmentID>
+            </EquipmentRequirement>
+          </Step>
+          <Step>
+            <ID>FINAL_MIX</ID>
+            <Name>Final Mixing</Name>
+            <EquipmentRequirement>
+              <EquipmentID>MIXER_001</EquipmentID>
+            </EquipmentRequirement>
+          </Step>
+          <Transition>
+            <ID>COMBINE_TO_FINAL</ID>
+            <FromID>COMBINE_ALL</FromID>
+            <ToID>FINAL_MIX</ToID>
+          </Transition>
+        </ProcedureLogic>
+      </RecipeElement>
+    </RecipeElement>
+
+    <RecipeElement>
+      <ID>BAKING_PHASE</ID>
+      <Name>Baking Phase</Name>
+      <Description>Bake the prepared batter</Description>
+
+      <ProcedureLogic>
+        <Step>
+          <ID>PREHEAT</ID>
+          <Name>Preheat Oven</Name>
+          <EquipmentRequirement>
+            <EquipmentID>OVEN_001</EquipmentID>
+          </EquipmentRequirement>
+        </Step>
+        <Step>
+          <ID>BAKE</ID>
+          <Name>Bake Cake</Name>
+          <EquipmentRequirement>
+            <EquipmentID>OVEN_001</EquipmentID>
+          </EquipmentRequirement>
+        </Step>
+        <Transition>
+          <ID>PREHEAT_TO_BAKE</ID>
+          <FromID>PREHEAT</FromID>
+          <ToID>BAKE</ToID>
+        </Transition>
+      </ProcedureLogic>
+    </RecipeElement>
+
+    <ProcedureLogic>
+      <Step>
+        <ID>MIX_STEP</ID>
+        <Name>Execute Mixing Phase</Name>
+        <RecipeElementID>MIXING_PHASE</RecipeElementID>
+      </Step>
+      <Step>
+        <ID>BAKE_STEP</ID>
+        <Name>Execute Baking Phase</Name>
+        <RecipeElementID>BAKING_PHASE</RecipeElementID>
+      </Step>
+      <Transition>
+        <ID>MIX_TO_BAKE</ID>
+        <FromID>MIX_STEP</FromID>
+        <ToID>BAKE_STEP</ToID>
+      </Transition>
+    </ProcedureLogic>
+  </MasterRecipe>
+</BatchML>

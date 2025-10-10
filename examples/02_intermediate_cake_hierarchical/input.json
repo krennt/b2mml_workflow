@@ -1,0 +1,204 @@
+{
+  "MasterRecipe": {
+    "ID": "DEMO_CAKE_001",
+    "Description": "Demonstration Cake Recipe for Database Schema Education",
+    "Formula": {
+      "Parameter": [
+        {
+          "ID": "FLOUR",
+          "Description": "All-purpose flour",
+          "ParameterType": "Material",
+          "Value": {
+            "QuantityString": "2.5",
+            "UnitOfMeasure": "cups"
+          }
+        },
+        {
+          "ID": "SUGAR",
+          "Description": "Granulated sugar",
+          "ParameterType": "Material",
+          "Value": {
+            "QuantityString": "1.5",
+            "UnitOfMeasure": "cups"
+          }
+        },
+        {
+          "ID": "EGGS",
+          "Description": "Large eggs",
+          "ParameterType": "Material",
+          "Value": {
+            "QuantityString": "3",
+            "UnitOfMeasure": "each"
+          }
+        },
+        {
+          "ID": "BAKE_TEMP",
+          "Description": "Oven temperature",
+          "ParameterType": "ProcessParameter",
+          "Value": {
+            "QuantityString": "350",
+            "UnitOfMeasure": "F"
+          }
+        }
+      ]
+    },
+    "RecipeElement": [
+      {
+        "ID": "MIXING_PHASE",
+        "Name": "Mixing Phase",
+        "Description": "Combine dry and wet ingredients",
+        "ProcedureLogic": {
+          "Step": [
+            {
+              "ID": "DRY_MIX",
+              "Name": "Mix Dry Ingredients",
+              "RecipeElementID": "DRY_MIXING",
+              "EquipmentRequirement": "MIXER_001"
+            },
+            {
+              "ID": "WET_MIX",
+              "Name": "Mix Wet Ingredients",
+              "RecipeElementID": "WET_MIXING",
+              "EquipmentRequirement": "MIXER_002"
+            },
+            {
+              "ID": "COMBINE",
+              "Name": "Combine All Ingredients",
+              "RecipeElementID": "FINAL_MIXING",
+              "EquipmentRequirement": "MIXER_001"
+            }
+          ],
+          "Transition": [
+            {
+              "ID": "DRY_TO_WET",
+              "FromID": "DRY_MIX",
+              "ToID": "WET_MIX"
+            },
+            {
+              "ID": "WET_TO_COMBINE",
+              "FromID": "WET_MIX",
+              "ToID": "COMBINE"
+            }
+          ]
+        },
+        "RecipeElement": [
+          {
+            "ID": "DRY_MIXING",
+            "Name": "Dry Ingredient Mixing",
+            "Description": "Mix flour and other dry ingredients",
+            "ProcedureLogic": {
+              "Step": [
+                {
+                  "ID": "ADD_FLOUR",
+                  "Name": "Add Flour",
+                  "EquipmentRequirement": "MIXER_001"
+                },
+                {
+                  "ID": "MIX_DRY",
+                  "Name": "Mix Dry Components",
+                  "EquipmentRequirement": "MIXER_001"
+                }
+              ],
+              "Transition": {
+                "ID": "FLOUR_TO_MIX",
+                "FromID": "ADD_FLOUR",
+                "ToID": "MIX_DRY"
+              }
+            }
+          },
+          {
+            "ID": "WET_MIXING",
+            "Name": "Wet Ingredient Mixing",
+            "Description": "Mix eggs and other wet ingredients",
+            "ProcedureLogic": {
+              "Step": [
+                {
+                  "ID": "CRACK_EGGS",
+                  "Name": "Crack Eggs",
+                  "EquipmentRequirement": "MIXER_002"
+                },
+                {
+                  "ID": "BEAT_EGGS",
+                  "Name": "Beat Eggs",
+                  "EquipmentRequirement": "MIXER_002"
+                }
+              ],
+              "Transition": {
+                "ID": "CRACK_TO_BEAT",
+                "FromID": "CRACK_EGGS",
+                "ToID": "BEAT_EGGS"
+              }
+            }
+          },
+          {
+            "ID": "FINAL_MIXING",
+            "Name": "Final Mixing",
+            "Description": "Combine wet and dry ingredients",
+            "ProcedureLogic": {
+              "Step": [
+                {
+                  "ID": "COMBINE_ALL",
+                  "Name": "Combine Wet and Dry",
+                  "EquipmentRequirement": "MIXER_001"
+                },
+                {
+                  "ID": "FINAL_MIX",
+                  "Name": "Final Mixing",
+                  "EquipmentRequirement": "MIXER_001"
+                }
+              ],
+              "Transition": {
+                "ID": "COMBINE_TO_FINAL",
+                "FromID": "COMBINE_ALL",
+                "ToID": "FINAL_MIX"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "ID": "BAKING_PHASE",
+        "Name": "Baking Phase",
+        "Description": "Bake the prepared batter",
+        "ProcedureLogic": {
+          "Step": [
+            {
+              "ID": "PREHEAT",
+              "Name": "Preheat Oven",
+              "EquipmentRequirement": "OVEN_001"
+            },
+            {
+              "ID": "BAKE",
+              "Name": "Bake Cake",
+              "EquipmentRequirement": "OVEN_001"
+            }
+          ],
+          "Transition": {
+            "ID": "PREHEAT_TO_BAKE",
+            "FromID": "PREHEAT",
+            "ToID": "BAKE"
+          }
+        }
+      }
+    ],
+    "ProcedureLogic": {
+      "Step": [
+        {
+          "ID": "MIX_STEP",
+          "Name": "Execute Mixing Phase",
+          "RecipeElementID": "MIXING_PHASE"
+        },
+        {
+          "ID": "BAKE_STEP",
+          "Name": "Execute Baking Phase",
+          "RecipeElementID": "BAKING_PHASE"
+        }
+      ],
+      "Transition": {
+        "ID": "MIX_TO_BAKE",
+        "FromID": "MIX_STEP",
+        "ToID": "BAKE_STEP"
+      }
+    }
+  }
+}

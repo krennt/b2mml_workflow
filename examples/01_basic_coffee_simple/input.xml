@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BatchML xmlns="http://www.mesa.org/xml/B2MML-V0600" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <MasterRecipe>
+    <ID>COFFEE_BASIC_001</ID>
+    <Description>Basic Coffee Making Recipe - Minimal Complexity Example</Description>
+
+    <Formula>
+      <Parameter>
+        <ID>COFFEE_GROUNDS</ID>
+        <Description>Ground coffee beans</Description>
+        <ParameterType>Material</ParameterType>
+        <Value>
+          <QuantityString>2</QuantityString>
+          <UnitOfMeasure>tablespoons</UnitOfMeasure>
+        </Value>
+      </Parameter>
+      <Parameter>
+        <ID>WATER</ID>
+        <Description>Hot water</Description>
+        <ParameterType>Material</ParameterType>
+        <Value>
+          <QuantityString>8</QuantityString>
+          <UnitOfMeasure>ounces</UnitOfMeasure>
+        </Value>
+      </Parameter>
+      <Parameter>
+        <ID>BREW_TEMP</ID>
+        <Description>Water temperature</Description>
+        <ParameterType>ProcessParameter</ParameterType>
+        <Value>
+          <QuantityString>200</QuantityString>
+          <UnitOfMeasure>F</UnitOfMeasure>
+        </Value>
+      </Parameter>
+    </Formula>
+
+    <ProcedureLogic>
+      <Step>
+        <ID>HEAT_WATER</ID>
+        <Name>Heat Water</Name>
+        <EquipmentRequirement>
+          <EquipmentID>KETTLE_001</EquipmentID>
+        </EquipmentRequirement>
+      </Step>
+      <Step>
+        <ID>ADD_GROUNDS</ID>
+        <Name>Add Coffee Grounds</Name>
+        <EquipmentRequirement>
+          <EquipmentID>COFFEE_MAKER_001</EquipmentID>
+        </EquipmentRequirement>
+      </Step>
+      <Step>
+        <ID>POUR_WATER</ID>
+        <Name>Pour Hot Water</Name>
+        <EquipmentRequirement>
+          <EquipmentID>COFFEE_MAKER_001</EquipmentID>
+        </EquipmentRequirement>
+      </Step>
+      <Step>
+        <ID>BREW</ID>
+        <Name>Brew Coffee</Name>
+        <EquipmentRequirement>
+          <EquipmentID>COFFEE_MAKER_001</EquipmentID>
+        </EquipmentRequirement>
+      </Step>
+
+      <Transition>
+        <ID>HEAT_TO_GROUNDS</ID>
+        <FromID>HEAT_WATER</FromID>
+        <ToID>ADD_GROUNDS</ToID>
+      </Transition>
+      <Transition>
+        <ID>GROUNDS_TO_POUR</ID>
+        <FromID>ADD_GROUNDS</FromID>
+        <ToID>POUR_WATER</ToID>
+      </Transition>
+      <Transition>
+        <ID>POUR_TO_BREW</ID>
+        <FromID>POUR_WATER</FromID>
+        <ToID>BREW</ToID>
+      </Transition>
+    </ProcedureLogic>
+  </MasterRecipe>
+</BatchML>

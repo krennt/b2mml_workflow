@@ -1,0 +1,20 @@
+RECIPE: COFFEE_BASIC_001
+DESCRIPTION: Basic Coffee Making Recipe - Minimal Complexity Example
+
+MATERIALS:
+  COFFEE_GROUNDS: 2 tablespoons "Ground coffee beans"
+  WATER: 8 ounces "Hot water"
+
+PROCESS_PARAMETERS:
+  BREW_TEMP: 200 F "Water temperature"
+
+PROCEDURE:
+  HEAT_WATER "Heat Water" using KETTLE_001
+  ADD_GROUNDS "Add Coffee Grounds" using COFFEE_MAKER_001
+  POUR_WATER "Pour Hot Water" using COFFEE_MAKER_001
+  BREW "Brew Coffee" using COFFEE_MAKER_001
+
+FLOW:
+  HEAT_WATER -> ADD_GROUNDS
+  ADD_GROUNDS -> POUR_WATER
+  POUR_WATER -> BREW
