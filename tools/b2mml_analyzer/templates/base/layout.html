@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}B2MML Recipe Analysis{% endblock %}</title>
+
+    {% block styles %}
+    <style>
+        /* Modern CSS Reset */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.5em;
+        }
+
+        .header .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+            margin: 0;
+        }
+
+        /* Navigation */
+        .nav-section {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .nav-links a {
+            color: #667eea;
+            text-decoration: none;
+            padding: 8px 16px;
+            border: 1px solid #667eea;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        /* Content Sections */
+        .content-section {
+            background: white;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .content-section h2 {
+            margin: 0;
+            padding: 20px 25px 10px 25px;
+            color: #2c3e50;
+            font-size: 1.4em;
+            border-bottom: 2px solid #ecf0f1;
+        }
+
+        .content-section h3 {
+            margin: 0;
+            padding: 20px 25px 10px 25px;
+            color: #2c3e50;
+            font-size: 1.4em;
+            border-bottom: 2px solid #ecf0f1;
+        }
+
+        .section-content {
+            padding: 25px;
+        }
+
+        /* Meta Information */
+        .meta-info {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .meta-item {
+            padding: 10px;
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            border-radius: 4px;
+        }
+
+        .meta-item strong {
+            display: block;
+            color: #495057;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+
+        .meta-item span {
+            font-size: 1.1em;
+            color: #212529;
+        }
+
+        /* Tables */
+        .table-container {
+            overflow-x: auto;
+            padding: 0 25px 25px 25px;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9em;
+        }
+
+        .data-table th {
+            background: #34495e;
+            color: white;
+            padding: 12px 8px;
+            text-align: left;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .data-table td {
+            padding: 8px;
+            border-bottom: 1px solid #ecf0f1;
+            vertical-align: top;
+        }
+
+        .data-table tr.even {
+            background: #f8f9fa;
+        }
+
+        .data-table tr:hover {
+            background: #e3f2fd;
+        }
+
+        .no-data {
+            text-align: center;
+            color: #6c757d;
+            font-style: italic;
+            padding: 20px;
+        }
+
+        /* Utility Classes */
+        .text-center { text-align: center; }
+        .text-muted { color: #6c757d; }
+        .mb-20 { margin-bottom: 20px; }
+        .mt-20 { margin-top: 20px; }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            body { padding: 10px; }
+            .header h1 { font-size: 2em; }
+            .nav-links { flex-direction: column; }
+            .meta-grid { grid-template-columns: 1fr; }
+        }
+
+        {% block custom_styles %}{% endblock %}
+    </style>
+    {% endblock %}
+
+    {% block head_extra %}{% endblock %}
+</head>
+<body>
+    {% block header %}
+    <div class="header">
+        <h1>{% block header_title %}B2MML Recipe Analysis{% endblock %}</h1>
+        <p class="subtitle">{% block header_subtitle %}Manufacturing Recipe Database Analysis{% endblock %}</p>
+    </div>
+    {% endblock %}
+
+    {% block navigation %}{% endblock %}
+
+    {% block content %}
+    <div class="content-section">
+        <div class="section-content">
+            <p>Base template content - override this block in child templates</p>
+        </div>
+    </div>
+    {% endblock %}
+
+    {% block footer %}
+    <div class="content-section">
+        <div class="section-content text-center text-muted">
+            <p>Generated by B2MML Analyzer on {{ generation_timestamp or "Unknown Date" }}</p>
+        </div>
+    </div>
+    {% endblock %}
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>

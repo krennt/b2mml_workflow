@@ -1,0 +1,9 @@
+# Core dependencies for B2MML Analyzer
+pytest>=7.0.0
+PyYAML>=6.0
+
+# Phase 3 Advanced Features
+Jinja2>=3.1.0
+click>=8.0.0
+rich>=13.0.0
+pydantic>=2.0.0

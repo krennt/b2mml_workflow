@@ -1,0 +1,35 @@
+{% macro render_data_table(table_data, table_id="data-table") %}
+<div class="table-container">
+    {% if table_data.rows %}
+    <table class="data-table" id="{{ table_id }}">
+        <thead>
+            <tr>
+                {% for column in table_data.columns %}
+                <th>{{ column }}</th>
+                {% endfor %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in table_data.rows %}
+            <tr class="{{ 'even' if loop.index0 % 2 == 0 else 'odd' }}">
+                {% for column in table_data.columns %}
+                <td>{{ row.get(column, '') }}</td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="no-data">No {{ table_data.display_name|lower }} data available</div>
+    {% endif %}
+</div>
+{% endmacro %}
+
+{% macro table_summary(table_data) %}
+<p class="table-summary">
+    {{ table_data.row_count|default(0) }} rows |
+    {{ table_data.column_count|default(0) }} columns
+    {% if table_data.primary_keys %} | Primary Keys: {{ table_data.primary_keys|join(', ') }}{% endif %}
+    {% if table_data.foreign_keys %} | Foreign Keys: {{ table_data.foreign_keys|join(', ') }}{% endif %}
+</p>
+{% endmacro %}

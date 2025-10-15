@@ -1,0 +1,140 @@
+# B2MML Relationship Schema Configuration
+# This YAML file defines the relationships between tables in the generated database schema
+
+relationships:
+  # Recipe structure relationships
+  - name: "recipe_elements_to_header_formula"
+    from_table: "RecipeElements"
+    to_table: "RecipeHeaderFormula"
+    relationship_type: "||--o{"
+    label: "defines"
+    description: "Recipe elements define parameters in header formula"
+    condition_tables:
+      - "recipe_elements"
+      - "recipe_header_formula"
+
+  - name: "recipe_elements_to_element_parameters"
+    from_table: "RecipeElements"
+    to_table: "RecipeElementParameters"
+    relationship_type: "||--o{"
+    label: "contains"
+    description: "Recipe elements contain specific parameters"
+    condition_tables:
+      - "recipe_elements"
+      - "recipe_element_parameters"
+
+  - name: "recipe_elements_to_process_steps"
+    from_table: "RecipeElements"
+    to_table: "ProcessSteps"
+    relationship_type: "||--o{"
+    label: "includes"
+    description: "Recipe elements include process steps"
+    condition_tables:
+      - "recipe_elements"
+      - "recipe_steps"
+
+  # Process flow relationships
+  - name: "process_steps_to_transitions"
+    from_table: "ProcessSteps"
+    to_table: "ProcessTransitions"
+    relationship_type: "||--o{"
+    label: "flows_to"
+    description: "Process steps connect via transitions"
+    condition_tables:
+      - "recipe_steps"
+      - "recipe_transitions"
+
+  # Material relationships
+  - name: "material_definitions_to_properties"
+    from_table: "MaterialDefinitions"
+    to_table: "MaterialProperties"
+    relationship_type: "||--o{"
+    label: "has"
+    description: "Materials have associated properties"
+    condition_tables:
+      - "material_definitions"
+      - "material_properties"
+
+  - name: "material_definitions_to_process_inputs"
+    from_table: "MaterialDefinitions"
+    to_table: "ProcessInputs"
+    relationship_type: "||--o{"
+    label: "supplies"
+    description: "Materials supply process inputs"
+    condition_tables:
+      - "material_definitions"
+      - "process_inputs"
+
+  - name: "material_definitions_to_process_outputs"
+    from_table: "MaterialDefinitions"
+    to_table: "ProcessOutputs"
+    relationship_type: "||--o{"
+    label: "produces"
+    description: "Materials are produced as process outputs"
+    condition_tables:
+      - "material_definitions"
+      - "process_outputs"
+
+  # Material flow relationships
+  - name: "process_steps_to_inputs"
+    from_table: "ProcessSteps"
+    to_table: "ProcessInputs"
+    relationship_type: "||--o{"
+    label: "consumes"
+    description: "Process steps consume materials as inputs"
+    condition_tables:
+      - "recipe_steps"
+      - "process_inputs"
+
+  - name: "process_steps_to_outputs"
+    from_table: "ProcessSteps"
+    to_table: "ProcessOutputs"
+    relationship_type: "||--o{"
+    label: "generates"
+    description: "Process steps generate materials as outputs"
+    condition_tables:
+      - "recipe_steps"
+      - "process_outputs"
+
+# Relationship categories for visualization and analysis
+categories:
+  recipe_structure:
+    name: "Recipe Structure"
+    color: "#667eea"
+    description: "Core recipe hierarchy and element relationships"
+    relationships:
+      - "recipe_elements_to_header_formula"
+      - "recipe_elements_to_element_parameters"
+      - "recipe_elements_to_process_steps"
+
+  process_flow:
+    name: "Process Flow"
+    color: "#764ba2"
+    description: "Process execution sequence and transitions"
+    relationships:
+      - "process_steps_to_transitions"
+
+  materials:
+    name: "Materials"
+    color: "#28a745"
+    description: "Material definitions and properties"
+    relationships:
+      - "material_definitions_to_properties"
+
+  material_flow:
+    name: "Material Flow"
+    color: "#ffc107"
+    description: "Material consumption and production in processes"
+    relationships:
+      - "material_definitions_to_process_inputs"
+      - "material_definitions_to_process_outputs"
+      - "process_steps_to_inputs"
+      - "process_steps_to_outputs"
+
+# Mermaid diagram settings
+mermaid:
+  theme: "default"
+  show_attributes: true
+  max_attributes_per_table: 5
+  entity_name_format: "PascalCase"  # Convert table_name to TableName
+  relationship_labels: true

@@ -1,0 +1,25 @@
+# B2MML Analyzer - Complete Installation
+# This installs all features for the best user experience
+
+# Core Dependencies (required)
+-r requirements-core.txt
+
+# Enhanced Features (recommended)
+-r requirements-enhanced.txt
+
+# ============================================================================
+# Installation Options:
+#
+# Full Installation (recommended):
+#   pip install -r requirements.txt
+#
+# Core Only (minimal):
+#   pip install -r requirements-core.txt
+#
+# Development:
+#   pip install -r requirements-dev.txt
+#
+# Custom Installation:
+#   pip install -r requirements-core.txt
+#   pip install -r requirements-enhanced.txt  # Optional enhanced features
+# ============================================================================

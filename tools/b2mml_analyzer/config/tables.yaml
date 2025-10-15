@@ -1,0 +1,422 @@
+# B2MML Table Schema Configuration
+# This YAML file defines the structure of all tables generated from B2MML recipes
+
+tables:
+  recipe_header_formula:
+    name: "recipe_header_formula"
+    display_name: "Recipe Header & Formula"
+    description: "Unified parameters table with master and element-level parameters"
+    data_source_attr: "header_rows"
+    fields:
+      - name: "Section"
+        display_name: "Section"
+        data_type: "string"
+        nullable: true
+        description: "Section type (Header, Formula.Parameter, etc.)"
+      - name: "MasterRecipe_ID"
+        display_name: "Master Recipe ID"
+        data_type: "string"
+        key_type: "PRIMARY"
+        nullable: false
+        description: "Primary identifier for the master recipe"
+      - name: "Description"
+        display_name: "Description"
+        data_type: "string"
+        nullable: true
+        description: "Recipe description"
+      - name: "Parameter_ID"
+        display_name: "Parameter ID"
+        data_type: "string"
+        nullable: true
+        description: "Parameter identifier"
+      - name: "Parameter_Description"
+        display_name: "Parameter Description"
+        data_type: "string"
+        nullable: true
+        description: "Human-readable parameter description"
+      - name: "Parameter_Type"
+        display_name: "Parameter Type"
+        data_type: "string"
+        nullable: true
+        description: "Type of parameter (Material, Equipment, etc.)"
+      - name: "Parameter_QuantityString"
+        display_name: "Quantity"
+        data_type: "string"
+        nullable: true
+        description: "Quantity value as string"
+      - name: "Parameter_UnitOfMeasure"
+        display_name: "Unit of Measure"
+        data_type: "string"
+        nullable: true
+        description: "Unit of measurement"
+      - name: "Parameter_Scope"
+        display_name: "Parameter Scope"
+        data_type: "string"
+        nullable: true
+        description: "Scope level of parameter"
+      - name: "Parameter_ElementPath"
+        display_name: "Element Path"
+        data_type: "string"
+        nullable: true
+        description: "Path to recipe element"
+      - name: "Parameter_ElementID"
+        display_name: "Element ID"
+        data_type: "string"
+        key_type: "FOREIGN"
+        nullable: true
+        description: "Foreign key reference to recipe element"
+
+  recipe_elements:
+    name: "recipe_elements"
+    display_name: "Recipe Elements"
+    description: "Hierarchical recipe elements catalog"
+    data_source_attr: "element_rows"
+    fields:
+      - name: "recipe_path"
+        display_name: "Recipe Path"
+        data_type: "string"
+        key_type: "PRIMARY"
+        nullable: false
+        description: "Hierarchical path identifier"
+      - name: "level"
+        display_name: "Hierarchy Level"
+        data_type: "integer"
+        nullable: false
+        description: "Depth level in recipe hierarchy"
+      - name: "RecipeElement_ID"
+        display_name: "Element ID"
+        data_type: "string"
+        nullable: true
+        description: "Recipe element identifier"
+      - name: "RecipeElement_Name"
+        display_name: "Element Name"
+        data_type: "string"
+        nullable: true
+        description: "Name of recipe element"
+      - name: "RecipeElement_Description"
+        display_name: "Element Description"
+        data_type: "string"
+        nullable: true
+        description: "Description of recipe element"
+
+  recipe_element_parameters:
+    name: "recipe_element_parameters"
+    display_name: "Recipe Element Parameters"
+    description: "Legacy element parameters table (for compatibility)"
+    data_source_attr: "element_param_rows"
+    fields:
+      - name: "recipe_path"
+        display_name: "Recipe Path"
+        data_type: "string"
+        key_type: "FOREIGN"
+        nullable: false
+        description: "Foreign key to recipe elements"
+      - name: "level"
+        display_name: "Hierarchy Level"
+        data_type: "integer"
+        nullable: false
+        description: "Depth level in recipe hierarchy"
+      - name: "RecipeElement_ID"
+        display_name: "Element ID"
+        data_type: "string"
+        key_type: "FOREIGN"
+        nullable: true
+        description: "Foreign key to recipe element"
+      - name: "RecipeElement_Name"
+        display_name: "Element Name"
+        data_type: "string"
+        nullable: true
+        description: "Name of recipe element"
+      - name: "Parameter_ID"
+        display_name: "Parameter ID"
+        data_type: "string"
+        nullable: true
+        description: "Parameter identifier"
+      - name: "Parameter_Description"
+        display_name: "Parameter Description"
+        data_type: "string"
+        nullable: true
+        description: "Parameter description"
+      - name: "Parameter_Type"
+        display_name: "Parameter Type"
+        data_type: "string"
+        nullable: true
+        description: "Parameter type"
+      - name: "Parameter_QuantityString"
+        display_name: "Quantity"
+        data_type: "string"
+        nullable: true
+        description: "Parameter quantity"
+      - name: "Parameter_UnitOfMeasure"
+        display_name: "Unit of Measure"
+        data_type: "string"
+        nullable: true
+        description: "Unit of measurement"
+
+  recipe_steps:
+    name: "recipe_steps"
+    display_name: "Process Steps"
+    description: "Flattened steps with hierarchy information"
+    data_source_attr: "step_rows"
+    fields:
+      - name: "recipe_path"
+        display_name: "Recipe Path"
+        data_type: "string"
+        key_type: "FOREIGN"
+        nullable: false
+        description: "Foreign key to recipe elements"
+      - name: "parent_path"
+        display_name: "Parent Path"
+        data_type: "string"
+        nullable: true
+        description: "Parent element path"
+      - name: "level"
+        display_name: "Hierarchy Level"
+        data_type: "integer"
+        nullable: false
+        description: "Depth level in recipe hierarchy"
+      - name: "Step_ID"
+        display_name: "Step ID"
+        data_type: "string"
+        key_type: "PRIMARY"
+        nullable: false
+        description: "Primary identifier for process step"
+      - name: "Step_Name"
+        display_name: "Step Name"
+        data_type: "string"
+        nullable: true
+        description: "Name of process step"
+      - name: "Step_RecipeElementID_ref"
+        display_name: "Recipe Element Reference"
+        data_type: "string"
+        nullable: true
+        description: "Reference to recipe element"
+      - name: "EquipmentRequirement_EquipmentID"
+        display_name: "Equipment ID"
+        data_type: "string"
+        nullable: true
+        description: "Required equipment identifier"
+
+  recipe_transitions:
+    name: "recipe_transitions"
+    display_name: "Process Transitions"
+    description: "Process transitions with path hints"
+    data_source_attr: "trans_rows"
+    fields:
+      - name: "recipe_path"
+        display_name: "Recipe Path"
+        data_type: "string"
+        nullable: false
+        description: "Recipe element path"
+      - name: "level"
+        display_name: "Hierarchy Level"
+        data_type: "integer"
+        nullable: false
+        description: "Depth level in recipe hierarchy"
+      - name: "Transition_ID"
+        display_name: "Transition ID"
+        data_type: "string"
+        key_type: "PRIMARY"
+        nullable: false
+        description: "Primary identifier for transition"
+      - name: "FromID"
+        display_name: "From Step ID"
+        data_type: "string"
+        key_type: "FOREIGN"
+        nullable: true
+        description: "Source step identifier"
+      - name: "ToID"
+        display_name: "To Step ID"
+        data_type: "string"
+        key_type: "FOREIGN"
+        nullable: true
+        description: "Target step identifier"
+      - name: "From_path_hint"
+        display_name: "From Path Hint"
+        data_type: "string"
+        nullable: true
+        description: "Source step path hint"
+      - name: "To_path_hint"
+        display_name: "To Path Hint"
+        data_type: "string"
+        nullable: true
+        description: "Target step path hint"
+
+  material_definitions:
+    name: "material_definitions"
+    display_name: "Material Definitions"
+    description: "Material library with properties and storage"
+    data_source_attr: "material_def_rows"
+    fields:
+      - name: "MaterialDefinition_ID"
+        display_name: "Material ID"
+        data_type: "string"
+        key_type: "PRIMARY"
+        nullable: false
+        description: "Primary identifier for material"
+      - name: "MaterialDefinition_Name"
+        display_name: "Material Name"
+        data_type: "string"
+        nullable: true
+        description: "Name of material"
+      - name: "MaterialDefinition_Description"
+        display_name: "Description"
+        data_type: "string"
+        nullable: true
+        description: "Material description"
+      - name: "MaterialDefinition_Type"
+        display_name: "Material Type"
+        data_type: "string"
+        nullable: true
+        description: "Type of material"
+      - name: "StorageRequirements_Temperature"
+        display_name: "Storage Temperature"
+        data_type: "string"
+        nullable: true
+        description: "Required storage temperature"
+      - name: "StorageRequirements_Humidity"
+        display_name: "Storage Humidity"
+        data_type: "string"
+        nullable: true
+        description: "Required storage humidity"
+      - name: "StorageRequirements_Container"
+        display_name: "Storage Container"
+        data_type: "string"
+        nullable: true
+        description: "Required storage container"
+
+  material_properties:
+    name: "material_properties"
+    display_name: "Material Properties"
+    description: "Detailed material properties catalog"
+    data_source_attr: "material_property_rows"
+    fields:
+      - name: "MaterialDefinition_ID"
+        display_name: "Material ID"
+        data_type: "string"
+        key_type: "FOREIGN"
+        nullable: false
+        description: "Foreign key to material definition"
+      - name: "Property_ID"
+        display_name: "Property ID"
+        data_type: "string"
+        nullable: true
+        description: "Property identifier"
+      - name: "Property_Description"
+        display_name: "Property Description"
+        data_type: "string"
+        nullable: true
+        description: "Property description"
+      - name: "Property_Value"
+        display_name: "Property Value"
+        data_type: "string"
+        nullable: true
+        description: "Property value"
+      - name: "Property_UnitOfMeasure"
+        display_name: "Unit of Measure"
+        data_type: "string"
+        nullable: true
+        description: "Unit of measurement"
+      - name: "Property_DataType"
+        display_name: "Data Type"
+        data_type: "string"
+        nullable: true
+        description: "Data type of property"
+
+  process_inputs:
+    name: "process_inputs"
+    display_name: "Process Inputs"
+    description: "Process inputs with material flow tracking"
+    data_source_attr: "process_input_rows"
+    fields:
+      - name: "recipe_path"
+        display_name: "Recipe Path"
+        data_type: "string"
+        nullable: false
+        description: "Recipe element path"
+      - name: "level"
+        display_name: "Hierarchy Level"
+        data_type: "integer"
+        nullable: false
+        description: "Depth level in recipe hierarchy"
+      - name: "Step_ID"
+        display_name: "Step ID"
+        data_type: "string"
+        key_type: "FOREIGN"
+        nullable: true
+        description: "Foreign key to process step"
+      - name: "Step_Name"
+        display_name: "Step Name"
+        data_type: "string"
+        nullable: true
+        description: "Name of process step"
+      - name: "MaterialDefinition_ID"
+        display_name: "Material ID"
+        data_type: "string"
+        key_type: "FOREIGN"
+        nullable: true
+        description: "Foreign key to material definition"
+      - name: "Quantity"
+        display_name: "Quantity"
+        data_type: "string"
+        nullable: true
+        description: "Input quantity"
+      - name: "UnitOfMeasure"
+        display_name: "Unit of Measure"
+        data_type: "string"
+        nullable: true
+        description: "Unit of measurement"
+      - name: "Note"
+        display_name: "Note"
+        data_type: "string"
+        nullable: true
+        description: "Additional notes"
+
+  process_outputs:
+    name: "process_outputs"
+    display_name: "Process Outputs"
+    description: "Process outputs with material flow tracking"
+    data_source_attr: "process_output_rows"
+    fields:
+      - name: "recipe_path"
+        display_name: "Recipe Path"
+        data_type: "string"
+        nullable: false
+        description: "Recipe element path"
+      - name: "level"
+        display_name: "Hierarchy Level"
+        data_type: "integer"
+        nullable: false
+        description: "Depth level in recipe hierarchy"
+      - name: "Step_ID"
+        display_name: "Step ID"
+        data_type: "string"
+        key_type: "FOREIGN"
+        nullable: true
+        description: "Foreign key to process step"
+      - name: "Step_Name"
+        display_name: "Step Name"
+        data_type: "string"
+        nullable: true
+        description: "Name of process step"
+      - name: "MaterialDefinition_ID"
+        display_name: "Material ID"
+        data_type: "string"
+        key_type: "FOREIGN"
+        nullable: true
+        description: "Foreign key to material definition"
+      - name: "Quantity"
+        display_name: "Quantity"
+        data_type: "string"
+        nullable: true
+        description: "Output quantity"
+      - name: "UnitOfMeasure"
+        display_name: "Unit of Measure"
+        data_type: "string"
+        nullable: true
+        description: "Unit of measurement"
+      - name: "Note"
+        display_name: "Note"
+        data_type: "string"
+        nullable: true
+        description: "Additional notes"

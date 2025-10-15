@@ -1,0 +1,20 @@
+{% macro render_meta_info(title, items, css_class="meta-info") %}
+<div class="{{ css_class }}">
+    <h2>{{ title }}</h2>
+    <div class="meta-grid">
+        {% for item in items %}
+        <div class="meta-item">
+            <strong>{{ item.label }}</strong>
+            <span>{{ item.value }}</span>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endmacro %}
+
+{% macro meta_item(label, value) %}
+<div class="meta-item">
+    <strong>{{ label }}</strong>
+    <span>{{ value }}</span>
+</div>
+{% endmacro %}

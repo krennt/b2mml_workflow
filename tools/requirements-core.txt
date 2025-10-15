@@ -1,0 +1,8 @@
+# Core Dependencies for B2MML Analyzer
+# These are the minimum required dependencies for basic functionality
+
+# Configuration and data handling
+PyYAML>=6.0,<8.0
+
+# Essential for production usage
+# Note: pytest moved to dev requirements as it's only needed for development
