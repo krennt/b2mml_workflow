@@ -1,0 +1,300 @@
+{
+  "MaterialDefinitions": {
+    "MaterialDefinition": [
+      {
+        "ID": "MAT_COFFEE_GROUNDS",
+        "Name": "Arabica Coffee Grounds",
+        "Description": "Premium ground coffee beans, medium roast",
+        "MaterialType": "RawMaterial",
+        "Properties": {
+          "Property": [
+            {
+              "ID": "GRIND_SIZE",
+              "Description": "Coffee grind size",
+              "Value": "Medium",
+              "DataType": "String"
+            },
+            {
+              "ID": "ROAST_LEVEL",
+              "Description": "Roast level",
+              "Value": "Medium",
+              "DataType": "String"
+            },
+            {
+              "ID": "CAFFEINE_CONTENT",
+              "Description": "Caffeine content per tablespoon",
+              "Value": "63",
+              "UnitOfMeasure": "mg",
+              "DataType": "Numeric"
+            }
+          ]
+        },
+        "StorageRequirements": {
+          "Temperature": "Room Temperature",
+          "Humidity": "Low",
+          "Container": "Airtight"
+        }
+      },
+      {
+        "ID": "MAT_WATER",
+        "Name": "Filtered Water",
+        "Description": "Clean filtered water for brewing",
+        "MaterialType": "RawMaterial",
+        "Properties": {
+          "Property": [
+            {
+              "ID": "PURITY_LEVEL",
+              "Description": "Water purity level",
+              "Value": "Filtered",
+              "DataType": "String"
+            },
+            {
+              "ID": "MINERAL_CONTENT",
+              "Description": "Total dissolved solids",
+              "Value": "150",
+              "UnitOfMeasure": "ppm",
+              "DataType": "Numeric"
+            }
+          ]
+        }
+      },
+      {
+        "ID": "MAT_HOT_WATER",
+        "Name": "Hot Water",
+        "Description": "Heated water at brewing temperature",
+        "MaterialType": "Intermediate",
+        "Properties": {
+          "Property": [
+            {
+              "ID": "TEMPERATURE",
+              "Description": "Water temperature",
+              "Value": "200",
+              "UnitOfMeasure": "F",
+              "DataType": "Numeric"
+            }
+          ]
+        }
+      },
+      {
+        "ID": "MAT_COFFEE_SLURRY",
+        "Name": "Coffee Grounds Slurry",
+        "Description": "Coffee grounds mixed with hot water",
+        "MaterialType": "Intermediate",
+        "Properties": {
+          "Property": [
+            {
+              "ID": "EXTRACTION_STATE",
+              "Description": "Extraction progress",
+              "Value": "Initial",
+              "DataType": "String"
+            }
+          ]
+        }
+      },
+      {
+        "ID": "MAT_BREWED_COFFEE",
+        "Name": "Brewed Coffee",
+        "Description": "Finished coffee beverage",
+        "MaterialType": "FinishedGood",
+        "Properties": {
+          "Property": [
+            {
+              "ID": "STRENGTH",
+              "Description": "Coffee strength",
+              "Value": "Medium",
+              "DataType": "String"
+            },
+            {
+              "ID": "VOLUME",
+              "Description": "Final volume",
+              "Value": "8",
+              "UnitOfMeasure": "ounces",
+              "DataType": "Numeric"
+            }
+          ]
+        }
+      },
+      {
+        "ID": "MAT_USED_GROUNDS",
+        "Name": "Used Coffee Grounds",
+        "Description": "Spent coffee grounds after extraction",
+        "MaterialType": "Waste",
+        "Properties": {
+          "Property": [
+            {
+              "ID": "MOISTURE_CONTENT",
+              "Description": "Retained moisture",
+              "Value": "High",
+              "DataType": "String"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "MasterRecipe": {
+    "ID": "COFFEE_MATERIALS_001",
+    "Description": "Coffee Recipe with Material Definition Library and Process Flows - Demonstrates advanced B2MML database normalization with MaterialReference parameters, complete material lifecycle (Raw→Intermediate→Finished/Waste), and comprehensive process flow tracking. This example illustrates how to properly separate material definitions from process parameters and track material transformations through manufacturing steps.",
+    "Formula": {
+      "Parameter": [
+        {
+          "ID": "COFFEE_GROUNDS",
+          "Description": "Ground coffee beans",
+          "ParameterType": "MaterialReference",
+          "MaterialDefinitionID": "MAT_COFFEE_GROUNDS",
+          "Value": {
+            "QuantityString": "2",
+            "UnitOfMeasure": "tablespoons"
+          }
+        },
+        {
+          "ID": "WATER",
+          "Description": "Filtered water",
+          "ParameterType": "MaterialReference",
+          "MaterialDefinitionID": "MAT_WATER",
+          "Value": {
+            "QuantityString": "8",
+            "UnitOfMeasure": "ounces"
+          }
+        },
+        {
+          "ID": "BREW_TEMP",
+          "Description": "Water heating temperature",
+          "ParameterType": "ProcessParameter",
+          "Value": {
+            "QuantityString": "200",
+            "UnitOfMeasure": "F"
+          }
+        }
+      ]
+    },
+    "ProcedureLogic": {
+      "Step": [
+        {
+          "ID": "HEAT_WATER",
+          "Name": "Heat Water to Brewing Temperature",
+          "EquipmentRequirement": "KETTLE_001",
+          "ProcessInputs": {
+            "ProcessInput": [
+              {
+                "MaterialDefinitionID": "MAT_WATER",
+                "Quantity": "8",
+                "UnitOfMeasure": "ounces"
+              }
+            ]
+          },
+          "ProcessOutputs": {
+            "ProcessOutput": [
+              {
+                "MaterialDefinitionID": "MAT_HOT_WATER",
+                "Quantity": "8",
+                "UnitOfMeasure": "ounces"
+              }
+            ]
+          }
+        },
+        {
+          "ID": "ADD_GROUNDS",
+          "Name": "Add Coffee Grounds to Maker",
+          "EquipmentRequirement": "COFFEE_MAKER_001",
+          "ProcessInputs": {
+            "ProcessInput": [
+              {
+                "MaterialDefinitionID": "MAT_COFFEE_GROUNDS",
+                "Quantity": "2",
+                "UnitOfMeasure": "tablespoons"
+              }
+            ]
+          },
+          "ProcessOutputs": {
+            "ProcessOutput": [
+              {
+                "MaterialDefinitionID": "MAT_COFFEE_GROUNDS",
+                "Quantity": "2",
+                "UnitOfMeasure": "tablespoons",
+                "Note": "Grounds positioned in filter"
+              }
+            ]
+          }
+        },
+        {
+          "ID": "POUR_WATER",
+          "Name": "Pour Hot Water Over Grounds",
+          "EquipmentRequirement": "COFFEE_MAKER_001",
+          "ProcessInputs": {
+            "ProcessInput": [
+              {
+                "MaterialDefinitionID": "MAT_HOT_WATER",
+                "Quantity": "8",
+                "UnitOfMeasure": "ounces"
+              },
+              {
+                "MaterialDefinitionID": "MAT_COFFEE_GROUNDS",
+                "Quantity": "2",
+                "UnitOfMeasure": "tablespoons",
+                "Note": "From previous step"
+              }
+            ]
+          },
+          "ProcessOutputs": {
+            "ProcessOutput": [
+              {
+                "MaterialDefinitionID": "MAT_COFFEE_SLURRY",
+                "Quantity": "1",
+                "UnitOfMeasure": "batch",
+                "Note": "Grounds saturated with hot water"
+              }
+            ]
+          }
+        },
+        {
+          "ID": "BREW",
+          "Name": "Extract Coffee Through Brewing",
+          "EquipmentRequirement": "COFFEE_MAKER_001",
+          "ProcessInputs": {
+            "ProcessInput": [
+              {
+                "MaterialDefinitionID": "MAT_COFFEE_SLURRY",
+                "Quantity": "1",
+                "UnitOfMeasure": "batch"
+              }
+            ]
+          },
+          "ProcessOutputs": {
+            "ProcessOutput": [
+              {
+                "MaterialDefinitionID": "MAT_BREWED_COFFEE",
+                "Quantity": "8",
+                "UnitOfMeasure": "ounces",
+                "Note": "Final coffee beverage"
+              },
+              {
+                "MaterialDefinitionID": "MAT_USED_GROUNDS",
+                "Quantity": "2",
+                "UnitOfMeasure": "tablespoons",
+                "Note": "Spent grounds for disposal"
+              }
+            ]
+          }
+        }
+      ],
+      "Transition": [
+        {
+          "ID": "HEAT_TO_GROUNDS",
+          "FromID": "HEAT_WATER",
+          "ToID": "ADD_GROUNDS"
+        },
+        {
+          "ID": "GROUNDS_TO_POUR",
+          "FromID": "ADD_GROUNDS",
+          "ToID": "POUR_WATER"
+        },
+        {
+          "ID": "POUR_TO_BREW",
+          "FromID": "POUR_WATER",
+          "ToID": "BREW"
+        }
+      ]
+    }
+  }
+}

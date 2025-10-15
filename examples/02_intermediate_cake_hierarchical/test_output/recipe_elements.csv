@@ -1,0 +1,7 @@
+recipe_path,level,RecipeElement.ID,RecipeElement.Name,RecipeElement.Description
+DEMO_CAKE_001,0,DEMO_CAKE_001,MasterRecipeRoot,Intermediate Cake Recipe with 2-Level Hierarchy
+DEMO_CAKE_001/MIXING_PHASE,1,MIXING_PHASE,Mixing Phase,Combine dry and wet ingredients
+DEMO_CAKE_001/MIXING_PHASE/DRY_MIXING,2,DRY_MIXING,Dry Ingredient Mixing,Mix flour and other dry ingredients
+DEMO_CAKE_001/MIXING_PHASE/WET_MIXING,2,WET_MIXING,Wet Ingredient Mixing,Mix eggs and other wet ingredients
+DEMO_CAKE_001/MIXING_PHASE/FINAL_MIXING,2,FINAL_MIXING,Final Mixing,Combine wet and dry ingredients
+DEMO_CAKE_001/BAKING_PHASE,1,BAKING_PHASE,Baking Phase,Bake the prepared batter

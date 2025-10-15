@@ -1,7 +1,7 @@
 {
   "MasterRecipe": {
     "ID": "DEMO_CAKE_001",
-    "Description": "Demonstration Cake Recipe for Database Schema Education",
+    "Description": "Intermediate Cake Recipe - Demonstrates 2-level hierarchical structure with nested RecipeElements and distributed parameters across hierarchy levels. This example illustrates advanced database concepts: parameter scope distribution (Master vs Element.Level1), hierarchical recipe elements catalog, and parent-child relationships through path columns for moderate complexity manufacturing processes.",
     "Formula": {
       "Parameter": [
         {

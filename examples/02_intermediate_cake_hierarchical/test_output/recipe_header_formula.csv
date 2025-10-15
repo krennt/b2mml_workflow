@@ -1,0 +1,6 @@
+Section,MasterRecipe.ID,Description,Parameter.ID,Parameter.Description,Parameter.Type,Parameter.QuantityString,Parameter.UnitOfMeasure,Parameter.Scope,Parameter.ElementPath,Parameter.ElementID
+Header,DEMO_CAKE_001,Intermediate Cake Recipe with 2-Level Hierarchy,,,,,,,,
+Formula.Parameter,DEMO_CAKE_001,Intermediate Cake Recipe with 2-Level Hierarchy,FLOUR,All-purpose flour,Material,2.5,cups,Master,DEMO_CAKE_001,DEMO_CAKE_001
+Formula.Parameter,DEMO_CAKE_001,Intermediate Cake Recipe with 2-Level Hierarchy,SUGAR,Granulated sugar,Material,1.5,cups,Master,DEMO_CAKE_001,DEMO_CAKE_001
+Formula.Parameter,DEMO_CAKE_001,Intermediate Cake Recipe with 2-Level Hierarchy,EGGS,Large eggs,Material,3,each,Master,DEMO_CAKE_001,DEMO_CAKE_001
+Formula.Parameter,DEMO_CAKE_001,Intermediate Cake Recipe with 2-Level Hierarchy,BAKE_TEMP,Oven temperature,ProcessParameter,350,F,Master,DEMO_CAKE_001,DEMO_CAKE_001

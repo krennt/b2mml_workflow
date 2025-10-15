@@ -1,0 +1,663 @@
+{
+  "MasterRecipe": {
+    "ID": "COMPLEX_CAKE_001",
+    "Description": "Complex Layer Cake Recipe - Demonstrates deep 4-level hierarchical nesting with substep parameters distributed across multiple hierarchy levels (Master→Phase→Process→Operation). This advanced example illustrates complex database schema concepts: multi-level parameter scope distribution (Element.Level1/2/3), recursive RecipeElement structures, and comprehensive parameter traceability through deep manufacturing hierarchy trees typical in pharmaceutical or specialty food production.",
+    "Formula": {
+      "Parameter": [
+        {
+          "ID": "FLOUR",
+          "Description": "All-purpose flour",
+          "ParameterType": "Material",
+          "Value": {
+            "QuantityString": "3.0",
+            "UnitOfMeasure": "cups"
+          }
+        },
+        {
+          "ID": "SUGAR",
+          "Description": "Granulated sugar",
+          "ParameterType": "Material",
+          "Value": {
+            "QuantityString": "2.0",
+            "UnitOfMeasure": "cups"
+          }
+        },
+        {
+          "ID": "EGGS",
+          "Description": "Large eggs",
+          "ParameterType": "Material",
+          "Value": {
+            "QuantityString": "4",
+            "UnitOfMeasure": "each"
+          }
+        },
+        {
+          "ID": "BUTTER",
+          "Description": "Unsalted butter",
+          "ParameterType": "Material",
+          "Value": {
+            "QuantityString": "1.0",
+            "UnitOfMeasure": "cup"
+          }
+        },
+        {
+          "ID": "CHOCOLATE",
+          "Description": "Dark chocolate",
+          "ParameterType": "Material",
+          "Value": {
+            "QuantityString": "6",
+            "UnitOfMeasure": "oz"
+          }
+        },
+        {
+          "ID": "CREAM",
+          "Description": "Heavy cream",
+          "ParameterType": "Material",
+          "Value": {
+            "QuantityString": "2.0",
+            "UnitOfMeasure": "cups"
+          }
+        }
+      ]
+    },
+    "RecipeElement": [
+      {
+        "ID": "BATTER_PREPARATION",
+        "Name": "Batter Preparation Phase",
+        "Description": "Prepare cake batter with multiple mixing stages",
+        "ProcedureLogic": {
+          "Step": [
+            {
+              "ID": "CREAM_BUTTER_SUGAR",
+              "Name": "Cream Butter and Sugar",
+              "RecipeElementID": "CREAMING_PROCESS",
+              "EquipmentRequirement": "STAND_MIXER_001"
+            },
+            {
+              "ID": "ADD_EGGS_GRADUALLY",
+              "Name": "Add Eggs Gradually",
+              "RecipeElementID": "EGG_INCORPORATION",
+              "EquipmentRequirement": "STAND_MIXER_001"
+            },
+            {
+              "ID": "ALTERNATE_DRY_WET",
+              "Name": "Alternate Dry and Wet Ingredients",
+              "RecipeElementID": "ALTERNATING_ADDITION",
+              "EquipmentRequirement": "STAND_MIXER_001"
+            }
+          ],
+          "Transition": [
+            {
+              "ID": "CREAMING_TO_EGGS",
+              "FromID": "CREAM_BUTTER_SUGAR",
+              "ToID": "ADD_EGGS_GRADUALLY"
+            },
+            {
+              "ID": "EGGS_TO_ALTERNATING",
+              "FromID": "ADD_EGGS_GRADUALLY",
+              "ToID": "ALTERNATE_DRY_WET"
+            }
+          ]
+        },
+        "RecipeElement": [
+          {
+            "ID": "CREAMING_PROCESS",
+            "Name": "Butter and Sugar Creaming",
+            "Description": "Cream butter and sugar to proper consistency",
+            "Formula": {
+              "Parameter": [
+                {
+                  "ID": "CREAMING_SPEED",
+                  "Description": "Mixer speed for creaming",
+                  "ParameterType": "ProcessParameter",
+                  "Value": {
+                    "QuantityString": "4",
+                    "UnitOfMeasure": "speed_setting"
+                  }
+                },
+                {
+                  "ID": "CREAMING_TIME",
+                  "Description": "Duration of creaming process",
+                  "ParameterType": "ProcessParameter",
+                  "Value": {
+                    "QuantityString": "5",
+                    "UnitOfMeasure": "minutes"
+                  }
+                },
+                {
+                  "ID": "TARGET_TEXTURE",
+                  "Description": "Target consistency description",
+                  "ParameterType": "QualityParameter",
+                  "Value": {
+                    "QuantityString": "light_and_fluffy",
+                    "UnitOfMeasure": "texture_descriptor"
+                  }
+                }
+              ]
+            },
+            "ProcedureLogic": {
+              "Step": [
+                {
+                  "ID": "START_CREAMING",
+                  "Name": "Start Creaming Process",
+                  "RecipeElementID": "INITIAL_MIXING",
+                  "EquipmentRequirement": "STAND_MIXER_001"
+                },
+                {
+                  "ID": "CHECK_CONSISTENCY",
+                  "Name": "Check Mixture Consistency",
+                  "RecipeElementID": "TEXTURE_EVALUATION",
+                  "EquipmentRequirement": "VISUAL_INSPECTION"
+                }
+              ],
+              "Transition": {
+                "ID": "START_TO_CHECK",
+                "FromID": "START_CREAMING",
+                "ToID": "CHECK_CONSISTENCY"
+              }
+            },
+            "RecipeElement": [
+              {
+                "ID": "INITIAL_MIXING",
+                "Name": "Initial Mixing Phase",
+                "Description": "Start mixing at lower speed then increase",
+                "Formula": {
+                  "Parameter": [
+                    {
+                      "ID": "INITIAL_SPEED",
+                      "Description": "Starting mixer speed",
+                      "ParameterType": "ProcessParameter",
+                      "Value": {
+                        "QuantityString": "2",
+                        "UnitOfMeasure": "speed_setting"
+                      }
+                    },
+                    {
+                      "ID": "RAMP_UP_TIME",
+                      "Description": "Time to reach target speed",
+                      "ParameterType": "ProcessParameter",
+                      "Value": {
+                        "QuantityString": "30",
+                        "UnitOfMeasure": "seconds"
+                      }
+                    }
+                  ]
+                },
+                "ProcedureLogic": {
+                  "Step": [
+                    {
+                      "ID": "LOW_SPEED_START",
+                      "Name": "Start at Low Speed",
+                      "EquipmentRequirement": "STAND_MIXER_001"
+                    },
+                    {
+                      "ID": "GRADUALLY_INCREASE",
+                      "Name": "Gradually Increase Speed",
+                      "EquipmentRequirement": "STAND_MIXER_001"
+                    }
+                  ],
+                  "Transition": {
+                    "ID": "START_TO_INCREASE",
+                    "FromID": "LOW_SPEED_START",
+                    "ToID": "GRADUALLY_INCREASE"
+                  }
+                }
+              },
+              {
+                "ID": "TEXTURE_EVALUATION",
+                "Name": "Texture Quality Check",
+                "Description": "Evaluate if proper creaming texture is achieved",
+                "Formula": {
+                  "Parameter": [
+                    {
+                      "ID": "CHECK_CRITERIA",
+                      "Description": "Visual and texture criteria",
+                      "ParameterType": "QualityParameter",
+                      "Value": {
+                        "QuantityString": "pale_yellow_fluffy",
+                        "UnitOfMeasure": "appearance"
+                      }
+                    },
+                    {
+                      "ID": "VOLUME_INCREASE",
+                      "Description": "Expected volume increase",
+                      "ParameterType": "QualityParameter",
+                      "Value": {
+                        "QuantityString": "50",
+                        "UnitOfMeasure": "percent"
+                      }
+                    }
+                  ]
+                },
+                "ProcedureLogic": {
+                  "Step": [
+                    {
+                      "ID": "VISUAL_CHECK",
+                      "Name": "Visual Inspection",
+                      "EquipmentRequirement": "VISUAL_INSPECTION"
+                    },
+                    {
+                      "ID": "TEXTURE_TEST",
+                      "Name": "Texture Feel Test",
+                      "EquipmentRequirement": "MANUAL_TEST"
+                    }
+                  ],
+                  "Transition": {
+                    "ID": "VISUAL_TO_TEXTURE",
+                    "FromID": "VISUAL_CHECK",
+                    "ToID": "TEXTURE_TEST"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "ID": "EGG_INCORPORATION",
+            "Name": "Egg Addition Process",
+            "Description": "Add eggs one at a time with proper mixing",
+            "Formula": {
+              "Parameter": [
+                {
+                  "ID": "EGG_ADDITION_SPEED",
+                  "Description": "Mixer speed during egg addition",
+                  "ParameterType": "ProcessParameter",
+                  "Value": {
+                    "QuantityString": "3",
+                    "UnitOfMeasure": "speed_setting"
+                  }
+                },
+                {
+                  "ID": "MIX_TIME_PER_EGG",
+                  "Description": "Mixing time after each egg",
+                  "ParameterType": "ProcessParameter",
+                  "Value": {
+                    "QuantityString": "45",
+                    "UnitOfMeasure": "seconds"
+                  }
+                }
+              ]
+            },
+            "ProcedureLogic": {
+              "Step": [
+                {
+                  "ID": "ADD_EGG_1",
+                  "Name": "Add First Egg",
+                  "RecipeElementID": "SINGLE_EGG_ADDITION",
+                  "EquipmentRequirement": "STAND_MIXER_001"
+                },
+                {
+                  "ID": "ADD_EGG_2",
+                  "Name": "Add Second Egg",
+                  "RecipeElementID": "SINGLE_EGG_ADDITION",
+                  "EquipmentRequirement": "STAND_MIXER_001"
+                },
+                {
+                  "ID": "ADD_EGG_3",
+                  "Name": "Add Third Egg",
+                  "RecipeElementID": "SINGLE_EGG_ADDITION",
+                  "EquipmentRequirement": "STAND_MIXER_001"
+                },
+                {
+                  "ID": "ADD_EGG_4",
+                  "Name": "Add Fourth Egg",
+                  "RecipeElementID": "SINGLE_EGG_ADDITION",
+                  "EquipmentRequirement": "STAND_MIXER_001"
+                }
+              ],
+              "Transition": [
+                {
+                  "ID": "EGG1_TO_EGG2",
+                  "FromID": "ADD_EGG_1",
+                  "ToID": "ADD_EGG_2"
+                },
+                {
+                  "ID": "EGG2_TO_EGG3",
+                  "FromID": "ADD_EGG_2",
+                  "ToID": "ADD_EGG_3"
+                },
+                {
+                  "ID": "EGG3_TO_EGG4",
+                  "FromID": "ADD_EGG_3",
+                  "ToID": "ADD_EGG_4"
+                }
+              ]
+            },
+            "RecipeElement": {
+              "ID": "SINGLE_EGG_ADDITION",
+              "Name": "Single Egg Addition Procedure",
+              "Description": "Standard procedure for adding one egg",
+              "Formula": {
+                "Parameter": [
+                  {
+                    "ID": "EGG_TEMPERATURE",
+                    "Description": "Egg temperature before addition",
+                    "ParameterType": "ProcessParameter",
+                    "Value": {
+                      "QuantityString": "70",
+                      "UnitOfMeasure": "F"
+                    }
+                  },
+                  {
+                    "ID": "INCORPORATION_TIME",
+                    "Description": "Time to fully incorporate egg",
+                    "ParameterType": "ProcessParameter",
+                    "Value": {
+                      "QuantityString": "45",
+                      "UnitOfMeasure": "seconds"
+                    }
+                  }
+                ]
+              },
+              "ProcedureLogic": {
+                "Step": [
+                  {
+                    "ID": "CRACK_EGG",
+                    "Name": "Crack Egg",
+                    "EquipmentRequirement": "MIXING_BOWL"
+                  },
+                  {
+                    "ID": "BLEND_THOROUGHLY",
+                    "Name": "Blend Until Incorporated",
+                    "EquipmentRequirement": "STAND_MIXER_001"
+                  }
+                ],
+                "Transition": {
+                  "ID": "CRACK_TO_BLEND",
+                  "FromID": "CRACK_EGG",
+                  "ToID": "BLEND_THOROUGHLY"
+                }
+              }
+            }
+          },
+          {
+            "ID": "ALTERNATING_ADDITION",
+            "Name": "Alternating Dry and Wet Addition",
+            "Description": "Add flour mixture and liquid alternately",
+            "Formula": {
+              "Parameter": [
+                {
+                  "ID": "ALTERNATING_SPEED",
+                  "Description": "Mixer speed for alternating additions",
+                  "ParameterType": "ProcessParameter",
+                  "Value": {
+                    "QuantityString": "2",
+                    "UnitOfMeasure": "speed_setting"
+                  }
+                },
+                {
+                  "ID": "MIX_TIME_BETWEEN",
+                  "Description": "Mix time between additions",
+                  "ParameterType": "ProcessParameter",
+                  "Value": {
+                    "QuantityString": "20",
+                    "UnitOfMeasure": "seconds"
+                  }
+                }
+              ]
+            },
+            "ProcedureLogic": {
+              "Step": [
+                {
+                  "ID": "ADD_FLOUR_1",
+                  "Name": "Add First Third of Flour",
+                  "EquipmentRequirement": "STAND_MIXER_001"
+                },
+                {
+                  "ID": "ADD_MILK_1",
+                  "Name": "Add Half of Milk",
+                  "EquipmentRequirement": "STAND_MIXER_001"
+                },
+                {
+                  "ID": "ADD_FLOUR_2",
+                  "Name": "Add Second Third of Flour",
+                  "EquipmentRequirement": "STAND_MIXER_001"
+                },
+                {
+                  "ID": "ADD_MILK_2",
+                  "Name": "Add Remaining Milk",
+                  "EquipmentRequirement": "STAND_MIXER_001"
+                },
+                {
+                  "ID": "ADD_FLOUR_3",
+                  "Name": "Add Final Third of Flour",
+                  "EquipmentRequirement": "STAND_MIXER_001"
+                }
+              ],
+              "Transition": [
+                {
+                  "ID": "FLOUR1_TO_MILK1",
+                  "FromID": "ADD_FLOUR_1",
+                  "ToID": "ADD_MILK_1"
+                },
+                {
+                  "ID": "MILK1_TO_FLOUR2",
+                  "FromID": "ADD_MILK_1",
+                  "ToID": "ADD_FLOUR_2"
+                },
+                {
+                  "ID": "FLOUR2_TO_MILK2",
+                  "FromID": "ADD_FLOUR_2",
+                  "ToID": "ADD_MILK_2"
+                },
+                {
+                  "ID": "MILK2_TO_FLOUR3",
+                  "FromID": "ADD_MILK_2",
+                  "ToID": "ADD_FLOUR_3"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "ID": "BAKING_PHASE",
+        "Name": "Baking Phase",
+        "Description": "Bake cake layers with temperature control",
+        "Formula": {
+          "Parameter": [
+            {
+              "ID": "OVEN_TEMP",
+              "Description": "Baking temperature",
+              "ParameterType": "ProcessParameter",
+              "Value": {
+                "QuantityString": "350",
+                "UnitOfMeasure": "F"
+              }
+            },
+            {
+              "ID": "BAKE_TIME",
+              "Description": "Total baking time",
+              "ParameterType": "ProcessParameter",
+              "Value": {
+                "QuantityString": "25",
+                "UnitOfMeasure": "minutes"
+              }
+            }
+          ]
+        },
+        "ProcedureLogic": {
+          "Step": [
+            {
+              "ID": "PREHEAT_OVEN",
+              "Name": "Preheat Oven",
+              "RecipeElementID": "OVEN_PREHEATING",
+              "EquipmentRequirement": "CONVECTION_OVEN_001"
+            },
+            {
+              "ID": "BAKE_LAYERS",
+              "Name": "Bake Cake Layers",
+              "RecipeElementID": "LAYER_BAKING",
+              "EquipmentRequirement": "CONVECTION_OVEN_001"
+            }
+          ],
+          "Transition": {
+            "ID": "PREHEAT_TO_BAKE",
+            "FromID": "PREHEAT_OVEN",
+            "ToID": "BAKE_LAYERS"
+          }
+        },
+        "RecipeElement": [
+          {
+            "ID": "OVEN_PREHEATING",
+            "Name": "Oven Preheating Process",
+            "Description": "Properly preheat oven to ensure even baking",
+            "Formula": {
+              "Parameter": {
+                "ID": "PREHEAT_TIME",
+                "Description": "Time to fully preheat oven",
+                "ParameterType": "ProcessParameter",
+                "Value": {
+                  "QuantityString": "15",
+                  "UnitOfMeasure": "minutes"
+                }
+              }
+            },
+            "ProcedureLogic": {
+              "Step": [
+                {
+                  "ID": "SET_TEMPERATURE",
+                  "Name": "Set Oven Temperature",
+                  "EquipmentRequirement": "CONVECTION_OVEN_001"
+                },
+                {
+                  "ID": "WAIT_FOR_READY",
+                  "Name": "Wait for Ready Signal",
+                  "EquipmentRequirement": "CONVECTION_OVEN_001"
+                }
+              ],
+              "Transition": {
+                "ID": "SET_TO_WAIT",
+                "FromID": "SET_TEMPERATURE",
+                "ToID": "WAIT_FOR_READY"
+              }
+            }
+          },
+          {
+            "ID": "LAYER_BAKING",
+            "Name": "Layer Baking Process",
+            "Description": "Bake cake layers with doneness testing",
+            "Formula": {
+              "Parameter": [
+                {
+                  "ID": "ROTATION_TIME",
+                  "Description": "When to rotate pans",
+                  "ParameterType": "ProcessParameter",
+                  "Value": {
+                    "QuantityString": "12",
+                    "UnitOfMeasure": "minutes"
+                  }
+                },
+                {
+                  "ID": "TEST_START_TIME",
+                  "Description": "When to start doneness testing",
+                  "ParameterType": "ProcessParameter",
+                  "Value": {
+                    "QuantityString": "20",
+                    "UnitOfMeasure": "minutes"
+                  }
+                }
+              ]
+            },
+            "ProcedureLogic": {
+              "Step": [
+                {
+                  "ID": "INITIAL_BAKE",
+                  "Name": "Initial Baking Period",
+                  "EquipmentRequirement": "CONVECTION_OVEN_001"
+                },
+                {
+                  "ID": "ROTATE_PANS",
+                  "Name": "Rotate Cake Pans",
+                  "EquipmentRequirement": "CONVECTION_OVEN_001"
+                },
+                {
+                  "ID": "TEST_DONENESS",
+                  "Name": "Test for Doneness",
+                  "RecipeElementID": "DONENESS_TESTING",
+                  "EquipmentRequirement": "TOOTHPICK_TESTER"
+                }
+              ],
+              "Transition": [
+                {
+                  "ID": "INITIAL_TO_ROTATE",
+                  "FromID": "INITIAL_BAKE",
+                  "ToID": "ROTATE_PANS"
+                },
+                {
+                  "ID": "ROTATE_TO_TEST",
+                  "FromID": "ROTATE_PANS",
+                  "ToID": "TEST_DONENESS"
+                }
+              ]
+            },
+            "RecipeElement": {
+              "ID": "DONENESS_TESTING",
+              "Name": "Doneness Testing Procedure",
+              "Description": "Test cake layers for proper doneness",
+              "Formula": {
+                "Parameter": [
+                  {
+                    "ID": "TEST_CRITERIA",
+                    "Description": "What to look for in doneness test",
+                    "ParameterType": "QualityParameter",
+                    "Value": {
+                      "QuantityString": "clean_toothpick_springs_back",
+                      "UnitOfMeasure": "test_result"
+                    }
+                  },
+                  {
+                    "ID": "RETEST_INTERVAL",
+                    "Description": "How often to retest if not done",
+                    "ParameterType": "ProcessParameter",
+                    "Value": {
+                      "QuantityString": "2",
+                      "UnitOfMeasure": "minutes"
+                    }
+                  }
+                ]
+              },
+              "ProcedureLogic": {
+                "Step": [
+                  {
+                    "ID": "TOOTHPICK_TEST",
+                    "Name": "Insert Toothpick Test",
+                    "EquipmentRequirement": "TOOTHPICK_TESTER"
+                  },
+                  {
+                    "ID": "SPRING_TEST",
+                    "Name": "Center Spring Back Test",
+                    "EquipmentRequirement": "MANUAL_TEST"
+                  }
+                ],
+                "Transition": {
+                  "ID": "TOOTHPICK_TO_SPRING",
+                  "FromID": "TOOTHPICK_TEST",
+                  "ToID": "SPRING_TEST"
+                }
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "ProcedureLogic": {
+      "Step": [
+        {
+          "ID": "PREPARE_BATTER",
+          "Name": "Prepare Cake Batter",
+          "RecipeElementID": "BATTER_PREPARATION"
+        },
+        {
+          "ID": "BAKE_CAKE",
+          "Name": "Bake Cake Layers",
+          "RecipeElementID": "BAKING_PHASE"
+        }
+      ],
+      "Transition": {
+        "ID": "BATTER_TO_BAKING",
+        "FromID": "PREPARE_BATTER",
+        "ToID": "BAKE_CAKE"
+      }
+    }
+  }
+}

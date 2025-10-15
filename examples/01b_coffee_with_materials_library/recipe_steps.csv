@@ -1,0 +1,5 @@
+recipe_path,parent_path,level,Step.ID,Step.Name,Step.RecipeElementID.ref,EquipmentRequirement.EquipmentID
+COFFEE_MATERIALS_001,,0,HEAT_WATER,Heat Water to Brewing Temperature,,
+COFFEE_MATERIALS_001,,0,ADD_GROUNDS,Add Coffee Grounds to Maker,,
+COFFEE_MATERIALS_001,,0,POUR_WATER,Pour Hot Water Over Grounds,,
+COFFEE_MATERIALS_001,,0,BREW,Extract Coffee Through Brewing,,

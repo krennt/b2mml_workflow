@@ -2,7 +2,7 @@
 <BatchML xmlns="http://www.mesa.org/xml/B2MML-V0600" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <MasterRecipe>
     <ID>COFFEE_BASIC_001</ID>
-    <Description>Basic Coffee Making Recipe - Minimal Complexity Example</Description>
+    <Description>Basic Coffee Making Recipe</Description>
 
     <Formula>
       <Parameter>

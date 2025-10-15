@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BatchML>
+  <MaterialDefinitions>
+    <MaterialDefinition>
+      <ID>MAT_COFFEE_GROUNDS</ID>
+      <Name>Arabica Coffee Grounds</Name>
+      <Description>Premium ground coffee beans, medium roast</Description>
+      <MaterialType>RawMaterial</MaterialType>
+      <Properties>
+        <Property>
+          <ID>GRIND_SIZE</ID>
+          <Description>Coffee grind size</Description>
+          <Value>Medium</Value>
+          <DataType>String</DataType>
+        </Property>
+        <Property>
+          <ID>ROAST_LEVEL</ID>
+          <Description>Roast level</Description>
+          <Value>Medium</Value>
+          <DataType>String</DataType>
+        </Property>
+        <Property>
+          <ID>CAFFEINE_CONTENT</ID>
+          <Description>Caffeine content per tablespoon</Description>
+          <Value>63</Value>
+          <UnitOfMeasure>mg</UnitOfMeasure>
+          <DataType>Numeric</DataType>
+        </Property>
+      </Properties>
+      <StorageRequirements>
+        <Temperature>Room Temperature</Temperature>
+        <Humidity>Low</Humidity>
+        <Container>Airtight</Container>
+      </StorageRequirements>
+    </MaterialDefinition>
+    <MaterialDefinition>
+      <ID>MAT_WATER</ID>
+      <Name>Filtered Water</Name>
+      <Description>Clean filtered water for brewing</Description>
+      <MaterialType>RawMaterial</MaterialType>
+      <Properties>
+        <Property>
+          <ID>PURITY_LEVEL</ID>
+          <Description>Water purity level</Description>
+          <Value>Filtered</Value>
+          <DataType>String</DataType>
+        </Property>
+        <Property>
+          <ID>MINERAL_CONTENT</ID>
+          <Description>Total dissolved solids</Description>
+          <Value>150</Value>
+          <UnitOfMeasure>ppm</UnitOfMeasure>
+          <DataType>Numeric</DataType>
+        </Property>
+      </Properties>
+    </MaterialDefinition>
+    <MaterialDefinition>
+      <ID>MAT_HOT_WATER</ID>
+      <Name>Hot Water</Name>
+      <Description>Heated water at brewing temperature</Description>
+      <MaterialType>Intermediate</MaterialType>
+      <Properties>
+        <Property>
+          <ID>TEMPERATURE</ID>
+          <Description>Water temperature</Description>
+          <Value>200</Value>
+          <UnitOfMeasure>F</UnitOfMeasure>
+          <DataType>Numeric</DataType>
+        </Property>
+      </Properties>
+    </MaterialDefinition>
+    <MaterialDefinition>
+      <ID>MAT_COFFEE_SLURRY</ID>
+      <Name>Coffee Grounds Slurry</Name>
+      <Description>Coffee grounds mixed with hot water</Description>
+      <MaterialType>Intermediate</MaterialType>
+      <Properties>
+        <Property>
+          <ID>EXTRACTION_STATE</ID>
+          <Description>Extraction progress</Description>
+          <Value>Initial</Value>
+          <DataType>String</DataType>
+        </Property>
+      </Properties>
+    </MaterialDefinition>
+    <MaterialDefinition>
+      <ID>MAT_BREWED_COFFEE</ID>
+      <Name>Brewed Coffee</Name>
+      <Description>Finished coffee beverage</Description>
+      <MaterialType>FinishedGood</MaterialType>
+      <Properties>
+        <Property>
+          <ID>STRENGTH</ID>
+          <Description>Coffee strength</Description>
+          <Value>Medium</Value>
+          <DataType>String</DataType>
+        </Property>
+        <Property>
+          <ID>VOLUME</ID>
+          <Description>Final volume</Description>
+          <Value>8</Value>
+          <UnitOfMeasure>ounces</UnitOfMeasure>
+          <DataType>Numeric</DataType>
+        </Property>
+      </Properties>
+    </MaterialDefinition>
+    <MaterialDefinition>
+      <ID>MAT_USED_GROUNDS</ID>
+      <Name>Used Coffee Grounds</Name>
+      <Description>Spent coffee grounds after extraction</Description>
+      <MaterialType>Waste</MaterialType>
+      <Properties>
+        <Property>
+          <ID>MOISTURE_CONTENT</ID>
+          <Description>Retained moisture</Description>
+          <Value>High</Value>
+          <DataType>String</DataType>
+        </Property>
+      </Properties>
+    </MaterialDefinition>
+  </MaterialDefinitions>
+
+  <MasterRecipe>
+    <ID>COFFEE_MATERIALS_001</ID>
+    <Description>Coffee Recipe with Materials Library</Description>
+
+    <Formula>
+      <Parameter>
+        <ID>COFFEE_GROUNDS</ID>
+        <Description>Ground coffee beans</Description>
+        <ParameterType>MaterialReference</ParameterType>
+        <MaterialDefinitionID>MAT_COFFEE_GROUNDS</MaterialDefinitionID>
+        <Value>
+          <QuantityString>2</QuantityString>
+          <UnitOfMeasure>tablespoons</UnitOfMeasure>
+        </Value>
+      </Parameter>
+      <Parameter>
+        <ID>WATER</ID>
+        <Description>Filtered water</Description>
+        <ParameterType>MaterialReference</ParameterType>
+        <MaterialDefinitionID>MAT_WATER</MaterialDefinitionID>
+        <Value>
+          <QuantityString>8</QuantityString>
+          <UnitOfMeasure>ounces</UnitOfMeasure>
+        </Value>
+      </Parameter>
+      <Parameter>
+        <ID>BREW_TEMP</ID>
+        <Description>Water heating temperature</Description>
+        <ParameterType>ProcessParameter</ParameterType>
+        <Value>
+          <QuantityString>200</QuantityString>
+          <UnitOfMeasure>F</UnitOfMeasure>
+        </Value>
+      </Parameter>
+    </Formula>
+
+    <ProcedureLogic>
+      <Step>
+        <ID>HEAT_WATER</ID>
+        <Name>Heat Water to Brewing Temperature</Name>
+        <EquipmentRequirement>KETTLE_001</EquipmentRequirement>
+        <ProcessInputs>
+          <ProcessInput>
+            <MaterialDefinitionID>MAT_WATER</MaterialDefinitionID>
+            <Quantity>8</Quantity>
+            <UnitOfMeasure>ounces</UnitOfMeasure>
+          </ProcessInput>
+        </ProcessInputs>
+        <ProcessOutputs>
+          <ProcessOutput>
+            <MaterialDefinitionID>MAT_HOT_WATER</MaterialDefinitionID>
+            <Quantity>8</Quantity>
+            <UnitOfMeasure>ounces</UnitOfMeasure>
+          </ProcessOutput>
+        </ProcessOutputs>
+      </Step>
+
+      <Step>
+        <ID>ADD_GROUNDS</ID>
+        <Name>Add Coffee Grounds to Maker</Name>
+        <EquipmentRequirement>COFFEE_MAKER_001</EquipmentRequirement>
+        <ProcessInputs>
+          <ProcessInput>
+            <MaterialDefinitionID>MAT_COFFEE_GROUNDS</MaterialDefinitionID>
+            <Quantity>2</Quantity>
+            <UnitOfMeasure>tablespoons</UnitOfMeasure>
+          </ProcessInput>
+        </ProcessInputs>
+        <ProcessOutputs>
+          <ProcessOutput>
+            <MaterialDefinitionID>MAT_COFFEE_GROUNDS</MaterialDefinitionID>
+            <Quantity>2</Quantity>
+            <UnitOfMeasure>tablespoons</UnitOfMeasure>
+            <Note>Grounds positioned in filter</Note>
+          </ProcessOutput>
+        </ProcessOutputs>
+      </Step>
+
+      <Step>
+        <ID>POUR_WATER</ID>
+        <Name>Pour Hot Water Over Grounds</Name>
+        <EquipmentRequirement>COFFEE_MAKER_001</EquipmentRequirement>
+        <ProcessInputs>
+          <ProcessInput>
+            <MaterialDefinitionID>MAT_HOT_WATER</MaterialDefinitionID>
+            <Quantity>8</Quantity>
+            <UnitOfMeasure>ounces</UnitOfMeasure>
+          </ProcessInput>
+          <ProcessInput>
+            <MaterialDefinitionID>MAT_COFFEE_GROUNDS</MaterialDefinitionID>
+            <Quantity>2</Quantity>
+            <UnitOfMeasure>tablespoons</UnitOfMeasure>
+            <Note>From previous step</Note>
+          </ProcessInput>
+        </ProcessInputs>
+        <ProcessOutputs>
+          <ProcessOutput>
+            <MaterialDefinitionID>MAT_COFFEE_SLURRY</MaterialDefinitionID>
+            <Quantity>1</Quantity>
+            <UnitOfMeasure>batch</UnitOfMeasure>
+            <Note>Grounds saturated with hot water</Note>
+          </ProcessOutput>
+        </ProcessOutputs>
+      </Step>
+
+      <Step>
+        <ID>BREW</ID>
+        <Name>Extract Coffee Through Brewing</Name>
+        <EquipmentRequirement>COFFEE_MAKER_001</EquipmentRequirement>
+        <ProcessInputs>
+          <ProcessInput>
+            <MaterialDefinitionID>MAT_COFFEE_SLURRY</MaterialDefinitionID>
+            <Quantity>1</Quantity>
+            <UnitOfMeasure>batch</UnitOfMeasure>
+          </ProcessInput>
+        </ProcessInputs>
+        <ProcessOutputs>
+          <ProcessOutput>
+            <MaterialDefinitionID>MAT_BREWED_COFFEE</MaterialDefinitionID>
+            <Quantity>8</Quantity>
+            <UnitOfMeasure>ounces</UnitOfMeasure>
+            <Note>Final coffee beverage</Note>
+          </ProcessOutput>
+          <ProcessOutput>
+            <MaterialDefinitionID>MAT_USED_GROUNDS</MaterialDefinitionID>
+            <Quantity>2</Quantity>
+            <UnitOfMeasure>tablespoons</UnitOfMeasure>
+            <Note>Spent grounds for disposal</Note>
+          </ProcessOutput>
+        </ProcessOutputs>
+      </Step>
+
+      <Transition>
+        <ID>HEAT_TO_GROUNDS</ID>
+        <FromID>HEAT_WATER</FromID>
+        <ToID>ADD_GROUNDS</ToID>
+      </Transition>
+      <Transition>
+        <ID>GROUNDS_TO_POUR</ID>
+        <FromID>ADD_GROUNDS</FromID>
+        <ToID>POUR_WATER</ToID>
+      </Transition>
+      <Transition>
+        <ID>POUR_TO_BREW</ID>
+        <FromID>POUR_WATER</FromID>
+        <ToID>BREW</ToID>
+      </Transition>
+    </ProcedureLogic>
+  </MasterRecipe>
+</BatchML>

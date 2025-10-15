@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B2MML Recipe Analysis: COMPLEX_CAKE_001</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.5em;
+        }
+
+        .header .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+            margin: 0;
+        }
+
+        .meta-info {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .meta-item {
+            padding: 10px;
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            border-radius: 4px;
+        }
+
+        .meta-item strong {
+            display: block;
+            color: #495057;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+
+        .meta-item span {
+            font-size: 1.1em;
+            color: #212529;
+        }
+
+        .nav-section {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .nav-links a {
+            color: #667eea;
+            text-decoration: none;
+            padding: 8px 16px;
+            border: 1px solid #667eea;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .table-section {
+            background: white;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .table-section h3 {
+            margin: 0;
+            padding: 20px 25px 10px 25px;
+            color: #2c3e50;
+            font-size: 1.4em;
+            border-bottom: 2px solid #ecf0f1;
+        }
+
+        .table-summary {
+            padding: 0 25px 15px 25px;
+            margin: 0;
+            color: #6c757d;
+            font-size: 0.9em;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            padding: 0 25px 25px 25px;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9em;
+        }
+
+        .data-table th {
+            background: #34495e;
+            color: white;
+            padding: 12px 8px;
+            text-align: left;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .data-table td {
+            padding: 8px;
+            border-bottom: 1px solid #ecf0f1;
+            vertical-align: top;
+        }
+
+        .data-table tr.even {
+            background: #f8f9fa;
+        }
+
+        .data-table tr:hover {
+            background: #e3f2fd;
+        }
+
+        .no-data {
+            text-align: center;
+            color: #6c757d;
+            font-style: italic;
+            padding: 20px;
+        }
+
+        .schema-insights {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .schema-insights h2 {
+            color: #2c3e50;
+            margin-top: 0;
+        }
+
+        .insight-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .insight-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 4px solid #28a745;
+        }
+
+        .insight-card h4 {
+            margin: 0 0 10px 0;
+            color: #495057;
+        }
+
+        .insight-card p {
+            margin: 0;
+            color: #6c757d;
+            font-size: 0.9em;
+        }
+
+        .structure-explanation {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            border-left: 5px solid #28a745;
+        }
+
+        .structure-explanation h3 {
+            color: #2c3e50;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .structure-explanation p {
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .complexity-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .metric {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 6px;
+            border-left: 3px solid #667eea;
+        }
+
+        .learning-focus {
+            margin-top: 25px;
+        }
+
+        .learning-focus h4 {
+            color: #495057;
+            margin-bottom: 10px;
+        }
+
+        .learning-focus ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+
+        .learning-focus li {
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        .parameter-breakdown {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 6px;
+            margin: 20px 0;
+            border-left: 4px solid #ffc107;
+        }
+
+        .parameter-breakdown h4 {
+            color: #495057;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .parameter-breakdown code {
+            background: #e9ecef;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.9em;
+            color: #495057;
+        }
+
+        .recursive-insight {
+            background: #e8f4fd;
+            padding: 20px;
+            border-radius: 6px;
+            margin-top: 25px;
+            border-left: 4px solid #17a2b8;
+        }
+
+        .recursive-insight h4 {
+            color: #0c5460;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .recursive-insight ul {
+            margin: 15px 0;
+            padding-left: 20px;
+        }
+
+        .recursive-insight li {
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        .database-diagram {
+            background: white;
+            margin: 30px 0;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .database-diagram h2 {
+            color: #667eea;
+            margin-top: 0;
+        }
+        .database-diagram svg {
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: white;
+        }
+        .diagram-legend {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        .diagram-legend h4 {
+            margin-top: 0;
+            color: #667eea;
+        }
+        .diagram-legend ul {
+            margin: 10px 0 0 0;
+        }
+        .diagram-legend li {
+            margin: 5px 0;
+            font-size: 0.9em;
+        }
+
+        .diagram-controls {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .legend-compact {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .legend-compact span {
+            display: flex;
+            align-items: center;
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+
+        .legend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 2px;
+            margin-right: 8px;
+            display: inline-block;
+        }
+
+        .legend-dot.recipe { background: #667eea; }
+        .legend-dot.process { background: #ed8936; }
+        .legend-dot.material { background: #38b2ac; }
+        .legend-dot.flow { background: #f56565; }
+
+        .diagram-insights {
+            margin-top: 25px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .insight-item {
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+
+        .table-group:hover rect {
+            stroke-width: 3px !important;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #6c757d;
+            font-size: 0.9em;
+            border-top: 1px solid #ecf0f1;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .nav-links {
+                flex-direction: column;
+            }
+
+            .meta-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        /* Mermaid ERD Diagram Styles */
+        .mermaid-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            overflow-x: auto;
+        }
+
+        .mermaid {
+            text-align: center;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .diagram-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .legend-compact {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .legend-compact span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .legend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .legend-dot.recipe { background-color: #4CAF50; }
+        .legend-dot.process { background-color: #2196F3; }
+        .legend-dot.material { background-color: #FF9800; }
+        .legend-dot.flow { background-color: #9C27B0; }
+
+        .diagram-insights {
+            margin-top: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .insight-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 4px solid #667eea;
+        }
+
+        .insight-item strong {
+            color: #495057;
+            display: block;
+            margin-bottom: 8px;
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'base',
+            themeVariables: {
+                primaryColor: '#4CAF50',
+                primaryTextColor: '#333',
+                primaryBorderColor: '#667eea',
+                lineColor: '#667eea',
+                secondaryColor: '#f8f9fa',
+                tertiaryColor: '#e3f2fd'
+            }
+        });
+    </script>
+</head>
+<body>
+    <div class="header">
+        <h1>B2MML Recipe Analysis</h1>
+        <p class="subtitle">Database Schema Development Example: 02b_complex_cake_deep_nesting</p>
+    </div>
+
+    <div class="meta-info">
+        <h2>Analysis Overview</h2>
+        <div class="meta-grid">
+            <div class="meta-item">
+                <strong>Recipe ID</strong>
+                <span>COMPLEX_CAKE_001</span>
+            </div>
+            <div class="meta-item">
+                <strong>Source XML</strong>
+                <span>input.xml</span>
+            </div>
+            <div class="meta-item">
+                <strong>Generated</strong>
+                <span>2025-10-13 19:15:51</span>
+            </div>
+            <div class="meta-item">
+                <strong>Tool Version</strong>
+                <span>b2mml_recipe_to_tables_nested.py</span>
+            </div>
+            <div class="meta-item">
+                <strong>Header Rows</strong>
+                <span>33</span>
+            </div>
+            <div class="meta-item">
+                <strong>Elements</strong>
+                <span>15</span>
+            </div>
+            <div class="meta-item">
+                <strong>Process Steps</strong>
+                <span>37</span>
+            </div>
+            <div class="meta-item">
+                <strong>Transitions</strong>
+                <span>22</span>
+            </div>
+            <div class="meta-item">
+                <strong>Materials</strong>
+                <span>0</span>
+            </div>
+            <div class="meta-item">
+                <strong>Properties</strong>
+                <span>0</span>
+            </div>
+            <div class="meta-item">
+                <strong>Process Inputs</strong>
+                <span>0</span>
+            </div>
+            <div class="meta-item">
+                <strong>Process Outputs</strong>
+                <span>0</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="nav-section">
+        <h3>Quick Navigation</h3>
+        <div class="nav-links">
+            <a href="#header">Header & Formula (Unified Parameters)</a>
+            <a href="#elements">Recipe Elements</a>
+            <a href="#steps">Process Steps</a>
+            <a href="#transitions">Transitions</a>
+            <a href="#insights">Schema Insights</a>
+            <a href="#database-diagram">Database Diagram</a>
+        </div>
+    </div>
+
+    
+        <div class="structure-explanation">
+            <h3>🔍 Structure Analysis: Deep Nesting with Substep Parameters</h3>
+            <p><strong>Plain English:</strong> This is a complex recipe with 4 levels of nesting.
+            Major phases break down into processes, which break down into operations, which have their own
+            detailed substeps. Each level can have its own specific parameters and settings.</p>
+
+            <div class="complexity-metrics">
+                <div class="metric"><strong>Hierarchy Levels:</strong> 4 levels deep</div>
+                <div class="metric"><strong>Process Elements:</strong> 15</div>
+                <div class="metric"><strong>Process Steps:</strong> 37</div>
+                <div class="metric"><strong>Total Parameters:</strong> 58 (32 master + 26 distributed)</div>
+            </div>
+
+            <div class="parameter-breakdown">
+                <h4>📊 Parameter Distribution Across Levels:</h4>
+                <p>This example perfectly demonstrates <strong>distributed parameters</strong> - different settings
+                that apply at specific levels of the manufacturing hierarchy:</p>
+                <ul>
+                    <li><strong>Master Level (32 params):</strong> Global materials (flour, sugar, eggs, etc.)</li>
+                    <li><strong>Process Level:</strong> Phase-specific settings (OVEN_TEMP, CREAMING_SPEED, etc.)</li>
+                    <li><strong>Operation Level:</strong> Detailed controls (INITIAL_SPEED, TEST_CRITERIA, etc.)</li>
+                </ul>
+                <p>Key insight: <code>OVEN_TEMP</code> belongs to <code>BAKING_PHASE</code>, not the master recipe!</p>
+            </div>
+
+            <div class="learning-focus">
+                <h4>Database Learning Focus:</h4>
+                <ul>
+                    <li><strong>Deep recursive structures</strong> - elements containing elements</li>
+                    <li><strong>Distributed parameters</strong> - settings at every level of detail</li>
+                    <li><strong>Path-based relationships</strong> - tracking complex hierarchies</li>
+                    <li><strong>Parameter inheritance</strong> - how settings flow down levels</li>
+                    <li><strong>Complex querying</strong> - finding data across multiple levels</li>
+                </ul>
+            </div>
+        </div>
+        
+
+    
+    <div class="table-section">
+        <h3 id="header">Header & Formula (Unified Parameters)</h3>
+        <p class="table-summary">Rows: 33 | Columns: 11</p>
+        <div class="table-container">
+            <table class="data-table">
+                <thead>
+                    <tr><th>Section</th><th>MasterRecipe.ID</th><th>Description</th><th>Parameter.ID</th><th>Parameter.Description</th><th>Parameter.Type</th><th>Parameter.QuantityString</th><th>Parameter.UnitOfMeasure</th><th>Parameter.Scope</th><th>Parameter.ElementPath</th><th>Parameter.ElementID</th></tr>
+                </thead>
+                <tbody>
+        <tr class="even"><td>Header</td><td>COMPLEX_CAKE_001</td><td>Complex Layer Cake Recipe with 4-Level Deep Nesting</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr class="odd"><td>Formula.Parameter</td><td>COMPLEX_CAKE_001</td><td>Complex Layer Cake Recipe with 4-Level Deep Nesting</td><td>FLOUR</td><td>All-purpose flour</td><td>Material</td><td>3.0</td><td>cups</td><td>Master</td><td>COMPLEX_CAKE_001</td><td>COMPLEX_CAKE_001</td></tr>
+        <tr class="even"><td>Formula.Parameter</td><td>COMPLEX_CAKE_001</td><td>Complex Layer Cake Recipe with 4-Level Deep Nesting</td><td>SUGAR</td><td>Granulated sugar</td><td>Material</td><td>2.0</td><td>cups</td><td>Master</td><td>COMPLEX_CAKE_001</td><td>COMPLEX_CAKE_001</td></tr>
+        <tr class="odd"><td>Formula.Parameter</td><td>COMPLEX_CAKE_001</td><td>Complex Layer Cake Recipe with 4-Level Deep Nesting</td><td>EGGS</td><td>Large eggs</td><td>Material</td><td>4</td><td>each</td><td>Master</td><td>COMPLEX_CAKE_001</td><td>COMPLEX_CAKE_001</td></tr>
+        <tr class="even"><td>Formula.Parameter</td><td>COMPLEX_CAKE_001</td><td>Complex Layer Cake Recipe with 4-Level Deep Nesting</td><td>BUTTER</td><td>Unsalted butter</td><td>Material</td><td>1.0</td><td>cup</td><td>Master</td><td>COMPLEX_CAKE_001</td><td>COMPLEX_CAKE_001</td></tr>
+        <tr class="odd"><td>Formula.Parameter</td><td>COMPLEX_CAKE_001</td><td>Complex Layer Cake Recipe with 4-Level Deep Nesting</td><td>CHOCOLATE</td><td>Dark chocolate</td><td>Material</td><td>6</td><td>oz</td><td>Master</td><td>COMPLEX_CAKE_001</td><td>COMPLEX_CAKE_001</td></tr>
+        <tr class="even"><td>Formula.Parameter</td><td>COMPLEX_CAKE_001</td><td>Complex Layer Cake Recipe with 4-Level Deep Nesting</td><td>CREAM</td><td>Heavy cream</td><td>Material</td><td>2.0</td><td>cups</td><td>Master</td><td>COMPLEX_CAKE_001</td><td>COMPLEX_CAKE_001</td></tr>
+        <tr class="odd"><td>Formula.Parameter</td><td>COMPLEX_CAKE_001</td><td>Butter and Sugar Creaming (COMPLEX_CAKE_001/BATTER_PREPARATION/CREAMING_PROCESS)</td><td>CREAMING_SPEED</td><td>Mixer speed for creaming</td><td>ProcessParameter</td><td>4</td><td>speed_setting</td><td>Element.Level2</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/CREAMING_PROCESS</td><td>CREAMING_PROCESS</td></tr>
+        <tr class="even"><td>Formula.Parameter</td><td>COMPLEX_CAKE_001</td><td>Butter and Sugar Creaming (COMPLEX_CAKE_001/BATTER_PREPARATION/CREAMING_PROCESS)</td><td>CREAMING_TIME</td><td>Duration of creaming process</td><td>ProcessParameter</td><td>5</td><td>minutes</td><td>Element.Level2</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/CREAMING_PROCESS</td><td>CREAMING_PROCESS</td></tr>
+        <tr class="odd"><td>Formula.Parameter</td><td>COMPLEX_CAKE_001</td><td>Butter and Sugar Creaming (COMPLEX_CAKE_001/BATTER_PREPARATION/CREAMING_PROCESS)</td><td>TARGET_TEXTURE</td><td>Target consistency description</td><td>QualityParameter</td><td>light_and_fluffy</td><td>texture_descriptor</td><td>Element.Level2</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/CREAMING_PROCESS</td><td>CREAMING_PROCESS</td></tr>
+        <tr class="even"><td>Formula.Parameter</td><td>COMPLEX_CAKE_001</td><td>Initial Mixing Phase (COMPLEX_CAKE_001/BATTER_PREPARATION/CREAMING_PROCESS/INITIAL_MIXING)</td><td>INITIAL_SPEED</td><td>Starting mixer speed</td><td>ProcessParameter</td><td>2</td><td>speed_setting</td><td>Element.Level3</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/CREAMING_PROCESS/INITIAL_MIXING</td><td>INITIAL_MIXING</td></tr>
+        <tr class="odd"><td>Formula.Parameter</td><td>COMPLEX_CAKE_001</td><td>Initial Mixing Phase (COMPLEX_CAKE_001/BATTER_PREPARATION/CREAMING_PROCESS/INITIAL_MIXING)</td><td>RAMP_UP_TIME</td><td>Time to reach target speed</td><td>ProcessParameter</td><td>30</td><td>seconds</td><td>Element.Level3</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/CREAMING_PROCESS/INITIAL_MIXING</td><td>INITIAL_MIXING</td></tr>
+        <tr class="even"><td>Formula.Parameter</td><td>COMPLEX_CAKE_001</td><td>Texture Quality Check (COMPLEX_CAKE_001/BATTER_PREPARATION/CREAMING_PROCESS/TEXTURE_EVALUATION)</td><td>CHECK_CRITERIA</td><td>Visual and texture criteria</td><td>QualityParameter</td><td>pale_yellow_fluffy</td><td>appearance</td><td>Element.Level3</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/CREAMING_PROCESS/TEXTURE_EVALUATION</td><td>TEXTURE_EVALUATION</td></tr>
+        <tr class="odd"><td>Formula.Parameter</td><td>COMPLEX_CAKE_001</td><td>Texture Quality Check (COMPLEX_CAKE_001/BATTER_PREPARATION/CREAMING_PROCESS/TEXTURE_EVALUATION)</td><td>VOLUME_INCREASE</td><td>Expected volume increase</td><td>QualityParameter</td><td>50</td><td>percent</td><td>Element.Level3</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/CREAMING_PROCESS/TEXTURE_EVALUATION</td><td>TEXTURE_EVALUATION</td></tr>
+        <tr class="even"><td>Formula.Parameter</td><td>COMPLEX_CAKE_001</td><td>Egg Addition Process (COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION)</td><td>EGG_ADDITION_SPEED</td><td>Mixer speed during egg addition</td><td>ProcessParameter</td><td>3</td><td>speed_setting</td><td>Element.Level2</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION</td><td>EGG_INCORPORATION</td></tr>
+        <tr class="odd"><td>Formula.Parameter</td><td>COMPLEX_CAKE_001</td><td>Egg Addition Process (COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION)</td><td>MIX_TIME_PER_EGG</td><td>Mixing time after each egg</td><td>ProcessParameter</td><td>45</td><td>seconds</td><td>Element.Level2</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION</td><td>EGG_INCORPORATION</td></tr>
+        <tr class="even"><td>Formula.Parameter</td><td>COMPLEX_CAKE_001</td><td>Single Egg Addition Procedure (COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION/SINGLE_EGG_ADDITION)</td><td>EGG_TEMPERATURE</td><td>Egg temperature before addition</td><td>ProcessParameter</td><td>70</td><td>F</td><td>Element.Level3</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION/SINGLE_EGG_ADDITION</td><td>SINGLE_EGG_ADDITION</td></tr>
+        <tr class="odd"><td>Formula.Parameter</td><td>COMPLEX_CAKE_001</td><td>Single Egg Addition Procedure (COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION/SINGLE_EGG_ADDITION)</td><td>INCORPORATION_TIME</td><td>Time to fully incorporate egg</td><td>ProcessParameter</td><td>45</td><td>seconds</td><td>Element.Level3</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION/SINGLE_EGG_ADDITION</td><td>SINGLE_EGG_ADDITION</td></tr>
+        <tr class="even"><td>Formula.Parameter</td><td>COMPLEX_CAKE_001</td><td>Single Egg Addition Procedure (COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION/SINGLE_EGG_ADDITION)</td><td>EGG_TEMPERATURE</td><td>Egg temperature before addition</td><td>ProcessParameter</td><td>70</td><td>F</td><td>Element.Level3</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION/SINGLE_EGG_ADDITION</td><td>SINGLE_EGG_ADDITION</td></tr>
+        <tr class="odd"><td>Formula.Parameter</td><td>COMPLEX_CAKE_001</td><td>Single Egg Addition Procedure (COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION/SINGLE_EGG_ADDITION)</td><td>INCORPORATION_TIME</td><td>Time to fully incorporate egg</td><td>ProcessParameter</td><td>45</td><td>seconds</td><td>Element.Level3</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION/SINGLE_EGG_ADDITION</td><td>SINGLE_EGG_ADDITION</td></tr>
+        <tr class="even"><td>Formula.Parameter</td><td>COMPLEX_CAKE_001</td><td>Single Egg Addition Procedure (COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION/SINGLE_EGG_ADDITION)</td><td>EGG_TEMPERATURE</td><td>Egg temperature before addition</td><td>ProcessParameter</td><td>70</td><td>F</td><td>Element.Level3</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION/SINGLE_EGG_ADDITION</td><td>SINGLE_EGG_ADDITION</td></tr>
+        <tr class="odd"><td>Formula.Parameter</td><td>COMPLEX_CAKE_001</td><td>Single Egg Addition Procedure (COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION/SINGLE_EGG_ADDITION)</td><td>INCORPORATION_TIME</td><td>Time to fully incorporate egg</td><td>ProcessParameter</td><td>45</td><td>seconds</td><td>Element.Level3</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION/SINGLE_EGG_ADDITION</td><td>SINGLE_EGG_ADDITION</td></tr>
+        <tr class="even"><td>Formula.Parameter</td><td>COMPLEX_CAKE_001</td><td>Single Egg Addition Procedure (COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION/SINGLE_EGG_ADDITION)</td><td>EGG_TEMPERATURE</td><td>Egg temperature before addition</td><td>ProcessParameter</td><td>70</td><td>F</td><td>Element.Level3</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION/SINGLE_EGG_ADDITION</td><td>SINGLE_EGG_ADDITION</td></tr>
+        <tr class="odd"><td>Formula.Parameter</td><td>COMPLEX_CAKE_001</td><td>Single Egg Addition Procedure (COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION/SINGLE_EGG_ADDITION)</td><td>INCORPORATION_TIME</td><td>Time to fully incorporate egg</td><td>ProcessParameter</td><td>45</td><td>seconds</td><td>Element.Level3</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION/SINGLE_EGG_ADDITION</td><td>SINGLE_EGG_ADDITION</td></tr>
+        <tr class="even"><td>Formula.Parameter</td><td>COMPLEX_CAKE_001</td><td>Alternating Dry and Wet Addition (COMPLEX_CAKE_001/BATTER_PREPARATION/ALTERNATING_ADDITION)</td><td>ALTERNATING_SPEED</td><td>Mixer speed for alternating additions</td><td>ProcessParameter</td><td>2</td><td>speed_setting</td><td>Element.Level2</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/ALTERNATING_ADDITION</td><td>ALTERNATING_ADDITION</td></tr>
+        <tr class="odd"><td>Formula.Parameter</td><td>COMPLEX_CAKE_001</td><td>Alternating Dry and Wet Addition (COMPLEX_CAKE_001/BATTER_PREPARATION/ALTERNATING_ADDITION)</td><td>MIX_TIME_BETWEEN</td><td>Mix time between additions</td><td>ProcessParameter</td><td>20</td><td>seconds</td><td>Element.Level2</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/ALTERNATING_ADDITION</td><td>ALTERNATING_ADDITION</td></tr>
+        <tr class="even"><td>Formula.Parameter</td><td>COMPLEX_CAKE_001</td><td>Baking Phase (COMPLEX_CAKE_001/BAKING_PHASE)</td><td>OVEN_TEMP</td><td>Baking temperature</td><td>ProcessParameter</td><td>350</td><td>F</td><td>Element.Level1</td><td>COMPLEX_CAKE_001/BAKING_PHASE</td><td>BAKING_PHASE</td></tr>
+        <tr class="odd"><td>Formula.Parameter</td><td>COMPLEX_CAKE_001</td><td>Baking Phase (COMPLEX_CAKE_001/BAKING_PHASE)</td><td>BAKE_TIME</td><td>Total baking time</td><td>ProcessParameter</td><td>25</td><td>minutes</td><td>Element.Level1</td><td>COMPLEX_CAKE_001/BAKING_PHASE</td><td>BAKING_PHASE</td></tr>
+        <tr class="even"><td>Formula.Parameter</td><td>COMPLEX_CAKE_001</td><td>Oven Preheating Process (COMPLEX_CAKE_001/BAKING_PHASE/OVEN_PREHEATING)</td><td>PREHEAT_TIME</td><td>Time to fully preheat oven</td><td>ProcessParameter</td><td>15</td><td>minutes</td><td>Element.Level2</td><td>COMPLEX_CAKE_001/BAKING_PHASE/OVEN_PREHEATING</td><td>OVEN_PREHEATING</td></tr>
+        <tr class="odd"><td>Formula.Parameter</td><td>COMPLEX_CAKE_001</td><td>Layer Baking Process (COMPLEX_CAKE_001/BAKING_PHASE/LAYER_BAKING)</td><td>ROTATION_TIME</td><td>When to rotate pans</td><td>ProcessParameter</td><td>12</td><td>minutes</td><td>Element.Level2</td><td>COMPLEX_CAKE_001/BAKING_PHASE/LAYER_BAKING</td><td>LAYER_BAKING</td></tr>
+        <tr class="even"><td>Formula.Parameter</td><td>COMPLEX_CAKE_001</td><td>Layer Baking Process (COMPLEX_CAKE_001/BAKING_PHASE/LAYER_BAKING)</td><td>TEST_START_TIME</td><td>When to start doneness testing</td><td>ProcessParameter</td><td>20</td><td>minutes</td><td>Element.Level2</td><td>COMPLEX_CAKE_001/BAKING_PHASE/LAYER_BAKING</td><td>LAYER_BAKING</td></tr>
+        <tr class="odd"><td>Formula.Parameter</td><td>COMPLEX_CAKE_001</td><td>Doneness Testing Procedure (COMPLEX_CAKE_001/BAKING_PHASE/LAYER_BAKING/DONENESS_TESTING)</td><td>TEST_CRITERIA</td><td>What to look for in doneness test</td><td>QualityParameter</td><td>clean_toothpick_springs_back</td><td>test_result</td><td>Element.Level3</td><td>COMPLEX_CAKE_001/BAKING_PHASE/LAYER_BAKING/DONENESS_TESTING</td><td>DONENESS_TESTING</td></tr>
+        <tr class="even"><td>Formula.Parameter</td><td>COMPLEX_CAKE_001</td><td>Doneness Testing Procedure (COMPLEX_CAKE_001/BAKING_PHASE/LAYER_BAKING/DONENESS_TESTING)</td><td>RETEST_INTERVAL</td><td>How often to retest if not done</td><td>ProcessParameter</td><td>2</td><td>minutes</td><td>Element.Level3</td><td>COMPLEX_CAKE_001/BAKING_PHASE/LAYER_BAKING/DONENESS_TESTING</td><td>DONENESS_TESTING</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    
+    <div class="table-section">
+        <h3 id="elements">Recipe Elements Catalog (Hierarchical)</h3>
+        <p class="table-summary">Rows: 15 | Columns: 5</p>
+        <div class="table-container">
+            <table class="data-table">
+                <thead>
+                    <tr><th>recipe_path</th><th>level</th><th>RecipeElement.ID</th><th>RecipeElement.Name</th><th>RecipeElement.Description</th></tr>
+                </thead>
+                <tbody>
+        <tr class="even"><td>COMPLEX_CAKE_001</td><td>0</td><td>COMPLEX_CAKE_001</td><td>MasterRecipeRoot</td><td>Complex Layer Cake Recipe with 4-Level Deep Nesting</td></tr>
+        <tr class="odd"><td>COMPLEX_CAKE_001/BATTER_PREPARATION</td><td>1</td><td>BATTER_PREPARATION</td><td>Batter Preparation Phase</td><td>Prepare cake batter with multiple mixing stages</td></tr>
+        <tr class="even"><td>COMPLEX_CAKE_001/BATTER_PREPARATION/CREAMING_PROCESS</td><td>2</td><td>CREAMING_PROCESS</td><td>Butter and Sugar Creaming</td><td>Cream butter and sugar to proper consistency</td></tr>
+        <tr class="odd"><td>COMPLEX_CAKE_001/BATTER_PREPARATION/CREAMING_PROCESS/INITIAL_MIXING</td><td>3</td><td>INITIAL_MIXING</td><td>Initial Mixing Phase</td><td>Start mixing at lower speed then increase</td></tr>
+        <tr class="even"><td>COMPLEX_CAKE_001/BATTER_PREPARATION/CREAMING_PROCESS/TEXTURE_EVALUATION</td><td>3</td><td>TEXTURE_EVALUATION</td><td>Texture Quality Check</td><td>Evaluate if proper creaming texture is achieved</td></tr>
+        <tr class="odd"><td>COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION</td><td>2</td><td>EGG_INCORPORATION</td><td>Egg Addition Process</td><td>Add eggs one at a time with proper mixing</td></tr>
+        <tr class="even"><td>COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION/SINGLE_EGG_ADDITION</td><td>3</td><td>SINGLE_EGG_ADDITION</td><td>Single Egg Addition Procedure</td><td>Standard procedure for adding one egg</td></tr>
+        <tr class="odd"><td>COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION/SINGLE_EGG_ADDITION</td><td>3</td><td>SINGLE_EGG_ADDITION</td><td>Single Egg Addition Procedure</td><td>Standard procedure for adding one egg</td></tr>
+        <tr class="even"><td>COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION/SINGLE_EGG_ADDITION</td><td>3</td><td>SINGLE_EGG_ADDITION</td><td>Single Egg Addition Procedure</td><td>Standard procedure for adding one egg</td></tr>
+        <tr class="odd"><td>COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION/SINGLE_EGG_ADDITION</td><td>3</td><td>SINGLE_EGG_ADDITION</td><td>Single Egg Addition Procedure</td><td>Standard procedure for adding one egg</td></tr>
+        <tr class="even"><td>COMPLEX_CAKE_001/BATTER_PREPARATION/ALTERNATING_ADDITION</td><td>2</td><td>ALTERNATING_ADDITION</td><td>Alternating Dry and Wet Addition</td><td>Add flour mixture and liquid alternately</td></tr>
+        <tr class="odd"><td>COMPLEX_CAKE_001/BAKING_PHASE</td><td>1</td><td>BAKING_PHASE</td><td>Baking Phase</td><td>Bake cake layers with temperature control</td></tr>
+        <tr class="even"><td>COMPLEX_CAKE_001/BAKING_PHASE/OVEN_PREHEATING</td><td>2</td><td>OVEN_PREHEATING</td><td>Oven Preheating Process</td><td>Properly preheat oven to ensure even baking</td></tr>
+        <tr class="odd"><td>COMPLEX_CAKE_001/BAKING_PHASE/LAYER_BAKING</td><td>2</td><td>LAYER_BAKING</td><td>Layer Baking Process</td><td>Bake cake layers with doneness testing</td></tr>
+        <tr class="even"><td>COMPLEX_CAKE_001/BAKING_PHASE/LAYER_BAKING/DONENESS_TESTING</td><td>3</td><td>DONENESS_TESTING</td><td>Doneness Testing Procedure</td><td>Test cake layers for proper doneness</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    
+    <div class="table-section">
+        <h3 id="steps">Process Steps (with Equipment Requirements)</h3>
+        <p class="table-summary">Rows: 37 | Columns: 7</p>
+        <div class="table-container">
+            <table class="data-table">
+                <thead>
+                    <tr><th>recipe_path</th><th>parent_path</th><th>level</th><th>Step.ID</th><th>Step.Name</th><th>Step.RecipeElementID.ref</th><th>EquipmentRequirement.EquipmentID</th></tr>
+                </thead>
+                <tbody>
+        <tr class="even"><td>COMPLEX_CAKE_001</td><td></td><td>0</td><td>PREPARE_BATTER</td><td>Prepare Cake Batter</td><td>BATTER_PREPARATION</td><td></td></tr>
+        <tr class="odd"><td>COMPLEX_CAKE_001</td><td></td><td>0</td><td>BAKE_CAKE</td><td>Bake Cake Layers</td><td>BAKING_PHASE</td><td></td></tr>
+        <tr class="even"><td>COMPLEX_CAKE_001/BATTER_PREPARATION</td><td>COMPLEX_CAKE_001</td><td>1</td><td>CREAM_BUTTER_SUGAR</td><td>Cream Butter and Sugar</td><td>CREAMING_PROCESS</td><td>STAND_MIXER_001</td></tr>
+        <tr class="odd"><td>COMPLEX_CAKE_001/BATTER_PREPARATION</td><td>COMPLEX_CAKE_001</td><td>1</td><td>ADD_EGGS_GRADUALLY</td><td>Add Eggs Gradually</td><td>EGG_INCORPORATION</td><td>STAND_MIXER_001</td></tr>
+        <tr class="even"><td>COMPLEX_CAKE_001/BATTER_PREPARATION</td><td>COMPLEX_CAKE_001</td><td>1</td><td>ALTERNATE_DRY_WET</td><td>Alternate Dry and Wet Ingredients</td><td>ALTERNATING_ADDITION</td><td>STAND_MIXER_001</td></tr>
+        <tr class="odd"><td>COMPLEX_CAKE_001/BATTER_PREPARATION/CREAMING_PROCESS</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION</td><td>2</td><td>START_CREAMING</td><td>Start Creaming Process</td><td>INITIAL_MIXING</td><td>STAND_MIXER_001</td></tr>
+        <tr class="even"><td>COMPLEX_CAKE_001/BATTER_PREPARATION/CREAMING_PROCESS</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION</td><td>2</td><td>CHECK_CONSISTENCY</td><td>Check Mixture Consistency</td><td>TEXTURE_EVALUATION</td><td>VISUAL_INSPECTION</td></tr>
+        <tr class="odd"><td>COMPLEX_CAKE_001/BATTER_PREPARATION/CREAMING_PROCESS/INITIAL_MIXING</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/CREAMING_PROCESS</td><td>3</td><td>LOW_SPEED_START</td><td>Start at Low Speed</td><td></td><td>STAND_MIXER_001</td></tr>
+        <tr class="even"><td>COMPLEX_CAKE_001/BATTER_PREPARATION/CREAMING_PROCESS/INITIAL_MIXING</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/CREAMING_PROCESS</td><td>3</td><td>GRADUALLY_INCREASE</td><td>Gradually Increase Speed</td><td></td><td>STAND_MIXER_001</td></tr>
+        <tr class="odd"><td>COMPLEX_CAKE_001/BATTER_PREPARATION/CREAMING_PROCESS/TEXTURE_EVALUATION</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/CREAMING_PROCESS</td><td>3</td><td>VISUAL_CHECK</td><td>Visual Inspection</td><td></td><td>VISUAL_INSPECTION</td></tr>
+        <tr class="even"><td>COMPLEX_CAKE_001/BATTER_PREPARATION/CREAMING_PROCESS/TEXTURE_EVALUATION</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/CREAMING_PROCESS</td><td>3</td><td>TEXTURE_TEST</td><td>Texture Feel Test</td><td></td><td>MANUAL_TEST</td></tr>
+        <tr class="odd"><td>COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION</td><td>2</td><td>ADD_EGG_1</td><td>Add First Egg</td><td>SINGLE_EGG_ADDITION</td><td>STAND_MIXER_001</td></tr>
+        <tr class="even"><td>COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION</td><td>2</td><td>ADD_EGG_2</td><td>Add Second Egg</td><td>SINGLE_EGG_ADDITION</td><td>STAND_MIXER_001</td></tr>
+        <tr class="odd"><td>COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION</td><td>2</td><td>ADD_EGG_3</td><td>Add Third Egg</td><td>SINGLE_EGG_ADDITION</td><td>STAND_MIXER_001</td></tr>
+        <tr class="even"><td>COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION</td><td>2</td><td>ADD_EGG_4</td><td>Add Fourth Egg</td><td>SINGLE_EGG_ADDITION</td><td>STAND_MIXER_001</td></tr>
+        <tr class="odd"><td>COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION/SINGLE_EGG_ADDITION</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION</td><td>3</td><td>CRACK_EGG</td><td>Crack Egg</td><td></td><td>MIXING_BOWL</td></tr>
+        <tr class="even"><td>COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION/SINGLE_EGG_ADDITION</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION</td><td>3</td><td>BLEND_THOROUGHLY</td><td>Blend Until Incorporated</td><td></td><td>STAND_MIXER_001</td></tr>
+        <tr class="odd"><td>COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION/SINGLE_EGG_ADDITION</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION</td><td>3</td><td>CRACK_EGG</td><td>Crack Egg</td><td></td><td>MIXING_BOWL</td></tr>
+        <tr class="even"><td>COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION/SINGLE_EGG_ADDITION</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION</td><td>3</td><td>BLEND_THOROUGHLY</td><td>Blend Until Incorporated</td><td></td><td>STAND_MIXER_001</td></tr>
+        <tr class="odd"><td>COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION/SINGLE_EGG_ADDITION</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION</td><td>3</td><td>CRACK_EGG</td><td>Crack Egg</td><td></td><td>MIXING_BOWL</td></tr>
+        <tr class="even"><td>COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION/SINGLE_EGG_ADDITION</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION</td><td>3</td><td>BLEND_THOROUGHLY</td><td>Blend Until Incorporated</td><td></td><td>STAND_MIXER_001</td></tr>
+        <tr class="odd"><td>COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION/SINGLE_EGG_ADDITION</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION</td><td>3</td><td>CRACK_EGG</td><td>Crack Egg</td><td></td><td>MIXING_BOWL</td></tr>
+        <tr class="even"><td>COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION/SINGLE_EGG_ADDITION</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION</td><td>3</td><td>BLEND_THOROUGHLY</td><td>Blend Until Incorporated</td><td></td><td>STAND_MIXER_001</td></tr>
+        <tr class="odd"><td>COMPLEX_CAKE_001/BATTER_PREPARATION/ALTERNATING_ADDITION</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION</td><td>2</td><td>ADD_FLOUR_1</td><td>Add First Third of Flour</td><td></td><td>STAND_MIXER_001</td></tr>
+        <tr class="even"><td>COMPLEX_CAKE_001/BATTER_PREPARATION/ALTERNATING_ADDITION</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION</td><td>2</td><td>ADD_MILK_1</td><td>Add Half of Milk</td><td></td><td>STAND_MIXER_001</td></tr>
+        <tr class="odd"><td>COMPLEX_CAKE_001/BATTER_PREPARATION/ALTERNATING_ADDITION</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION</td><td>2</td><td>ADD_FLOUR_2</td><td>Add Second Third of Flour</td><td></td><td>STAND_MIXER_001</td></tr>
+        <tr class="even"><td>COMPLEX_CAKE_001/BATTER_PREPARATION/ALTERNATING_ADDITION</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION</td><td>2</td><td>ADD_MILK_2</td><td>Add Remaining Milk</td><td></td><td>STAND_MIXER_001</td></tr>
+        <tr class="odd"><td>COMPLEX_CAKE_001/BATTER_PREPARATION/ALTERNATING_ADDITION</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION</td><td>2</td><td>ADD_FLOUR_3</td><td>Add Final Third of Flour</td><td></td><td>STAND_MIXER_001</td></tr>
+        <tr class="even"><td>COMPLEX_CAKE_001/BAKING_PHASE</td><td>COMPLEX_CAKE_001</td><td>1</td><td>PREHEAT_OVEN</td><td>Preheat Oven</td><td>OVEN_PREHEATING</td><td>CONVECTION_OVEN_001</td></tr>
+        <tr class="odd"><td>COMPLEX_CAKE_001/BAKING_PHASE</td><td>COMPLEX_CAKE_001</td><td>1</td><td>BAKE_LAYERS</td><td>Bake Cake Layers</td><td>LAYER_BAKING</td><td>CONVECTION_OVEN_001</td></tr>
+        <tr class="even"><td>COMPLEX_CAKE_001/BAKING_PHASE/OVEN_PREHEATING</td><td>COMPLEX_CAKE_001/BAKING_PHASE</td><td>2</td><td>SET_TEMPERATURE</td><td>Set Oven Temperature</td><td></td><td>CONVECTION_OVEN_001</td></tr>
+        <tr class="odd"><td>COMPLEX_CAKE_001/BAKING_PHASE/OVEN_PREHEATING</td><td>COMPLEX_CAKE_001/BAKING_PHASE</td><td>2</td><td>WAIT_FOR_READY</td><td>Wait for Ready Signal</td><td></td><td>CONVECTION_OVEN_001</td></tr>
+        <tr class="even"><td>COMPLEX_CAKE_001/BAKING_PHASE/LAYER_BAKING</td><td>COMPLEX_CAKE_001/BAKING_PHASE</td><td>2</td><td>INITIAL_BAKE</td><td>Initial Baking Period</td><td></td><td>CONVECTION_OVEN_001</td></tr>
+        <tr class="odd"><td>COMPLEX_CAKE_001/BAKING_PHASE/LAYER_BAKING</td><td>COMPLEX_CAKE_001/BAKING_PHASE</td><td>2</td><td>ROTATE_PANS</td><td>Rotate Cake Pans</td><td></td><td>CONVECTION_OVEN_001</td></tr>
+        <tr class="even"><td>COMPLEX_CAKE_001/BAKING_PHASE/LAYER_BAKING</td><td>COMPLEX_CAKE_001/BAKING_PHASE</td><td>2</td><td>TEST_DONENESS</td><td>Test for Doneness</td><td>DONENESS_TESTING</td><td>TOOTHPICK_TESTER</td></tr>
+        <tr class="odd"><td>COMPLEX_CAKE_001/BAKING_PHASE/LAYER_BAKING/DONENESS_TESTING</td><td>COMPLEX_CAKE_001/BAKING_PHASE/LAYER_BAKING</td><td>3</td><td>TOOTHPICK_TEST</td><td>Insert Toothpick Test</td><td></td><td>TOOTHPICK_TESTER</td></tr>
+        <tr class="even"><td>COMPLEX_CAKE_001/BAKING_PHASE/LAYER_BAKING/DONENESS_TESTING</td><td>COMPLEX_CAKE_001/BAKING_PHASE/LAYER_BAKING</td><td>3</td><td>SPRING_TEST</td><td>Center Spring Back Test</td><td></td><td>MANUAL_TEST</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    
+    <div class="table-section">
+        <h3 id="transitions">Process Transitions (with Path Hints)</h3>
+        <p class="table-summary">Rows: 22 | Columns: 7</p>
+        <div class="table-container">
+            <table class="data-table">
+                <thead>
+                    <tr><th>recipe_path</th><th>level</th><th>Transition.ID</th><th>FromID</th><th>ToID</th><th>From.path_hint</th><th>To.path_hint</th></tr>
+                </thead>
+                <tbody>
+        <tr class="even"><td>COMPLEX_CAKE_001</td><td>0</td><td>BATTER_TO_BAKING</td><td>PREPARE_BATTER</td><td>BAKE_CAKE</td><td>COMPLEX_CAKE_001/PREPARE_BATTER</td><td>COMPLEX_CAKE_001/BAKE_CAKE</td></tr>
+        <tr class="odd"><td>COMPLEX_CAKE_001/BATTER_PREPARATION</td><td>1</td><td>CREAMING_TO_EGGS</td><td>CREAM_BUTTER_SUGAR</td><td>ADD_EGGS_GRADUALLY</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/CREAM_BUTTER_SUGAR</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/ADD_EGGS_GRADUALLY</td></tr>
+        <tr class="even"><td>COMPLEX_CAKE_001/BATTER_PREPARATION</td><td>1</td><td>EGGS_TO_ALTERNATING</td><td>ADD_EGGS_GRADUALLY</td><td>ALTERNATE_DRY_WET</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/ADD_EGGS_GRADUALLY</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/ALTERNATE_DRY_WET</td></tr>
+        <tr class="odd"><td>COMPLEX_CAKE_001/BATTER_PREPARATION/CREAMING_PROCESS</td><td>2</td><td>START_TO_CHECK</td><td>START_CREAMING</td><td>CHECK_CONSISTENCY</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/CREAMING_PROCESS/START_CREAMING</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/CREAMING_PROCESS/CHECK_CONSISTENCY</td></tr>
+        <tr class="even"><td>COMPLEX_CAKE_001/BATTER_PREPARATION/CREAMING_PROCESS/INITIAL_MIXING</td><td>3</td><td>START_TO_INCREASE</td><td>LOW_SPEED_START</td><td>GRADUALLY_INCREASE</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/CREAMING_PROCESS/INITIAL_MIXING/LOW_SPEED_START</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/CREAMING_PROCESS/INITIAL_MIXING/GRADUALLY_INCREASE</td></tr>
+        <tr class="odd"><td>COMPLEX_CAKE_001/BATTER_PREPARATION/CREAMING_PROCESS/TEXTURE_EVALUATION</td><td>3</td><td>VISUAL_TO_TEXTURE</td><td>VISUAL_CHECK</td><td>TEXTURE_TEST</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/CREAMING_PROCESS/TEXTURE_EVALUATION/VISUAL_CHECK</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/CREAMING_PROCESS/TEXTURE_EVALUATION/TEXTURE_TEST</td></tr>
+        <tr class="even"><td>COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION</td><td>2</td><td>EGG1_TO_EGG2</td><td>ADD_EGG_1</td><td>ADD_EGG_2</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION/ADD_EGG_1</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION/ADD_EGG_2</td></tr>
+        <tr class="odd"><td>COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION</td><td>2</td><td>EGG2_TO_EGG3</td><td>ADD_EGG_2</td><td>ADD_EGG_3</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION/ADD_EGG_2</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION/ADD_EGG_3</td></tr>
+        <tr class="even"><td>COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION</td><td>2</td><td>EGG3_TO_EGG4</td><td>ADD_EGG_3</td><td>ADD_EGG_4</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION/ADD_EGG_3</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION/ADD_EGG_4</td></tr>
+        <tr class="odd"><td>COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION/SINGLE_EGG_ADDITION</td><td>3</td><td>CRACK_TO_BLEND</td><td>CRACK_EGG</td><td>BLEND_THOROUGHLY</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION/SINGLE_EGG_ADDITION/CRACK_EGG</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION/SINGLE_EGG_ADDITION/BLEND_THOROUGHLY</td></tr>
+        <tr class="even"><td>COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION/SINGLE_EGG_ADDITION</td><td>3</td><td>CRACK_TO_BLEND</td><td>CRACK_EGG</td><td>BLEND_THOROUGHLY</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION/SINGLE_EGG_ADDITION/CRACK_EGG</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION/SINGLE_EGG_ADDITION/BLEND_THOROUGHLY</td></tr>
+        <tr class="odd"><td>COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION/SINGLE_EGG_ADDITION</td><td>3</td><td>CRACK_TO_BLEND</td><td>CRACK_EGG</td><td>BLEND_THOROUGHLY</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION/SINGLE_EGG_ADDITION/CRACK_EGG</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION/SINGLE_EGG_ADDITION/BLEND_THOROUGHLY</td></tr>
+        <tr class="even"><td>COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION/SINGLE_EGG_ADDITION</td><td>3</td><td>CRACK_TO_BLEND</td><td>CRACK_EGG</td><td>BLEND_THOROUGHLY</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION/SINGLE_EGG_ADDITION/CRACK_EGG</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION/SINGLE_EGG_ADDITION/BLEND_THOROUGHLY</td></tr>
+        <tr class="odd"><td>COMPLEX_CAKE_001/BATTER_PREPARATION/ALTERNATING_ADDITION</td><td>2</td><td>FLOUR1_TO_MILK1</td><td>ADD_FLOUR_1</td><td>ADD_MILK_1</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/ALTERNATING_ADDITION/ADD_FLOUR_1</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/ALTERNATING_ADDITION/ADD_MILK_1</td></tr>
+        <tr class="even"><td>COMPLEX_CAKE_001/BATTER_PREPARATION/ALTERNATING_ADDITION</td><td>2</td><td>MILK1_TO_FLOUR2</td><td>ADD_MILK_1</td><td>ADD_FLOUR_2</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/ALTERNATING_ADDITION/ADD_MILK_1</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/ALTERNATING_ADDITION/ADD_FLOUR_2</td></tr>
+        <tr class="odd"><td>COMPLEX_CAKE_001/BATTER_PREPARATION/ALTERNATING_ADDITION</td><td>2</td><td>FLOUR2_TO_MILK2</td><td>ADD_FLOUR_2</td><td>ADD_MILK_2</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/ALTERNATING_ADDITION/ADD_FLOUR_2</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/ALTERNATING_ADDITION/ADD_MILK_2</td></tr>
+        <tr class="even"><td>COMPLEX_CAKE_001/BATTER_PREPARATION/ALTERNATING_ADDITION</td><td>2</td><td>MILK2_TO_FLOUR3</td><td>ADD_MILK_2</td><td>ADD_FLOUR_3</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/ALTERNATING_ADDITION/ADD_MILK_2</td><td>COMPLEX_CAKE_001/BATTER_PREPARATION/ALTERNATING_ADDITION/ADD_FLOUR_3</td></tr>
+        <tr class="odd"><td>COMPLEX_CAKE_001/BAKING_PHASE</td><td>1</td><td>PREHEAT_TO_BAKE</td><td>PREHEAT_OVEN</td><td>BAKE_LAYERS</td><td>COMPLEX_CAKE_001/BAKING_PHASE/PREHEAT_OVEN</td><td>COMPLEX_CAKE_001/BAKING_PHASE/BAKE_LAYERS</td></tr>
+        <tr class="even"><td>COMPLEX_CAKE_001/BAKING_PHASE/OVEN_PREHEATING</td><td>2</td><td>SET_TO_WAIT</td><td>SET_TEMPERATURE</td><td>WAIT_FOR_READY</td><td>COMPLEX_CAKE_001/BAKING_PHASE/OVEN_PREHEATING/SET_TEMPERATURE</td><td>COMPLEX_CAKE_001/BAKING_PHASE/OVEN_PREHEATING/WAIT_FOR_READY</td></tr>
+        <tr class="odd"><td>COMPLEX_CAKE_001/BAKING_PHASE/LAYER_BAKING</td><td>2</td><td>INITIAL_TO_ROTATE</td><td>INITIAL_BAKE</td><td>ROTATE_PANS</td><td>COMPLEX_CAKE_001/BAKING_PHASE/LAYER_BAKING/INITIAL_BAKE</td><td>COMPLEX_CAKE_001/BAKING_PHASE/LAYER_BAKING/ROTATE_PANS</td></tr>
+        <tr class="even"><td>COMPLEX_CAKE_001/BAKING_PHASE/LAYER_BAKING</td><td>2</td><td>ROTATE_TO_TEST</td><td>ROTATE_PANS</td><td>TEST_DONENESS</td><td>COMPLEX_CAKE_001/BAKING_PHASE/LAYER_BAKING/ROTATE_PANS</td><td>COMPLEX_CAKE_001/BAKING_PHASE/LAYER_BAKING/TEST_DONENESS</td></tr>
+        <tr class="odd"><td>COMPLEX_CAKE_001/BAKING_PHASE/LAYER_BAKING/DONENESS_TESTING</td><td>3</td><td>TOOTHPICK_TO_SPRING</td><td>TOOTHPICK_TEST</td><td>SPRING_TEST</td><td>COMPLEX_CAKE_001/BAKING_PHASE/LAYER_BAKING/DONENESS_TESTING/TOOTHPICK_TEST</td><td>COMPLEX_CAKE_001/BAKING_PHASE/LAYER_BAKING/DONENESS_TESTING/SPRING_TEST</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    
+        <div class="table-section">
+            <h3 id="materials">Material Definition Library</h3>
+            <p class="no-data">No data available</p>
+        </div>
+        
+    
+        <div class="table-section">
+            <h3 id="properties">Material Properties Catalog</h3>
+            <p class="no-data">No data available</p>
+        </div>
+        
+    
+        <div class="table-section">
+            <h3 id="inputs">Process Inputs (Material Flows)</h3>
+            <p class="no-data">No data available</p>
+        </div>
+        
+    
+        <div class="table-section">
+            <h3 id="outputs">Process Outputs (Material Flows)</h3>
+            <p class="no-data">No data available</p>
+        </div>
+        
+
+    <div class="schema-insights" id="insights">
+        <h2>Database Schema Insights</h2>
+        <p>This example demonstrates key concepts for mapping hierarchical B2MML process data into relational database structures.</p>
+
+        <div class="insight-grid">
+            <div class="insight-card">
+                <h4>Hierarchical Flattening</h4>
+                <p>Nested RecipeElements are flattened into rows with path and level information, maintaining parent-child relationships through structured columns.</p>
+            </div>
+
+            <div class="insight-card">
+                <h4>Process Flow Mapping</h4>
+                <p>Steps and transitions preserve process workflow information, enabling database-driven process execution and monitoring.</p>
+            </div>
+
+            <div class="insight-card">
+                <h4>Equipment Integration</h4>
+                <p>Equipment requirements are linked to specific process steps, supporting resource planning and scheduling operations.</p>
+            </div>
+
+            <div class="insight-card">
+                <h4>Unified Parameter Management</h4>
+                <p>All parameters (master and element-level) are stored in one table with scope indicators, enabling comprehensive parameter queries across hierarchy levels.</p>
+            </div>
+
+            <div class="insight-card">
+                <h4>Standards Compliance</h4>
+                <p>Schema design follows ISA-95 and ISA-88 standards as implemented in B2MML/BatchML specifications.</p>
+            </div>
+
+            <div class="insight-card">
+                <h4>Scalability Design</h4>
+                <p>Table structures support large-scale manufacturing operations with indexed relationships and normalized data.</p>
+            </div>
+        </div>
+
+        <h3>Key Database Design Patterns</h3>
+        <ul>
+            <li><strong>Path-based Hierarchies:</strong> Using recipe_path columns to maintain tree structures in flat tables</li>
+            <li><strong>Level Indicators:</strong> Numeric level fields enable depth-based queries and hierarchy traversal</li>
+            <li><strong>Reference Preservation:</strong> Original XML references maintained for traceability and debugging</li>
+            <li><strong>Equipment Normalization:</strong> Separate equipment tables prevent data duplication and support reuse</li>
+            <li><strong>Transition Modeling:</strong> From/To relationships enable process flow analysis and validation</li>
+        </ul>
+
+        <h3>Recommended Database Schema</h3>
+        <p>Based on this analysis, consider implementing the following table structure:</p>
+        <ul>
+            <li><strong>recipes:</strong> Master recipe metadata (header information)</li>
+            <li><strong>recipe_parameters:</strong> Formula parameters with types and units</li>
+            <li><strong>recipe_elements:</strong> Hierarchical element definitions with path/level</li>
+            <li><strong>process_steps:</strong> Individual steps with equipment assignments</li>
+            <li><strong>process_transitions:</strong> Flow control between steps</li>
+            <li><strong>equipment_catalog:</strong> Equipment definitions and capabilities</li>
+        </ul>
+    </div>
+
+    
+    <div class="database-diagram" id="database-diagram">
+        <h2>📊 Database Relationship Diagram</h2>
+        <p>Entity-Relationship Diagram showing the normalized database schema generated from this B2MML recipe.</p>
+
+        <div class="diagram-controls">
+            <div class="legend-compact">
+                <span><span class="legend-dot recipe"></span>Recipe Structure</span>
+                <span><span class="legend-dot process"></span>Process Flow</span>
+                <span><span class="legend-dot material"></span>Materials</span>
+                <span><span class="legend-dot flow"></span>Material Flow</span>
+            </div>
+        </div>
+
+        <div class="mermaid-container">
+            <div class="mermaid" id="database-erd">
+erDiagram
+
+    RecipeHeaderFormula {
+        string MasterRecipe_ID PK
+        string Parameter_ID
+        string Parameter_Scope
+        string Parameter_ElementPath
+        string Parameter_ElementID FK
+    }
+
+    RecipeElements {
+        string recipe_path PK
+        string RecipeElement_ID
+        string level
+        string RecipeElement_Name
+    }
+
+    RecipeElementParameters {
+        string recipe_path FK
+        string RecipeElement_ID FK
+        string Parameter_ID
+        string Parameter_Type
+    }
+
+    ProcessSteps {
+        string recipe_path FK
+        string Step_ID PK
+        string Step_Name
+        string Equipment_ID
+    }
+
+    ProcessTransitions {
+        string recipe_path
+        string Transition_ID PK
+        string FromID FK
+        string ToID FK
+    }
+
+    RecipeElements ||--o{ RecipeHeaderFormula : defines
+
+    RecipeElements ||--o{ RecipeElementParameters : contains
+
+    RecipeElements ||--o{ ProcessSteps : includes
+
+    ProcessSteps ||--o{ ProcessTransitions : flows_to
+
+            </div>
+        </div>
+
+        <div class="diagram-insights">
+            <div class="insight-item">
+                <strong>Schema Relationships:</strong> Foreign key relationships show how tables connect to maintain data integrity.
+            </div>
+            <div class="insight-item">
+                <strong>Entity Design:</strong> Each table is normalized to eliminate redundancy and improve data consistency.
+            </div>
+            <div class="insight-item">
+                <strong>Process Flow:</strong> Material definitions flow through process steps to create inputs and outputs.
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="footer">
+        <p>Generated by B2MML Recipe Analysis Tool |
+           Based on MESA International B2MML Standards |
+           <a href="../README.md" style="color: #667eea;">View Project Documentation</a>
+        </p>
+    </div>
+</body>
+</html>

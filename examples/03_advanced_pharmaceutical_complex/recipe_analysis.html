@@ -199,6 +199,200 @@
             font-size: 0.9em;
         }
 
+        .structure-explanation {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            border-left: 5px solid #28a745;
+        }
+
+        .structure-explanation h3 {
+            color: #2c3e50;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .structure-explanation p {
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .complexity-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .metric {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 6px;
+            border-left: 3px solid #667eea;
+        }
+
+        .learning-focus {
+            margin-top: 25px;
+        }
+
+        .learning-focus h4 {
+            color: #495057;
+            margin-bottom: 10px;
+        }
+
+        .learning-focus ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+
+        .learning-focus li {
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        .parameter-breakdown {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 6px;
+            margin: 20px 0;
+            border-left: 4px solid #ffc107;
+        }
+
+        .parameter-breakdown h4 {
+            color: #495057;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .parameter-breakdown code {
+            background: #e9ecef;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.9em;
+            color: #495057;
+        }
+
+        .recursive-insight {
+            background: #e8f4fd;
+            padding: 20px;
+            border-radius: 6px;
+            margin-top: 25px;
+            border-left: 4px solid #17a2b8;
+        }
+
+        .recursive-insight h4 {
+            color: #0c5460;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .recursive-insight ul {
+            margin: 15px 0;
+            padding-left: 20px;
+        }
+
+        .recursive-insight li {
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        .database-diagram {
+            background: white;
+            margin: 30px 0;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .database-diagram h2 {
+            color: #667eea;
+            margin-top: 0;
+        }
+        .database-diagram svg {
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: white;
+        }
+        .diagram-legend {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        .diagram-legend h4 {
+            margin-top: 0;
+            color: #667eea;
+        }
+        .diagram-legend ul {
+            margin: 10px 0 0 0;
+        }
+        .diagram-legend li {
+            margin: 5px 0;
+            font-size: 0.9em;
+        }
+
+        .diagram-controls {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .legend-compact {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .legend-compact span {
+            display: flex;
+            align-items: center;
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+
+        .legend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 2px;
+            margin-right: 8px;
+            display: inline-block;
+        }
+
+        .legend-dot.recipe { background: #667eea; }
+        .legend-dot.process { background: #ed8936; }
+        .legend-dot.material { background: #38b2ac; }
+        .legend-dot.flow { background: #f56565; }
+
+        .diagram-insights {
+            margin-top: 25px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .insight-item {
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+
+        .table-group:hover rect {
+            stroke-width: 3px !important;
+        }
+
         .footer {
             text-align: center;
             padding: 20px;
@@ -225,12 +419,96 @@
                 grid-template-columns: 1fr;
             }
         }
+        /* Mermaid ERD Diagram Styles */
+        .mermaid-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            overflow-x: auto;
+        }
+
+        .mermaid {
+            text-align: center;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .diagram-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .legend-compact {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .legend-compact span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .legend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .legend-dot.recipe { background-color: #4CAF50; }
+        .legend-dot.process { background-color: #2196F3; }
+        .legend-dot.material { background-color: #FF9800; }
+        .legend-dot.flow { background-color: #9C27B0; }
+
+        .diagram-insights {
+            margin-top: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .insight-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 4px solid #667eea;
+        }
+
+        .insight-item strong {
+            color: #495057;
+            display: block;
+            margin-bottom: 8px;
+        }
     </style>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'base',
+            themeVariables: {
+                primaryColor: '#4CAF50',
+                primaryTextColor: '#333',
+                primaryBorderColor: '#667eea',
+                lineColor: '#667eea',
+                secondaryColor: '#f8f9fa',
+                tertiaryColor: '#e3f2fd'
+            }
+        });
+    </script>
 </head>
 <body>
     <div class="header">
         <h1>B2MML Recipe Analysis</h1>
-        <p class="subtitle">Database Schema Development Example: cough_syrup_batchml</p>
+        <p class="subtitle">Database Schema Development Example: 03_advanced_pharmaceutical_complex</p>
     </div>
 
     <div class="meta-info">
@@ -242,11 +520,11 @@
             </div>
             <div class="meta-item">
                 <strong>Source XML</strong>
-                <span>cough syrup pmw.xml</span>
+                <span>input.xml</span>
             </div>
             <div class="meta-item">
                 <strong>Generated</strong>
-                <span>2025-10-09 20:38:26</span>
+                <span>2025-10-13 19:15:59</span>
             </div>
             <div class="meta-item">
                 <strong>Tool Version</strong>
@@ -268,31 +546,90 @@
                 <strong>Transitions</strong>
                 <span>58</span>
             </div>
+            <div class="meta-item">
+                <strong>Materials</strong>
+                <span>0</span>
+            </div>
+            <div class="meta-item">
+                <strong>Properties</strong>
+                <span>0</span>
+            </div>
+            <div class="meta-item">
+                <strong>Process Inputs</strong>
+                <span>0</span>
+            </div>
+            <div class="meta-item">
+                <strong>Process Outputs</strong>
+                <span>0</span>
+            </div>
         </div>
     </div>
 
     <div class="nav-section">
         <h3>Quick Navigation</h3>
         <div class="nav-links">
-            <a href="#header">Header & Formula</a>
+            <a href="#header">Header & Formula (Unified Parameters)</a>
             <a href="#elements">Recipe Elements</a>
             <a href="#steps">Process Steps</a>
             <a href="#transitions">Transitions</a>
             <a href="#insights">Schema Insights</a>
+            <a href="#database-diagram">Database Diagram</a>
         </div>
     </div>
 
     
+        <div class="structure-explanation">
+            <h3>🔍 Structure Analysis: Recursive Manufacturing Process (Real-World)</h3>
+            <p><strong>Plain English:</strong> This is a real pharmaceutical manufacturing recipe with
+            5 levels of nesting, like Russian nesting dolls. Each RecipeElement is actually
+            a complete mini-recipe with its own header, workflow steps, and nested sub-recipes.
+            This follows ISA-88 standards: Procedure → Unit Procedure → Operation → Phase.</p>
+
+            <div class="complexity-metrics">
+                <div class="metric"><strong>Hierarchy Levels:</strong> 5 levels deep</div>
+                <div class="metric"><strong>Process Elements:</strong> 81 (recursive elements)</div>
+                <div class="metric"><strong>Process Steps:</strong> 80</div>
+                <div class="metric"><strong>Parameters:</strong> 0</div>
+            </div>
+
+            <div class="learning-focus">
+                <h4>Database Learning Focus:</h4>
+                <ul>
+                    <li><strong>Recursive data structures</strong> - elements that contain complete sub-recipes</li>
+                    <li><strong>Manufacturing standards</strong> - ISA-88 Procedure/Unit Procedure/Operation/Phase hierarchy</li>
+                    <li><strong>Version control at every level</strong> - each element has independent versioning</li>
+                    <li><strong>Complex process flows</strong> - real manufacturing workflow patterns</li>
+                    <li><strong>Industrial scalability</strong> - handling large, complex production processes</li>
+                </ul>
+            </div>
+
+            <div class="recursive-insight">
+                <h4>🔄 The Recursive Nature:</h4>
+                <p>Each RecipeElement has the <strong>same structure</strong> as the MasterRecipe:</p>
+                <ul>
+                    <li>✅ <strong>Header</strong> (version, author, modification history)</li>
+                    <li>✅ <strong>ProcedureLogic</strong> (its own steps and transitions)</li>
+                    <li>✅ <strong>Formula</strong> (parameters specific to this element)</li>
+                    <li>✅ <strong>Nested RecipeElements</strong> (children following the same pattern)</li>
+                </ul>
+                <p>This is why database design for manufacturing is so challenging - you're storing
+                <strong>a tree of complete recipe specifications</strong> where each node could
+                theoretically be executed independently.</p>
+            </div>
+        </div>
+        
+
+    
     <div class="table-section">
-        <h3 id="header">Header & Formula</h3>
-        <p class="table-summary">Rows: 1 | Columns: 8</p>
+        <h3 id="header">Header & Formula (Unified Parameters)</h3>
+        <p class="table-summary">Rows: 1 | Columns: 11</p>
         <div class="table-container">
             <table class="data-table">
                 <thead>
-                    <tr><th>Section</th><th>MasterRecipe.ID</th><th>Description</th><th>Parameter.ID</th><th>Parameter.Description</th><th>Parameter.Type</th><th>Parameter.QuantityString</th><th>Parameter.UnitOfMeasure</th></tr>
+                    <tr><th>Section</th><th>MasterRecipe.ID</th><th>Description</th><th>Parameter.ID</th><th>Parameter.Description</th><th>Parameter.Type</th><th>Parameter.QuantityString</th><th>Parameter.UnitOfMeasure</th><th>Parameter.Scope</th><th>Parameter.ElementPath</th><th>Parameter.ElementID</th></tr>
                 </thead>
                 <tbody>
-        <tr class="even"><td>Header</td><td>1</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr class="even"><td>Header</td><td>1</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
                 </tbody>
             </table>
         </div>
@@ -562,6 +899,30 @@
         </div>
     </div>
     
+    
+        <div class="table-section">
+            <h3 id="materials">Material Definition Library</h3>
+            <p class="no-data">No data available</p>
+        </div>
+        
+    
+        <div class="table-section">
+            <h3 id="properties">Material Properties Catalog</h3>
+            <p class="no-data">No data available</p>
+        </div>
+        
+    
+        <div class="table-section">
+            <h3 id="inputs">Process Inputs (Material Flows)</h3>
+            <p class="no-data">No data available</p>
+        </div>
+        
+    
+        <div class="table-section">
+            <h3 id="outputs">Process Outputs (Material Flows)</h3>
+            <p class="no-data">No data available</p>
+        </div>
+        
 
     <div class="schema-insights" id="insights">
         <h2>Database Schema Insights</h2>
@@ -584,8 +945,8 @@
             </div>
 
             <div class="insight-card">
-                <h4>Parameter Management</h4>
-                <p>Formula parameters are extracted with full type information and units, enabling structured process variable management.</p>
+                <h4>Unified Parameter Management</h4>
+                <p>All parameters (master and element-level) are stored in one table with scope indicators, enabling comprehensive parameter queries across hierarchy levels.</p>
             </div>
 
             <div class="insight-card">
@@ -619,6 +980,76 @@
             <li><strong>equipment_catalog:</strong> Equipment definitions and capabilities</li>
         </ul>
     </div>
+
+    
+    <div class="database-diagram" id="database-diagram">
+        <h2>📊 Database Relationship Diagram</h2>
+        <p>Entity-Relationship Diagram showing the normalized database schema generated from this B2MML recipe.</p>
+
+        <div class="diagram-controls">
+            <div class="legend-compact">
+                <span><span class="legend-dot recipe"></span>Recipe Structure</span>
+                <span><span class="legend-dot process"></span>Process Flow</span>
+                <span><span class="legend-dot material"></span>Materials</span>
+                <span><span class="legend-dot flow"></span>Material Flow</span>
+            </div>
+        </div>
+
+        <div class="mermaid-container">
+            <div class="mermaid" id="database-erd">
+erDiagram
+
+    RecipeHeaderFormula {
+        string MasterRecipe_ID PK
+        string Parameter_ID
+        string Parameter_Scope
+        string Parameter_ElementPath
+        string Parameter_ElementID FK
+    }
+
+    RecipeElements {
+        string recipe_path PK
+        string RecipeElement_ID
+        string level
+        string RecipeElement_Name
+    }
+
+    ProcessSteps {
+        string recipe_path FK
+        string Step_ID PK
+        string Step_Name
+        string Equipment_ID
+    }
+
+    ProcessTransitions {
+        string recipe_path
+        string Transition_ID PK
+        string FromID FK
+        string ToID FK
+    }
+
+    RecipeElements ||--o{ RecipeHeaderFormula : defines
+
+    RecipeElements ||--o{ ProcessSteps : includes
+
+    ProcessSteps ||--o{ ProcessTransitions : flows_to
+
+            </div>
+        </div>
+
+        <div class="diagram-insights">
+            <div class="insight-item">
+                <strong>Schema Relationships:</strong> Foreign key relationships show how tables connect to maintain data integrity.
+            </div>
+            <div class="insight-item">
+                <strong>Entity Design:</strong> Each table is normalized to eliminate redundancy and improve data consistency.
+            </div>
+            <div class="insight-item">
+                <strong>Process Flow:</strong> Material definitions flow through process steps to create inputs and outputs.
+            </div>
+        </div>
+    </div>
+    
 
     <div class="footer">
         <p>Generated by B2MML Recipe Analysis Tool |

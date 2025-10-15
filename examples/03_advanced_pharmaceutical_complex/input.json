@@ -1,9 +1,6 @@
 {
   "MasterRecipe": {
-    "Description": [
-      {},
-      "MasterRecipe"
-    ],
+    "Description": "Advanced Pharmaceutical Manufacturing Recipe - Demonstrates real-world industrial complexity with extensive hierarchical nesting (4+ levels deep), comprehensive equipment requirements, and intricate process flow networks. This enterprise-scale example illustrates production-grade database schema concepts: massive parameter distribution across deep hierarchy trees, complex equipment mapping, extensive transition networks, and comprehensive process traceability typical in regulated pharmaceutical manufacturing environments.",
     "ID": "1",
     "Version": "1.0",
     "Header": {

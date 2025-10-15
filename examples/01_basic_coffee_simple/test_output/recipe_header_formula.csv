@@ -1,0 +1,5 @@
+Section,MasterRecipe.ID,Description,Parameter.ID,Parameter.Description,Parameter.Type,Parameter.QuantityString,Parameter.UnitOfMeasure,Parameter.Scope,Parameter.ElementPath,Parameter.ElementID
+Header,COFFEE_BASIC_001,Basic Coffee Making Recipe,,,,,,,,
+Formula.Parameter,COFFEE_BASIC_001,Basic Coffee Making Recipe,COFFEE_GROUNDS,Ground coffee beans,Material,2,tablespoons,Master,COFFEE_BASIC_001,COFFEE_BASIC_001
+Formula.Parameter,COFFEE_BASIC_001,Basic Coffee Making Recipe,WATER,Hot water,Material,8,ounces,Master,COFFEE_BASIC_001,COFFEE_BASIC_001
+Formula.Parameter,COFFEE_BASIC_001,Basic Coffee Making Recipe,BREW_TEMP,Water temperature,ProcessParameter,200,F,Master,COFFEE_BASIC_001,COFFEE_BASIC_001

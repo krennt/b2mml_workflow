@@ -1,0 +1,7 @@
+MaterialDefinition.ID,MaterialDefinition.Name,MaterialDefinition.Description,MaterialDefinition.Type,StorageRequirements.Temperature,StorageRequirements.Humidity,StorageRequirements.Container
+MAT_COFFEE_GROUNDS,Arabica Coffee Grounds,"Premium ground coffee beans, medium roast",RawMaterial,Room Temperature,Low,Airtight
+MAT_WATER,Filtered Water,Clean filtered water for brewing,RawMaterial,,,
+MAT_HOT_WATER,Hot Water,Heated water at brewing temperature,Intermediate,,,
+MAT_COFFEE_SLURRY,Coffee Grounds Slurry,Coffee grounds mixed with hot water,Intermediate,,,
+MAT_BREWED_COFFEE,Brewed Coffee,Finished coffee beverage,FinishedGood,,,
+MAT_USED_GROUNDS,Used Coffee Grounds,Spent coffee grounds after extraction,Waste,,,

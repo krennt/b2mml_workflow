@@ -1,0 +1,6 @@
+recipe_path,level,Step.ID,Step.Name,MaterialDefinition.ID,Quantity,UnitOfMeasure,Note
+COFFEE_MATERIALS_001,0,HEAT_WATER,Heat Water to Brewing Temperature,MAT_WATER,8,ounces,
+COFFEE_MATERIALS_001,0,ADD_GROUNDS,Add Coffee Grounds to Maker,MAT_COFFEE_GROUNDS,2,tablespoons,
+COFFEE_MATERIALS_001,0,POUR_WATER,Pour Hot Water Over Grounds,MAT_HOT_WATER,8,ounces,
+COFFEE_MATERIALS_001,0,POUR_WATER,Pour Hot Water Over Grounds,MAT_COFFEE_GROUNDS,2,tablespoons,From previous step
+COFFEE_MATERIALS_001,0,BREW,Extract Coffee Through Brewing,MAT_COFFEE_SLURRY,1,batch,

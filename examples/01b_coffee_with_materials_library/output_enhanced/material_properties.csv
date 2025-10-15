@@ -1,0 +1,11 @@
+MaterialDefinition.ID,Property.ID,Property.Description,Property.Value,Property.UnitOfMeasure,Property.DataType
+MAT_COFFEE_GROUNDS,GRIND_SIZE,Coffee grind size,Medium,,String
+MAT_COFFEE_GROUNDS,ROAST_LEVEL,Roast level,Medium,,String
+MAT_COFFEE_GROUNDS,CAFFEINE_CONTENT,Caffeine content per tablespoon,63,mg,Numeric
+MAT_WATER,PURITY_LEVEL,Water purity level,Filtered,,String
+MAT_WATER,MINERAL_CONTENT,Total dissolved solids,150,ppm,Numeric
+MAT_HOT_WATER,TEMPERATURE,Water temperature,200,F,Numeric
+MAT_COFFEE_SLURRY,EXTRACTION_STATE,Extraction progress,Initial,,String
+MAT_BREWED_COFFEE,STRENGTH,Coffee strength,Medium,,String
+MAT_BREWED_COFFEE,VOLUME,Final volume,8,ounces,Numeric
+MAT_USED_GROUNDS,MOISTURE_CONTENT,Retained moisture,High,,String

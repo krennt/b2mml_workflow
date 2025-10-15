@@ -1,0 +1,27 @@
+recipe_path,level,RecipeElement.ID,RecipeElement.Name,Parameter.ID,Parameter.Description,Parameter.Type,Parameter.QuantityString,Parameter.UnitOfMeasure
+COMPLEX_CAKE_001/BATTER_PREPARATION/CREAMING_PROCESS,2,CREAMING_PROCESS,Butter and Sugar Creaming,CREAMING_SPEED,Mixer speed for creaming,ProcessParameter,4,speed_setting
+COMPLEX_CAKE_001/BATTER_PREPARATION/CREAMING_PROCESS,2,CREAMING_PROCESS,Butter and Sugar Creaming,CREAMING_TIME,Duration of creaming process,ProcessParameter,5,minutes
+COMPLEX_CAKE_001/BATTER_PREPARATION/CREAMING_PROCESS,2,CREAMING_PROCESS,Butter and Sugar Creaming,TARGET_TEXTURE,Target consistency description,QualityParameter,light_and_fluffy,texture_descriptor
+COMPLEX_CAKE_001/BATTER_PREPARATION/CREAMING_PROCESS/INITIAL_MIXING,3,INITIAL_MIXING,Initial Mixing Phase,INITIAL_SPEED,Starting mixer speed,ProcessParameter,2,speed_setting
+COMPLEX_CAKE_001/BATTER_PREPARATION/CREAMING_PROCESS/INITIAL_MIXING,3,INITIAL_MIXING,Initial Mixing Phase,RAMP_UP_TIME,Time to reach target speed,ProcessParameter,30,seconds
+COMPLEX_CAKE_001/BATTER_PREPARATION/CREAMING_PROCESS/TEXTURE_EVALUATION,3,TEXTURE_EVALUATION,Texture Quality Check,CHECK_CRITERIA,Visual and texture criteria,QualityParameter,pale_yellow_fluffy,appearance
+COMPLEX_CAKE_001/BATTER_PREPARATION/CREAMING_PROCESS/TEXTURE_EVALUATION,3,TEXTURE_EVALUATION,Texture Quality Check,VOLUME_INCREASE,Expected volume increase,QualityParameter,50,percent
+COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION,2,EGG_INCORPORATION,Egg Addition Process,EGG_ADDITION_SPEED,Mixer speed during egg addition,ProcessParameter,3,speed_setting
+COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION,2,EGG_INCORPORATION,Egg Addition Process,MIX_TIME_PER_EGG,Mixing time after each egg,ProcessParameter,45,seconds
+COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION/SINGLE_EGG_ADDITION,3,SINGLE_EGG_ADDITION,Single Egg Addition Procedure,EGG_TEMPERATURE,Egg temperature before addition,ProcessParameter,70,F
+COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION/SINGLE_EGG_ADDITION,3,SINGLE_EGG_ADDITION,Single Egg Addition Procedure,INCORPORATION_TIME,Time to fully incorporate egg,ProcessParameter,45,seconds
+COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION/SINGLE_EGG_ADDITION,3,SINGLE_EGG_ADDITION,Single Egg Addition Procedure,EGG_TEMPERATURE,Egg temperature before addition,ProcessParameter,70,F
+COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION/SINGLE_EGG_ADDITION,3,SINGLE_EGG_ADDITION,Single Egg Addition Procedure,INCORPORATION_TIME,Time to fully incorporate egg,ProcessParameter,45,seconds
+COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION/SINGLE_EGG_ADDITION,3,SINGLE_EGG_ADDITION,Single Egg Addition Procedure,EGG_TEMPERATURE,Egg temperature before addition,ProcessParameter,70,F
+COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION/SINGLE_EGG_ADDITION,3,SINGLE_EGG_ADDITION,Single Egg Addition Procedure,INCORPORATION_TIME,Time to fully incorporate egg,ProcessParameter,45,seconds
+COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION/SINGLE_EGG_ADDITION,3,SINGLE_EGG_ADDITION,Single Egg Addition Procedure,EGG_TEMPERATURE,Egg temperature before addition,ProcessParameter,70,F
+COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION/SINGLE_EGG_ADDITION,3,SINGLE_EGG_ADDITION,Single Egg Addition Procedure,INCORPORATION_TIME,Time to fully incorporate egg,ProcessParameter,45,seconds
+COMPLEX_CAKE_001/BATTER_PREPARATION/ALTERNATING_ADDITION,2,ALTERNATING_ADDITION,Alternating Dry and Wet Addition,ALTERNATING_SPEED,Mixer speed for alternating additions,ProcessParameter,2,speed_setting
+COMPLEX_CAKE_001/BATTER_PREPARATION/ALTERNATING_ADDITION,2,ALTERNATING_ADDITION,Alternating Dry and Wet Addition,MIX_TIME_BETWEEN,Mix time between additions,ProcessParameter,20,seconds
+COMPLEX_CAKE_001/BAKING_PHASE,1,BAKING_PHASE,Baking Phase,OVEN_TEMP,Baking temperature,ProcessParameter,350,F
+COMPLEX_CAKE_001/BAKING_PHASE,1,BAKING_PHASE,Baking Phase,BAKE_TIME,Total baking time,ProcessParameter,25,minutes
+COMPLEX_CAKE_001/BAKING_PHASE/OVEN_PREHEATING,2,OVEN_PREHEATING,Oven Preheating Process,PREHEAT_TIME,Time to fully preheat oven,ProcessParameter,15,minutes
+COMPLEX_CAKE_001/BAKING_PHASE/LAYER_BAKING,2,LAYER_BAKING,Layer Baking Process,ROTATION_TIME,When to rotate pans,ProcessParameter,12,minutes
+COMPLEX_CAKE_001/BAKING_PHASE/LAYER_BAKING,2,LAYER_BAKING,Layer Baking Process,TEST_START_TIME,When to start doneness testing,ProcessParameter,20,minutes
+COMPLEX_CAKE_001/BAKING_PHASE/LAYER_BAKING/DONENESS_TESTING,3,DONENESS_TESTING,Doneness Testing Procedure,TEST_CRITERIA,What to look for in doneness test,QualityParameter,clean_toothpick_springs_back,test_result
+COMPLEX_CAKE_001/BAKING_PHASE/LAYER_BAKING/DONENESS_TESTING,3,DONENESS_TESTING,Doneness Testing Procedure,RETEST_INTERVAL,How often to retest if not done,ProcessParameter,2,minutes

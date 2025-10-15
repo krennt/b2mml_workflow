@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B2MML Recipe Examples - Database Schema Education</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            font-weight: 300;
+        }
+        .header p {
+            margin: 10px 0 0 0;
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        .progression {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .progression h2 {
+            color: #667eea;
+            margin-top: 0;
+        }
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .example-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-left: 5px solid #667eea;
+        }
+        .example-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        }
+        .example-card h3 {
+            color: #333;
+            margin-top: 0;
+            font-size: 1.3em;
+        }
+        .example-id {
+            background: #667eea;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+        .complexity-level {
+            background: #f0f0f0;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            color: #666;
+            display: inline-block;
+            margin-left: 10px;
+        }
+        .level-1 { background: #e8f5e8; color: #2d5a2d; }
+        .level-2 { background: #fff3cd; color: #856404; }
+        .level-3 { background: #d1ecf1; color: #0c5460; }
+        .level-4 { background: #f8d7da; color: #721c24; }
+        .level-5 { background: #e2e3e5; color: #383d41; }
+
+        .description {
+            margin: 15px 0;
+            color: #555;
+            line-height: 1.5;
+        }
+        .features {
+            margin: 15px 0;
+        }
+        .features h4 {
+            color: #667eea;
+            margin: 0 0 8px 0;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .feature-list li {
+            padding: 2px 0;
+            font-size: 0.9em;
+            color: #666;
+        }
+        .feature-list li::before {
+            content: "✓ ";
+            color: #667eea;
+            font-weight: bold;
+        }
+        .actions {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-block;
+            padding: 8px 16px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 0.9em;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+        }
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #5a67d8;
+        }
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #4a5568;
+        }
+        .btn-secondary:hover {
+            background: #cbd5e0;
+        }
+        .stats {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .stats h2 {
+            color: #667eea;
+            margin-top: 0;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        .stat-item {
+            text-align: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+            display: block;
+        }
+        .stat-label {
+            color: #666;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>B2MML Recipe Examples</h1>
+        <p>Interactive Database Schema Education Framework</p>
+    </div>
+
+    <div class="progression">
+        <h2>📚 Learning Progression</h2>
+        <p>These examples demonstrate B2MML/BatchML database schema concepts with increasing complexity, from basic flat structures to enterprise-scale hierarchical manufacturing processes. Each example includes both XML and JSON formats, comprehensive database tables, and interactive HTML reports.</p>
+    </div>
+
+    <div class="examples-grid">
+        <div class="example-card">
+            <h3>
+                <span class="example-id">01</span>
+                Basic Coffee Recipe
+                <span class="complexity-level level-1">Level 1 - Beginner</span>
+            </h3>
+            <div class="description">
+                Demonstrates fundamental B2MML structure with flat hierarchy (single level), basic parameters, and simple sequential process steps. This minimal complexity example illustrates core database schema concepts: unified parameters table, equipment requirements, and linear process transitions without nesting.
+            </div>
+            <div class="features">
+                <h4>Key Concepts</h4>
+                <ul class="feature-list">
+                    <li>Flat hierarchy structure</li>
+                    <li>Basic parameter handling</li>
+                    <li>Simple equipment requirements</li>
+                    <li>Linear process transitions</li>
+                    <li>Fundamental database normalization</li>
+                </ul>
+            </div>
+            <div class="actions">
+                <a href="01_basic_coffee_simple/recipe_analysis.html" class="btn btn-primary">View Analysis</a>
+                <a href="01_basic_coffee_simple/README.md" class="btn btn-secondary">Documentation</a>
+                <a href="01_basic_coffee_simple/input.xml" class="btn btn-secondary">XML</a>
+                <a href="01_basic_coffee_simple/input.json" class="btn btn-secondary">JSON</a>
+            </div>
+        </div>
+
+        <div class="example-card">
+            <h3>
+                <span class="example-id">01b</span>
+                Coffee with Material Library
+                <span class="complexity-level level-2">Level 2 - Intermediate</span>
+            </h3>
+            <div class="description">
+                Demonstrates advanced B2MML database normalization with MaterialReference parameters, complete material lifecycle (Raw→Intermediate→Finished/Waste), and comprehensive process flow tracking. This example illustrates how to properly separate material definitions from process parameters and track material transformations through manufacturing steps.
+            </div>
+            <div class="features">
+                <h4>Key Concepts</h4>
+                <ul class="feature-list">
+                    <li>Material Definition Library</li>
+                    <li>MaterialReference parameters</li>
+                    <li>Process flow tracking (inputs/outputs)</li>
+                    <li>Material lifecycle management</li>
+                    <li>Database normalization principles</li>
+                </ul>
+            </div>
+            <div class="actions">
+                <a href="01b_coffee_with_materials_library/recipe_analysis.html" class="btn btn-primary">View Analysis</a>
+                <a href="01b_coffee_with_materials_library/README.md" class="btn btn-secondary">Documentation</a>
+                <a href="01b_coffee_with_materials_library/input.xml" class="btn btn-secondary">XML</a>
+                <a href="01b_coffee_with_materials_library/input.json" class="btn btn-secondary">JSON</a>
+            </div>
+        </div>
+
+        <div class="example-card">
+            <h3>
+                <span class="example-id">02</span>
+                Intermediate Cake Recipe
+                <span class="complexity-level level-3">Level 3 - Intermediate+</span>
+            </h3>
+            <div class="description">
+                Demonstrates 2-level hierarchical structure with nested RecipeElements and distributed parameters across hierarchy levels. This example illustrates advanced database concepts: parameter scope distribution (Master vs Element.Level1), hierarchical recipe elements catalog, and parent-child relationships through path columns for moderate complexity manufacturing processes.
+            </div>
+            <div class="features">
+                <h4>Key Concepts</h4>
+                <ul class="feature-list">
+                    <li>2-level hierarchical nesting</li>
+                    <li>Distributed parameter scopes</li>
+                    <li>Recipe elements catalog</li>
+                    <li>Parent-child relationships</li>
+                    <li>Path-based navigation</li>
+                </ul>
+            </div>
+            <div class="actions">
+                <a href="02_intermediate_cake_hierarchical/recipe_analysis.html" class="btn btn-primary">View Analysis</a>
+                <a href="02_intermediate_cake_hierarchical/README.md" class="btn btn-secondary">Documentation</a>
+                <a href="02_intermediate_cake_hierarchical/input.xml" class="btn btn-secondary">XML</a>
+                <a href="02_intermediate_cake_hierarchical/input.json" class="btn btn-secondary">JSON</a>
+            </div>
+        </div>
+
+        <div class="example-card">
+            <h3>
+                <span class="example-id">02b</span>
+                Complex Layer Cake
+                <span class="complexity-level level-4">Level 4 - Advanced</span>
+            </h3>
+            <div class="description">
+                Demonstrates deep 4-level hierarchical nesting with substep parameters distributed across multiple hierarchy levels (Master→Phase→Process→Operation). This advanced example illustrates complex database schema concepts: multi-level parameter scope distribution (Element.Level1/2/3), recursive RecipeElement structures, and comprehensive parameter traceability through deep manufacturing hierarchy trees.
+            </div>
+            <div class="features">
+                <h4>Key Concepts</h4>
+                <ul class="feature-list">
+                    <li>4-level deep hierarchical nesting</li>
+                    <li>Multi-level parameter distribution</li>
+                    <li>Recursive RecipeElement structures</li>
+                    <li>Complex parameter traceability</li>
+                    <li>Phase→Process→Operation flow</li>
+                </ul>
+            </div>
+            <div class="actions">
+                <a href="02b_complex_cake_deep_nesting/recipe_analysis.html" class="btn btn-primary">View Analysis</a>
+                <a href="02b_complex_cake_deep_nesting/README.md" class="btn btn-secondary">Documentation</a>
+                <a href="02b_complex_cake_deep_nesting/input.xml" class="btn btn-secondary">XML</a>
+                <a href="02b_complex_cake_deep_nesting/input.json" class="btn btn-secondary">JSON</a>
+            </div>
+        </div>
+
+        <div class="example-card">
+            <h3>
+                <span class="example-id">03</span>
+                Pharmaceutical Manufacturing
+                <span class="complexity-level level-5">Level 5 - Enterprise</span>
+            </h3>
+            <div class="description">
+                Demonstrates real-world industrial complexity with extensive hierarchical nesting (4+ levels deep), comprehensive equipment requirements, and intricate process flow networks. This enterprise-scale example illustrates production-grade database schema concepts: massive parameter distribution across deep hierarchy trees, complex equipment mapping, extensive transition networks, and comprehensive process traceability typical in regulated pharmaceutical manufacturing environments.
+            </div>
+            <div class="features">
+                <h4>Key Concepts</h4>
+                <ul class="feature-list">
+                    <li>Enterprise-scale complexity</li>
+                    <li>Extensive hierarchical nesting</li>
+                    <li>Complex equipment mapping</li>
+                    <li>Intricate transition networks</li>
+                    <li>Regulatory compliance patterns</li>
+                </ul>
+            </div>
+            <div class="actions">
+                <a href="03_advanced_pharmaceutical_complex/recipe_analysis.html" class="btn btn-primary">View Analysis</a>
+                <a href="03_advanced_pharmaceutical_complex/README.md" class="btn btn-secondary">Documentation</a>
+                <a href="03_advanced_pharmaceutical_complex/input.xml" class="btn btn-secondary">XML</a>
+                <a href="03_advanced_pharmaceutical_complex/input.json" class="btn btn-secondary">JSON</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="stats">
+        <h2>📊 Framework Overview</h2>
+        <div class="stats-grid">
+            <div class="stat-item">
+                <span class="stat-number">5</span>
+                <span class="stat-label">Examples</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">10</span>
+                <span class="stat-label">Input Formats</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">45+</span>
+                <span class="stat-label">Database Tables</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">5</span>
+                <span class="stat-label">HTML Reports</span>
+            </div>
+        </div>
+
+        <h3>🎯 Learning Objectives</h3>
+        <ul>
+            <li><strong>Database Normalization</strong> - Learn to separate concerns and avoid data duplication</li>
+            <li><strong>Hierarchical Data Modeling</strong> - Master complex nested structure representation</li>
+            <li><strong>Parameter Scope Management</strong> - Understand distributed parameter architectures</li>
+            <li><strong>Process Flow Tracking</strong> - Implement material transformation chains</li>
+            <li><strong>Manufacturing Standards</strong> - Apply ISA-88 and B2MML/BatchML patterns</li>
+        </ul>
+
+        <h3>🛠️ Technical Implementation</h3>
+        <p>All examples are generated using the <code>b2mml_recipe_to_tables_nested.py</code> analysis tool, which converts hierarchical B2MML/BatchML recipes into normalized relational database structures. Each example includes:</p>
+        <ul>
+            <li>Comprehensive CSV tables for database import</li>
+            <li>Interactive HTML reports with schema insights</li>
+            <li>Both XML and JSON input formats</li>
+            <li>Detailed documentation and usage examples</li>
+        </ul>
+    </div>
+</body>
+</html>

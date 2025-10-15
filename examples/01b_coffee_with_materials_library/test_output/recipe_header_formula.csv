@@ -1,0 +1,5 @@
+Section,MasterRecipe.ID,Description,Parameter.ID,Parameter.Description,Parameter.Type,Parameter.QuantityString,Parameter.UnitOfMeasure,Parameter.Scope,Parameter.ElementPath,Parameter.ElementID
+Header,COFFEE_MATERIALS_001,Coffee Recipe with Materials Library,,,,,,,,
+Formula.Parameter,COFFEE_MATERIALS_001,Coffee Recipe with Materials Library,COFFEE_GROUNDS,Ground coffee beans,MaterialReference,2,tablespoons,Master,COFFEE_MATERIALS_001,COFFEE_MATERIALS_001
+Formula.Parameter,COFFEE_MATERIALS_001,Coffee Recipe with Materials Library,WATER,Filtered water,MaterialReference,8,ounces,Master,COFFEE_MATERIALS_001,COFFEE_MATERIALS_001
+Formula.Parameter,COFFEE_MATERIALS_001,Coffee Recipe with Materials Library,BREW_TEMP,Water heating temperature,ProcessParameter,200,F,Master,COFFEE_MATERIALS_001,COFFEE_MATERIALS_001

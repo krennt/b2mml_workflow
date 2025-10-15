@@ -2,7 +2,7 @@
 <BatchML xmlns="http://www.mesa.org/xml/B2MML-V0600" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <MasterRecipe>
     <ID>DEMO_CAKE_001</ID>
-    <Description>Demonstration Cake Recipe for Database Schema Education</Description>
+    <Description>Intermediate Cake Recipe with 2-Level Hierarchy</Description>
 
     <Formula>
       <Parameter>

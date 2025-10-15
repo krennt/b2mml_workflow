@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B2MML Recipe Analysis: COFFEE_MATERIALS_001</title>
+
+    <style>
+        /* Modern CSS Reset */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.5em;
+        }
+
+        .header .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+            margin: 0;
+        }
+
+        /* Navigation */
+        .nav-section {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .nav-links a {
+            color: #667eea;
+            text-decoration: none;
+            padding: 8px 16px;
+            border: 1px solid #667eea;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        /* Content Sections */
+        .content-section {
+            background: white;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .content-section h2 {
+            margin: 0;
+            padding: 20px 25px 10px 25px;
+            color: #2c3e50;
+            font-size: 1.4em;
+            border-bottom: 2px solid #ecf0f1;
+        }
+
+        .content-section h3 {
+            margin: 0;
+            padding: 20px 25px 10px 25px;
+            color: #2c3e50;
+            font-size: 1.4em;
+            border-bottom: 2px solid #ecf0f1;
+        }
+
+        .section-content {
+            padding: 25px;
+        }
+
+        /* Meta Information */
+        .meta-info {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .meta-item {
+            padding: 10px;
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            border-radius: 4px;
+        }
+
+        .meta-item strong {
+            display: block;
+            color: #495057;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+
+        .meta-item span {
+            font-size: 1.1em;
+            color: #212529;
+        }
+
+        /* Tables */
+        .table-container {
+            overflow-x: auto;
+            padding: 0 25px 25px 25px;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9em;
+        }
+
+        .data-table th {
+            background: #34495e;
+            color: white;
+            padding: 12px 8px;
+            text-align: left;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .data-table td {
+            padding: 8px;
+            border-bottom: 1px solid #ecf0f1;
+            vertical-align: top;
+        }
+
+        .data-table tr.even {
+            background: #f8f9fa;
+        }
+
+        .data-table tr:hover {
+            background: #e3f2fd;
+        }
+
+        .no-data {
+            text-align: center;
+            color: #6c757d;
+            font-style: italic;
+            padding: 20px;
+        }
+
+        /* Utility Classes */
+        .text-center { text-align: center; }
+        .text-muted { color: #6c757d; }
+        .mb-20 { margin-bottom: 20px; }
+        .mt-20 { margin-top: 20px; }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            body { padding: 10px; }
+            .header h1 { font-size: 2em; }
+            .nav-links { flex-direction: column; }
+            .meta-grid { grid-template-columns: 1fr; }
+        }
+
+/* Schema Insights */
+.schema-insights {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.schema-insights h2 {
+    color: #2c3e50;
+    margin-top: 0;
+}
+
+.insight-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.insight-card {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 6px;
+    border-left: 4px solid #28a745;
+}
+
+.insight-card h4 {
+    margin: 0 0 10px 0;
+    color: #495057;
+}
+
+.insight-card p {
+    margin: 0;
+    color: #6c757d;
+    font-size: 0.9em;
+}
+
+/* Structure Explanation */
+.structure-explanation {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    border-left: 5px solid #28a745;
+}
+
+.structure-explanation h3 {
+    color: #2c3e50;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.structure-explanation p {
+    margin-bottom: 20px;
+    line-height: 1.7;
+}
+
+.complexity-metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.metric {
+    background: #f8f9fa;
+    padding: 12px;
+    border-radius: 6px;
+    border-left: 3px solid #667eea;
+}
+
+/* Database Diagram */
+.database-diagram {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.mermaid-container {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.diagram-controls {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.legend-compact {
+    display: inline-flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.legend-dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 6px;
+}
+
+.legend-dot.recipe { background-color: #667eea; }
+.legend-dot.process { background-color: #764ba2; }
+.legend-dot.material { background-color: #28a745; }
+.legend-dot.flow { background-color: #ffc107; }
+
+.diagram-insights {
+    margin-top: 20px;
+}
+
+.insight-item {
+    background: #f8f9fa;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+    border-left: 3px solid #17a2b8;
+}
+
+.table-summary {
+    padding: 0 25px 15px 25px;
+    margin: 0;
+    color: #6c757d;
+    font-size: 0.9em;
+}
+    </style>
+
+<!-- Mermaid.js for database diagrams -->
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>
+    mermaid.initialize({
+        startOnLoad: true,
+        theme: 'default',
+        themeVariables: {
+            primaryColor: '#667eea',
+            primaryTextColor: '#2c3e50',
+            primaryBorderColor: '#495057',
+            lineColor: '#6c757d'
+        }
+    });
+</script>
+</head>
+<body>
+    <div class="header">
+        <h1>B2MML Recipe Analysis</h1>
+        <p class="subtitle">input - COFFEE_MATERIALS_001</p>
+    </div>
+
+<div class="nav-section">
+    <h3>Quick Navigation</h3>
+    <div class="nav-links">
+        <a href="#summary">Summary</a>
+        <a href="#database-diagram">Database Schema</a>
+        <a href="#recipe_header_formula">Recipe Header &amp; Formula</a>
+        <a href="#recipe_elements">Recipe Elements</a>
+        <a href="#recipe_steps">Process Steps</a>
+        <a href="#recipe_transitions">Process Transitions</a>
+        <a href="#material_definitions">Material Definitions</a>
+        <a href="#material_properties">Material Properties</a>
+        <a href="#process_inputs">Process Inputs</a>
+        <a href="#process_outputs">Process Outputs</a>
+    </div>
+</div>
+
+<!-- Analysis Summary -->
+<div id="summary" class="meta-info">
+    <h2>📊 Analysis Summary</h2>
+    <div class="meta-grid">
+        <div class="meta-item">
+            <strong>Generated</strong>
+            <span>2025-10-13 21:33:52</span>
+        </div>
+        <div class="meta-item">
+            <strong>Tool Version</strong>
+            <span>B2MML Analyzer (Modular)</span>
+        </div>
+        <div class="meta-item">
+            <strong>Recipe ID</strong>
+            <span>COFFEE_MATERIALS_001</span>
+        </div>
+        <div class="meta-item">
+            <strong>Active Tables</strong>
+            <span>8</span>
+        </div>
+        <div class="meta-item">
+            <strong>Total Rows</strong>
+            <span>38</span>
+        </div>
+        <div class="meta-item">
+            <strong>Example Type</strong>
+            <span>input</span>
+        </div>
+    </div>
+</div>
+
+<!-- Database Diagram -->
+<div id="database-diagram">
+    
+    <div class="database-diagram" id="database-diagram">
+        <h2>📊 Database Relationship Diagram</h2>
+        <p>Entity-Relationship Diagram showing the normalized database schema generated from this B2MML recipe.</p>
+
+        <div class="diagram-controls">
+            <div class="legend-compact">
+                <span><span class="legend-dot recipe"></span>Recipe Structure</span>
+                <span><span class="legend-dot process"></span>Process Flow</span>
+                <span><span class="legend-dot material"></span>Materials</span>
+                <span><span class="legend-dot flow"></span>Material Flow</span>
+            </div>
+        </div>
+
+        <div class="mermaid-container">
+            <div class="mermaid" id="database-erd">
+erDiagram
+
+    RecipeHeaderFormula {
+        string Section
+        string MasterRecipe_ID
+        string Description
+        string Parameter_ID
+        string Parameter_Description
+    }
+
+    RecipeElements {
+        string recipe_path PK
+        string level
+        string RecipeElement_ID
+        string RecipeElement_Name
+        string RecipeElement_Description
+    }
+
+    RecipeSteps {
+        string recipe_path FK
+        string parent_path
+        string level
+        string Step_ID
+        string Step_Name
+    }
+
+    RecipeTransitions {
+        string recipe_path
+        string level
+        string Transition_ID
+        string FromID FK
+        string ToID FK
+    }
+
+    MaterialDefinitions {
+        string MaterialDefinition_ID
+        string MaterialDefinition_Name
+        string MaterialDefinition_Description
+        string MaterialDefinition_Type
+        string StorageRequirements_Temperature
+    }
+
+    MaterialProperties {
+        string MaterialDefinition_ID
+        string Property_ID
+        string Property_Description
+        string Property_Value
+        string Property_UnitOfMeasure
+    }
+
+    ProcessInputs {
+        string recipe_path
+        string level
+        string Step_ID
+        string Step_Name
+        string MaterialDefinition_ID
+    }
+
+    ProcessOutputs {
+        string recipe_path
+        string level
+        string Step_ID
+        string Step_Name
+        string MaterialDefinition_ID
+    }
+
+    RecipeElements ||--o{ RecipeHeaderFormula : defines
+
+    RecipeElements ||--o{ ProcessSteps : includes
+
+    ProcessSteps ||--o{ ProcessTransitions : flows_to
+
+    MaterialDefinitions ||--o{ MaterialProperties : has
+
+    MaterialDefinitions ||--o{ ProcessInputs : supplies
+
+    MaterialDefinitions ||--o{ ProcessOutputs : produces
+
+    ProcessSteps ||--o{ ProcessInputs : consumes
+
+    ProcessSteps ||--o{ ProcessOutputs : generates
+
+            </div>
+        </div>
+
+        <div class="diagram-insights">
+            <div class="insight-item">
+                <strong>Schema Relationships:</strong> Foreign key relationships show how tables connect to maintain data integrity.
+            </div>
+            <div class="insight-item">
+                <strong>Entity Design:</strong> Each table is normalized to eliminate redundancy and improve data consistency.
+            </div>
+            <div class="insight-item">
+                <strong>Process Flow:</strong> Material definitions flow through process steps to create inputs and outputs.
+            </div>
+        </div>
+    </div>
+    
+</div>
+
+<!-- Structure Explanation -->
+
+<!-- Data Tables -->
+<div id="recipe_header_formula" class="content-section">
+    <h3>Recipe Header &amp; Formula</h3>
+    <p class="table-summary">4 rows |
+Primary Keys: MasterRecipe_ID | Foreign Keys: Parameter_ElementID    </p>
+
+    <div class="table-container">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Section</th>
+                    <th>MasterRecipe.ID</th>
+                    <th>Description</th>
+                    <th>Parameter.ID</th>
+                    <th>Parameter.Description</th>
+                    <th>Parameter.Type</th>
+                    <th>Parameter.QuantityString</th>
+                    <th>Parameter.UnitOfMeasure</th>
+                    <th>Parameter.Scope</th>
+                    <th>Parameter.ElementPath</th>
+                    <th>Parameter.ElementID</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="even">
+                    <td>Header</td>
+                    <td>COFFEE_MATERIALS_001</td>
+                    <td>Coffee Recipe with Materials Library</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr class="odd">
+                    <td>Formula.Parameter</td>
+                    <td>COFFEE_MATERIALS_001</td>
+                    <td>Coffee Recipe with Materials Library</td>
+                    <td>COFFEE_GROUNDS</td>
+                    <td>Ground coffee beans</td>
+                    <td>MaterialReference</td>
+                    <td>2</td>
+                    <td>tablespoons</td>
+                    <td>Master</td>
+                    <td>COFFEE_MATERIALS_001</td>
+                    <td>COFFEE_MATERIALS_001</td>
+                </tr>
+                <tr class="even">
+                    <td>Formula.Parameter</td>
+                    <td>COFFEE_MATERIALS_001</td>
+                    <td>Coffee Recipe with Materials Library</td>
+                    <td>WATER</td>
+                    <td>Filtered water</td>
+                    <td>MaterialReference</td>
+                    <td>8</td>
+                    <td>ounces</td>
+                    <td>Master</td>
+                    <td>COFFEE_MATERIALS_001</td>
+                    <td>COFFEE_MATERIALS_001</td>
+                </tr>
+                <tr class="odd">
+                    <td>Formula.Parameter</td>
+                    <td>COFFEE_MATERIALS_001</td>
+                    <td>Coffee Recipe with Materials Library</td>
+                    <td>BREW_TEMP</td>
+                    <td>Water heating temperature</td>
+                    <td>ProcessParameter</td>
+                    <td>200</td>
+                    <td>F</td>
+                    <td>Master</td>
+                    <td>COFFEE_MATERIALS_001</td>
+                    <td>COFFEE_MATERIALS_001</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+<div id="recipe_elements" class="content-section">
+    <h3>Recipe Elements</h3>
+    <p class="table-summary">1 rows |
+Primary Keys: recipe_path    </p>
+
+    <div class="table-container">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>recipe_path</th>
+                    <th>level</th>
+                    <th>RecipeElement.ID</th>
+                    <th>RecipeElement.Name</th>
+                    <th>RecipeElement.Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="even">
+                    <td>COFFEE_MATERIALS_001</td>
+                    <td>0</td>
+                    <td>COFFEE_MATERIALS_001</td>
+                    <td>MasterRecipeRoot</td>
+                    <td>Coffee Recipe with Materials Library</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+<div id="recipe_steps" class="content-section">
+    <h3>Process Steps</h3>
+    <p class="table-summary">4 rows |
+Primary Keys: Step_ID | Foreign Keys: recipe_path    </p>
+
+    <div class="table-container">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>recipe_path</th>
+                    <th>parent_path</th>
+                    <th>level</th>
+                    <th>Step.ID</th>
+                    <th>Step.Name</th>
+                    <th>Step.RecipeElementID.ref</th>
+                    <th>EquipmentRequirement.EquipmentID</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="even">
+                    <td>COFFEE_MATERIALS_001</td>
+                    <td></td>
+                    <td>0</td>
+                    <td>HEAT_WATER</td>
+                    <td>Heat Water to Brewing Temperature</td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr class="odd">
+                    <td>COFFEE_MATERIALS_001</td>
+                    <td></td>
+                    <td>0</td>
+                    <td>ADD_GROUNDS</td>
+                    <td>Add Coffee Grounds to Maker</td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr class="even">
+                    <td>COFFEE_MATERIALS_001</td>
+                    <td></td>
+                    <td>0</td>
+                    <td>POUR_WATER</td>
+                    <td>Pour Hot Water Over Grounds</td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr class="odd">
+                    <td>COFFEE_MATERIALS_001</td>
+                    <td></td>
+                    <td>0</td>
+                    <td>BREW</td>
+                    <td>Extract Coffee Through Brewing</td>
+                    <td></td>
+                    <td></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+<div id="recipe_transitions" class="content-section">
+    <h3>Process Transitions</h3>
+    <p class="table-summary">3 rows |
+Primary Keys: Transition_ID | Foreign Keys: FromID, ToID    </p>
+
+    <div class="table-container">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>recipe_path</th>
+                    <th>level</th>
+                    <th>Transition.ID</th>
+                    <th>FromID</th>
+                    <th>ToID</th>
+                    <th>From.path_hint</th>
+                    <th>To.path_hint</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="even">
+                    <td>COFFEE_MATERIALS_001</td>
+                    <td>0</td>
+                    <td>HEAT_TO_GROUNDS</td>
+                    <td>HEAT_WATER</td>
+                    <td>ADD_GROUNDS</td>
+                    <td>COFFEE_MATERIALS_001/HEAT_WATER</td>
+                    <td>COFFEE_MATERIALS_001/ADD_GROUNDS</td>
+                </tr>
+                <tr class="odd">
+                    <td>COFFEE_MATERIALS_001</td>
+                    <td>0</td>
+                    <td>GROUNDS_TO_POUR</td>
+                    <td>ADD_GROUNDS</td>
+                    <td>POUR_WATER</td>
+                    <td>COFFEE_MATERIALS_001/ADD_GROUNDS</td>
+                    <td>COFFEE_MATERIALS_001/POUR_WATER</td>
+                </tr>
+                <tr class="even">
+                    <td>COFFEE_MATERIALS_001</td>
+                    <td>0</td>
+                    <td>POUR_TO_BREW</td>
+                    <td>POUR_WATER</td>
+                    <td>BREW</td>
+                    <td>COFFEE_MATERIALS_001/POUR_WATER</td>
+                    <td>COFFEE_MATERIALS_001/BREW</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+<div id="material_definitions" class="content-section">
+    <h3>Material Definitions</h3>
+    <p class="table-summary">6 rows |
+Primary Keys: MaterialDefinition_ID    </p>
+
+    <div class="table-container">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>MaterialDefinition.ID</th>
+                    <th>MaterialDefinition.Name</th>
+                    <th>MaterialDefinition.Description</th>
+                    <th>MaterialDefinition.Type</th>
+                    <th>StorageRequirements.Temperature</th>
+                    <th>StorageRequirements.Humidity</th>
+                    <th>StorageRequirements.Container</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="even">
+                    <td>MAT_COFFEE_GROUNDS</td>
+                    <td>Arabica Coffee Grounds</td>
+                    <td>Premium ground coffee beans, medium roast</td>
+                    <td>RawMaterial</td>
+                    <td>Room Temperature</td>
+                    <td>Low</td>
+                    <td>Airtight</td>
+                </tr>
+                <tr class="odd">
+                    <td>MAT_WATER</td>
+                    <td>Filtered Water</td>
+                    <td>Clean filtered water for brewing</td>
+                    <td>RawMaterial</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr class="even">
+                    <td>MAT_HOT_WATER</td>
+                    <td>Hot Water</td>
+                    <td>Heated water at brewing temperature</td>
+                    <td>Intermediate</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr class="odd">
+                    <td>MAT_COFFEE_SLURRY</td>
+                    <td>Coffee Grounds Slurry</td>
+                    <td>Coffee grounds mixed with hot water</td>
+                    <td>Intermediate</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr class="even">
+                    <td>MAT_BREWED_COFFEE</td>
+                    <td>Brewed Coffee</td>
+                    <td>Finished coffee beverage</td>
+                    <td>FinishedGood</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr class="odd">
+                    <td>MAT_USED_GROUNDS</td>
+                    <td>Used Coffee Grounds</td>
+                    <td>Spent coffee grounds after extraction</td>
+                    <td>Waste</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+<div id="material_properties" class="content-section">
+    <h3>Material Properties</h3>
+    <p class="table-summary">10 rows |
+ | Foreign Keys: MaterialDefinition_ID    </p>
+
+    <div class="table-container">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>MaterialDefinition.ID</th>
+                    <th>Property.ID</th>
+                    <th>Property.Description</th>
+                    <th>Property.Value</th>
+                    <th>Property.UnitOfMeasure</th>
+                    <th>Property.DataType</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="even">
+                    <td>MAT_COFFEE_GROUNDS</td>
+                    <td>GRIND_SIZE</td>
+                    <td>Coffee grind size</td>
+                    <td>Medium</td>
+                    <td></td>
+                    <td>String</td>
+                </tr>
+                <tr class="odd">
+                    <td>MAT_COFFEE_GROUNDS</td>
+                    <td>ROAST_LEVEL</td>
+                    <td>Roast level</td>
+                    <td>Medium</td>
+                    <td></td>
+                    <td>String</td>
+                </tr>
+                <tr class="even">
+                    <td>MAT_COFFEE_GROUNDS</td>
+                    <td>CAFFEINE_CONTENT</td>
+                    <td>Caffeine content per tablespoon</td>
+                    <td>63</td>
+                    <td>mg</td>
+                    <td>Numeric</td>
+                </tr>
+                <tr class="odd">
+                    <td>MAT_WATER</td>
+                    <td>PURITY_LEVEL</td>
+                    <td>Water purity level</td>
+                    <td>Filtered</td>
+                    <td></td>
+                    <td>String</td>
+                </tr>
+                <tr class="even">
+                    <td>MAT_WATER</td>
+                    <td>MINERAL_CONTENT</td>
+                    <td>Total dissolved solids</td>
+                    <td>150</td>
+                    <td>ppm</td>
+                    <td>Numeric</td>
+                </tr>
+                <tr class="odd">
+                    <td>MAT_HOT_WATER</td>
+                    <td>TEMPERATURE</td>
+                    <td>Water temperature</td>
+                    <td>200</td>
+                    <td>F</td>
+                    <td>Numeric</td>
+                </tr>
+                <tr class="even">
+                    <td>MAT_COFFEE_SLURRY</td>
+                    <td>EXTRACTION_STATE</td>
+                    <td>Extraction progress</td>
+                    <td>Initial</td>
+                    <td></td>
+                    <td>String</td>
+                </tr>
+                <tr class="odd">
+                    <td>MAT_BREWED_COFFEE</td>
+                    <td>STRENGTH</td>
+                    <td>Coffee strength</td>
+                    <td>Medium</td>
+                    <td></td>
+                    <td>String</td>
+                </tr>
+                <tr class="even">
+                    <td>MAT_BREWED_COFFEE</td>
+                    <td>VOLUME</td>
+                    <td>Final volume</td>
+                    <td>8</td>
+                    <td>ounces</td>
+                    <td>Numeric</td>
+                </tr>
+                <tr class="odd">
+                    <td>MAT_USED_GROUNDS</td>
+                    <td>MOISTURE_CONTENT</td>
+                    <td>Retained moisture</td>
+                    <td>High</td>
+                    <td></td>
+                    <td>String</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+<div id="process_inputs" class="content-section">
+    <h3>Process Inputs</h3>
+    <p class="table-summary">5 rows |
+ | Foreign Keys: Step_ID, MaterialDefinition_ID    </p>
+
+    <div class="table-container">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>recipe_path</th>
+                    <th>level</th>
+                    <th>Step.ID</th>
+                    <th>Step.Name</th>
+                    <th>MaterialDefinition.ID</th>
+                    <th>Quantity</th>
+                    <th>UnitOfMeasure</th>
+                    <th>Note</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="even">
+                    <td>COFFEE_MATERIALS_001</td>
+                    <td>0</td>
+                    <td>HEAT_WATER</td>
+                    <td>Heat Water to Brewing Temperature</td>
+                    <td>MAT_WATER</td>
+                    <td>8</td>
+                    <td>ounces</td>
+                    <td></td>
+                </tr>
+                <tr class="odd">
+                    <td>COFFEE_MATERIALS_001</td>
+                    <td>0</td>
+                    <td>ADD_GROUNDS</td>
+                    <td>Add Coffee Grounds to Maker</td>
+                    <td>MAT_COFFEE_GROUNDS</td>
+                    <td>2</td>
+                    <td>tablespoons</td>
+                    <td></td>
+                </tr>
+                <tr class="even">
+                    <td>COFFEE_MATERIALS_001</td>
+                    <td>0</td>
+                    <td>POUR_WATER</td>
+                    <td>Pour Hot Water Over Grounds</td>
+                    <td>MAT_HOT_WATER</td>
+                    <td>8</td>
+                    <td>ounces</td>
+                    <td></td>
+                </tr>
+                <tr class="odd">
+                    <td>COFFEE_MATERIALS_001</td>
+                    <td>0</td>
+                    <td>POUR_WATER</td>
+                    <td>Pour Hot Water Over Grounds</td>
+                    <td>MAT_COFFEE_GROUNDS</td>
+                    <td>2</td>
+                    <td>tablespoons</td>
+                    <td>From previous step</td>
+                </tr>
+                <tr class="even">
+                    <td>COFFEE_MATERIALS_001</td>
+                    <td>0</td>
+                    <td>BREW</td>
+                    <td>Extract Coffee Through Brewing</td>
+                    <td>MAT_COFFEE_SLURRY</td>
+                    <td>1</td>
+                    <td>batch</td>
+                    <td></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+<div id="process_outputs" class="content-section">
+    <h3>Process Outputs</h3>
+    <p class="table-summary">5 rows |
+ | Foreign Keys: Step_ID, MaterialDefinition_ID    </p>
+
+    <div class="table-container">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>recipe_path</th>
+                    <th>level</th>
+                    <th>Step.ID</th>
+                    <th>Step.Name</th>
+                    <th>MaterialDefinition.ID</th>
+                    <th>Quantity</th>
+                    <th>UnitOfMeasure</th>
+                    <th>Note</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="even">
+                    <td>COFFEE_MATERIALS_001</td>
+                    <td>0</td>
+                    <td>HEAT_WATER</td>
+                    <td>Heat Water to Brewing Temperature</td>
+                    <td>MAT_HOT_WATER</td>
+                    <td>8</td>
+                    <td>ounces</td>
+                    <td></td>
+                </tr>
+                <tr class="odd">
+                    <td>COFFEE_MATERIALS_001</td>
+                    <td>0</td>
+                    <td>ADD_GROUNDS</td>
+                    <td>Add Coffee Grounds to Maker</td>
+                    <td>MAT_COFFEE_GROUNDS</td>
+                    <td>2</td>
+                    <td>tablespoons</td>
+                    <td>Grounds positioned in filter</td>
+                </tr>
+                <tr class="even">
+                    <td>COFFEE_MATERIALS_001</td>
+                    <td>0</td>
+                    <td>POUR_WATER</td>
+                    <td>Pour Hot Water Over Grounds</td>
+                    <td>MAT_COFFEE_SLURRY</td>
+                    <td>1</td>
+                    <td>batch</td>
+                    <td>Grounds saturated with hot water</td>
+                </tr>
+                <tr class="odd">
+                    <td>COFFEE_MATERIALS_001</td>
+                    <td>0</td>
+                    <td>BREW</td>
+                    <td>Extract Coffee Through Brewing</td>
+                    <td>MAT_BREWED_COFFEE</td>
+                    <td>8</td>
+                    <td>ounces</td>
+                    <td>Final coffee beverage</td>
+                </tr>
+                <tr class="even">
+                    <td>COFFEE_MATERIALS_001</td>
+                    <td>0</td>
+                    <td>BREW</td>
+                    <td>Extract Coffee Through Brewing</td>
+                    <td>MAT_USED_GROUNDS</td>
+                    <td>2</td>
+                    <td>tablespoons</td>
+                    <td>Spent grounds for disposal</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Schema Insights -->
+<div class="schema-insights">
+    <h2>🔍 Schema Insights</h2>
+    <div class="insight-grid">
+        <div class="insight-card">
+            <h4>Database Tables</h4>
+            <p>8 normalized tables generated from B2MML recipe data.</p>
+        </div>
+        <div class="insight-card">
+            <h4>Total Data Points</h4>
+            <p>38 rows of structured data extracted and normalized.</p>
+        </div>
+        <div class="insight-card">
+            <h4>Data Relationships</h4>
+            <p>8 foreign key relationships maintain data integrity.</p>
+        </div>
+    </div>
+</div>
+
+    <div class="content-section">
+        <div class="section-content text-center text-muted">
+            <p>Generated by B2MML Analyzer on 2025-10-13 21:33:52</p>
+        </div>
+    </div>
+
+</body>
+</html>

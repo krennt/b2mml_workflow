@@ -1,0 +1,16 @@
+recipe_path,level,RecipeElement.ID,RecipeElement.Name,RecipeElement.Description
+COMPLEX_CAKE_001,0,COMPLEX_CAKE_001,MasterRecipeRoot,Complex Layer Cake Recipe with 4-Level Deep Nesting
+COMPLEX_CAKE_001/BATTER_PREPARATION,1,BATTER_PREPARATION,Batter Preparation Phase,Prepare cake batter with multiple mixing stages
+COMPLEX_CAKE_001/BATTER_PREPARATION/CREAMING_PROCESS,2,CREAMING_PROCESS,Butter and Sugar Creaming,Cream butter and sugar to proper consistency
+COMPLEX_CAKE_001/BATTER_PREPARATION/CREAMING_PROCESS/INITIAL_MIXING,3,INITIAL_MIXING,Initial Mixing Phase,Start mixing at lower speed then increase
+COMPLEX_CAKE_001/BATTER_PREPARATION/CREAMING_PROCESS/TEXTURE_EVALUATION,3,TEXTURE_EVALUATION,Texture Quality Check,Evaluate if proper creaming texture is achieved
+COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION,2,EGG_INCORPORATION,Egg Addition Process,Add eggs one at a time with proper mixing
+COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION/SINGLE_EGG_ADDITION,3,SINGLE_EGG_ADDITION,Single Egg Addition Procedure,Standard procedure for adding one egg
+COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION/SINGLE_EGG_ADDITION,3,SINGLE_EGG_ADDITION,Single Egg Addition Procedure,Standard procedure for adding one egg
+COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION/SINGLE_EGG_ADDITION,3,SINGLE_EGG_ADDITION,Single Egg Addition Procedure,Standard procedure for adding one egg
+COMPLEX_CAKE_001/BATTER_PREPARATION/EGG_INCORPORATION/SINGLE_EGG_ADDITION,3,SINGLE_EGG_ADDITION,Single Egg Addition Procedure,Standard procedure for adding one egg
+COMPLEX_CAKE_001/BATTER_PREPARATION/ALTERNATING_ADDITION,2,ALTERNATING_ADDITION,Alternating Dry and Wet Addition,Add flour mixture and liquid alternately
+COMPLEX_CAKE_001/BAKING_PHASE,1,BAKING_PHASE,Baking Phase,Bake cake layers with temperature control
+COMPLEX_CAKE_001/BAKING_PHASE/OVEN_PREHEATING,2,OVEN_PREHEATING,Oven Preheating Process,Properly preheat oven to ensure even baking
+COMPLEX_CAKE_001/BAKING_PHASE/LAYER_BAKING,2,LAYER_BAKING,Layer Baking Process,Bake cake layers with doneness testing
+COMPLEX_CAKE_001/BAKING_PHASE/LAYER_BAKING/DONENESS_TESTING,3,DONENESS_TESTING,Doneness Testing Procedure,Test cake layers for proper doneness

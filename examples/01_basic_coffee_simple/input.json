@@ -1,7 +1,7 @@
 {
   "MasterRecipe": {
     "ID": "COFFEE_BASIC_001",
-    "Description": "Basic Coffee Making Recipe - Minimal Complexity Example",
+    "Description": "Basic Coffee Making Recipe - Demonstrates fundamental B2MML structure with flat hierarchy (single level), basic parameters, and simple sequential process steps. This minimal complexity example illustrates core database schema concepts: unified parameters table, equipment requirements, and linear process transitions without nesting.",
     "Formula": {
       "Parameter": [
         {

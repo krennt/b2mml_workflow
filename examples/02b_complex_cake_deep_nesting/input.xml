@@ -1,0 +1,696 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BatchML xmlns="http://www.mesa.org/xml/B2MML-V0600" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <MasterRecipe>
+    <ID>COMPLEX_CAKE_001</ID>
+    <Description>Complex Layer Cake Recipe with 4-Level Deep Nesting</Description>
+
+    <Formula>
+      <Parameter>
+        <ID>FLOUR</ID>
+        <Description>All-purpose flour</Description>
+        <ParameterType>Material</ParameterType>
+        <Value>
+          <QuantityString>3.0</QuantityString>
+          <UnitOfMeasure>cups</UnitOfMeasure>
+        </Value>
+      </Parameter>
+      <Parameter>
+        <ID>SUGAR</ID>
+        <Description>Granulated sugar</Description>
+        <ParameterType>Material</ParameterType>
+        <Value>
+          <QuantityString>2.0</QuantityString>
+          <UnitOfMeasure>cups</UnitOfMeasure>
+        </Value>
+      </Parameter>
+      <Parameter>
+        <ID>EGGS</ID>
+        <Description>Large eggs</Description>
+        <ParameterType>Material</ParameterType>
+        <Value>
+          <QuantityString>4</QuantityString>
+          <UnitOfMeasure>each</UnitOfMeasure>
+        </Value>
+      </Parameter>
+      <Parameter>
+        <ID>BUTTER</ID>
+        <Description>Unsalted butter</Description>
+        <ParameterType>Material</ParameterType>
+        <Value>
+          <QuantityString>1.0</QuantityString>
+          <UnitOfMeasure>cup</UnitOfMeasure>
+        </Value>
+      </Parameter>
+      <Parameter>
+        <ID>CHOCOLATE</ID>
+        <Description>Dark chocolate</Description>
+        <ParameterType>Material</ParameterType>
+        <Value>
+          <QuantityString>6</QuantityString>
+          <UnitOfMeasure>oz</UnitOfMeasure>
+        </Value>
+      </Parameter>
+      <Parameter>
+        <ID>CREAM</ID>
+        <Description>Heavy cream</Description>
+        <ParameterType>Material</ParameterType>
+        <Value>
+          <QuantityString>2.0</QuantityString>
+          <UnitOfMeasure>cups</UnitOfMeasure>
+        </Value>
+      </Parameter>
+    </Formula>
+
+    <RecipeElement>
+      <ID>BATTER_PREPARATION</ID>
+      <Name>Batter Preparation Phase</Name>
+      <Description>Prepare cake batter with multiple mixing stages</Description>
+
+      <ProcedureLogic>
+        <Step>
+          <ID>CREAM_BUTTER_SUGAR</ID>
+          <Name>Cream Butter and Sugar</Name>
+          <RecipeElementID>CREAMING_PROCESS</RecipeElementID>
+          <EquipmentRequirement>
+            <EquipmentID>STAND_MIXER_001</EquipmentID>
+          </EquipmentRequirement>
+        </Step>
+        <Step>
+          <ID>ADD_EGGS_GRADUALLY</ID>
+          <Name>Add Eggs Gradually</Name>
+          <RecipeElementID>EGG_INCORPORATION</RecipeElementID>
+          <EquipmentRequirement>
+            <EquipmentID>STAND_MIXER_001</EquipmentID>
+          </EquipmentRequirement>
+        </Step>
+        <Step>
+          <ID>ALTERNATE_DRY_WET</ID>
+          <Name>Alternate Dry and Wet Ingredients</Name>
+          <RecipeElementID>ALTERNATING_ADDITION</RecipeElementID>
+          <EquipmentRequirement>
+            <EquipmentID>STAND_MIXER_001</EquipmentID>
+          </EquipmentRequirement>
+        </Step>
+        <Transition>
+          <ID>CREAMING_TO_EGGS</ID>
+          <FromID>CREAM_BUTTER_SUGAR</FromID>
+          <ToID>ADD_EGGS_GRADUALLY</ToID>
+        </Transition>
+        <Transition>
+          <ID>EGGS_TO_ALTERNATING</ID>
+          <FromID>ADD_EGGS_GRADUALLY</FromID>
+          <ToID>ALTERNATE_DRY_WET</ToID>
+        </Transition>
+      </ProcedureLogic>
+
+      <RecipeElement>
+        <ID>CREAMING_PROCESS</ID>
+        <Name>Butter and Sugar Creaming</Name>
+        <Description>Cream butter and sugar to proper consistency</Description>
+
+        <Formula>
+          <Parameter>
+            <ID>CREAMING_SPEED</ID>
+            <Description>Mixer speed for creaming</Description>
+            <ParameterType>ProcessParameter</ParameterType>
+            <Value>
+              <QuantityString>4</QuantityString>
+              <UnitOfMeasure>speed_setting</UnitOfMeasure>
+            </Value>
+          </Parameter>
+          <Parameter>
+            <ID>CREAMING_TIME</ID>
+            <Description>Duration of creaming process</Description>
+            <ParameterType>ProcessParameter</ParameterType>
+            <Value>
+              <QuantityString>5</QuantityString>
+              <UnitOfMeasure>minutes</UnitOfMeasure>
+            </Value>
+          </Parameter>
+          <Parameter>
+            <ID>TARGET_TEXTURE</ID>
+            <Description>Target consistency description</Description>
+            <ParameterType>QualityParameter</ParameterType>
+            <Value>
+              <QuantityString>light_and_fluffy</QuantityString>
+              <UnitOfMeasure>texture_descriptor</UnitOfMeasure>
+            </Value>
+          </Parameter>
+        </Formula>
+
+        <ProcedureLogic>
+          <Step>
+            <ID>START_CREAMING</ID>
+            <Name>Start Creaming Process</Name>
+            <RecipeElementID>INITIAL_MIXING</RecipeElementID>
+            <EquipmentRequirement>
+              <EquipmentID>STAND_MIXER_001</EquipmentID>
+            </EquipmentRequirement>
+          </Step>
+          <Step>
+            <ID>CHECK_CONSISTENCY</ID>
+            <Name>Check Mixture Consistency</Name>
+            <RecipeElementID>TEXTURE_EVALUATION</RecipeElementID>
+            <EquipmentRequirement>
+              <EquipmentID>VISUAL_INSPECTION</EquipmentID>
+            </EquipmentRequirement>
+          </Step>
+          <Transition>
+            <ID>START_TO_CHECK</ID>
+            <FromID>START_CREAMING</FromID>
+            <ToID>CHECK_CONSISTENCY</ToID>
+          </Transition>
+        </ProcedureLogic>
+
+        <RecipeElement>
+          <ID>INITIAL_MIXING</ID>
+          <Name>Initial Mixing Phase</Name>
+          <Description>Start mixing at lower speed then increase</Description>
+
+          <Formula>
+            <Parameter>
+              <ID>INITIAL_SPEED</ID>
+              <Description>Starting mixer speed</Description>
+              <ParameterType>ProcessParameter</ParameterType>
+              <Value>
+                <QuantityString>2</QuantityString>
+                <UnitOfMeasure>speed_setting</UnitOfMeasure>
+              </Value>
+            </Parameter>
+            <Parameter>
+              <ID>RAMP_UP_TIME</ID>
+              <Description>Time to reach target speed</Description>
+              <ParameterType>ProcessParameter</ParameterType>
+              <Value>
+                <QuantityString>30</QuantityString>
+                <UnitOfMeasure>seconds</UnitOfMeasure>
+              </Value>
+            </Parameter>
+          </Formula>
+
+          <ProcedureLogic>
+            <Step>
+              <ID>LOW_SPEED_START</ID>
+              <Name>Start at Low Speed</Name>
+              <EquipmentRequirement>
+                <EquipmentID>STAND_MIXER_001</EquipmentID>
+              </EquipmentRequirement>
+            </Step>
+            <Step>
+              <ID>GRADUALLY_INCREASE</ID>
+              <Name>Gradually Increase Speed</Name>
+              <EquipmentRequirement>
+                <EquipmentID>STAND_MIXER_001</EquipmentID>
+              </EquipmentRequirement>
+            </Step>
+            <Transition>
+              <ID>START_TO_INCREASE</ID>
+              <FromID>LOW_SPEED_START</FromID>
+              <ToID>GRADUALLY_INCREASE</ToID>
+            </Transition>
+          </ProcedureLogic>
+        </RecipeElement>
+
+        <RecipeElement>
+          <ID>TEXTURE_EVALUATION</ID>
+          <Name>Texture Quality Check</Name>
+          <Description>Evaluate if proper creaming texture is achieved</Description>
+
+          <Formula>
+            <Parameter>
+              <ID>CHECK_CRITERIA</ID>
+              <Description>Visual and texture criteria</Description>
+              <ParameterType>QualityParameter</ParameterType>
+              <Value>
+                <QuantityString>pale_yellow_fluffy</QuantityString>
+                <UnitOfMeasure>appearance</UnitOfMeasure>
+              </Value>
+            </Parameter>
+            <Parameter>
+              <ID>VOLUME_INCREASE</ID>
+              <Description>Expected volume increase</Description>
+              <ParameterType>QualityParameter</ParameterType>
+              <Value>
+                <QuantityString>50</QuantityString>
+                <UnitOfMeasure>percent</UnitOfMeasure>
+              </Value>
+            </Parameter>
+          </Formula>
+
+          <ProcedureLogic>
+            <Step>
+              <ID>VISUAL_CHECK</ID>
+              <Name>Visual Inspection</Name>
+              <EquipmentRequirement>
+                <EquipmentID>VISUAL_INSPECTION</EquipmentID>
+              </EquipmentRequirement>
+            </Step>
+            <Step>
+              <ID>TEXTURE_TEST</ID>
+              <Name>Texture Feel Test</Name>
+              <EquipmentRequirement>
+                <EquipmentID>MANUAL_TEST</EquipmentID>
+              </EquipmentRequirement>
+            </Step>
+            <Transition>
+              <ID>VISUAL_TO_TEXTURE</ID>
+              <FromID>VISUAL_CHECK</FromID>
+              <ToID>TEXTURE_TEST</ToID>
+            </Transition>
+          </ProcedureLogic>
+        </RecipeElement>
+      </RecipeElement>
+
+      <RecipeElement>
+        <ID>EGG_INCORPORATION</ID>
+        <Name>Egg Addition Process</Name>
+        <Description>Add eggs one at a time with proper mixing</Description>
+
+        <Formula>
+          <Parameter>
+            <ID>EGG_ADDITION_SPEED</ID>
+            <Description>Mixer speed during egg addition</Description>
+            <ParameterType>ProcessParameter</ParameterType>
+            <Value>
+              <QuantityString>3</QuantityString>
+              <UnitOfMeasure>speed_setting</UnitOfMeasure>
+            </Value>
+          </Parameter>
+          <Parameter>
+            <ID>MIX_TIME_PER_EGG</ID>
+            <Description>Mixing time after each egg</Description>
+            <ParameterType>ProcessParameter</ParameterType>
+            <Value>
+              <QuantityString>45</QuantityString>
+              <UnitOfMeasure>seconds</UnitOfMeasure>
+            </Value>
+          </Parameter>
+        </Formula>
+
+        <ProcedureLogic>
+          <Step>
+            <ID>ADD_EGG_1</ID>
+            <Name>Add First Egg</Name>
+            <RecipeElementID>SINGLE_EGG_ADDITION</RecipeElementID>
+            <EquipmentRequirement>
+              <EquipmentID>STAND_MIXER_001</EquipmentID>
+            </EquipmentRequirement>
+          </Step>
+          <Step>
+            <ID>ADD_EGG_2</ID>
+            <Name>Add Second Egg</Name>
+            <RecipeElementID>SINGLE_EGG_ADDITION</RecipeElementID>
+            <EquipmentRequirement>
+              <EquipmentID>STAND_MIXER_001</EquipmentID>
+            </EquipmentRequirement>
+          </Step>
+          <Step>
+            <ID>ADD_EGG_3</ID>
+            <Name>Add Third Egg</Name>
+            <RecipeElementID>SINGLE_EGG_ADDITION</RecipeElementID>
+            <EquipmentRequirement>
+              <EquipmentID>STAND_MIXER_001</EquipmentID>
+            </EquipmentRequirement>
+          </Step>
+          <Step>
+            <ID>ADD_EGG_4</ID>
+            <Name>Add Fourth Egg</Name>
+            <RecipeElementID>SINGLE_EGG_ADDITION</RecipeElementID>
+            <EquipmentRequirement>
+              <EquipmentID>STAND_MIXER_001</EquipmentID>
+            </EquipmentRequirement>
+          </Step>
+          <Transition>
+            <ID>EGG1_TO_EGG2</ID>
+            <FromID>ADD_EGG_1</FromID>
+            <ToID>ADD_EGG_2</ToID>
+          </Transition>
+          <Transition>
+            <ID>EGG2_TO_EGG3</ID>
+            <FromID>ADD_EGG_2</FromID>
+            <ToID>ADD_EGG_3</ToID>
+          </Transition>
+          <Transition>
+            <ID>EGG3_TO_EGG4</ID>
+            <FromID>ADD_EGG_3</FromID>
+            <ToID>ADD_EGG_4</ToID>
+          </Transition>
+        </ProcedureLogic>
+
+        <RecipeElement>
+          <ID>SINGLE_EGG_ADDITION</ID>
+          <Name>Single Egg Addition Procedure</Name>
+          <Description>Standard procedure for adding one egg</Description>
+
+          <Formula>
+            <Parameter>
+              <ID>EGG_TEMPERATURE</ID>
+              <Description>Egg temperature before addition</Description>
+              <ParameterType>ProcessParameter</ParameterType>
+              <Value>
+                <QuantityString>70</QuantityString>
+                <UnitOfMeasure>F</UnitOfMeasure>
+              </Value>
+            </Parameter>
+            <Parameter>
+              <ID>INCORPORATION_TIME</ID>
+              <Description>Time to fully incorporate egg</Description>
+              <ParameterType>ProcessParameter</ParameterType>
+              <Value>
+                <QuantityString>45</QuantityString>
+                <UnitOfMeasure>seconds</UnitOfMeasure>
+              </Value>
+            </Parameter>
+          </Formula>
+
+          <ProcedureLogic>
+            <Step>
+              <ID>CRACK_EGG</ID>
+              <Name>Crack Egg</Name>
+              <EquipmentRequirement>
+                <EquipmentID>MIXING_BOWL</EquipmentID>
+              </EquipmentRequirement>
+            </Step>
+            <Step>
+              <ID>BLEND_THOROUGHLY</ID>
+              <Name>Blend Until Incorporated</Name>
+              <EquipmentRequirement>
+                <EquipmentID>STAND_MIXER_001</EquipmentID>
+              </EquipmentRequirement>
+            </Step>
+            <Transition>
+              <ID>CRACK_TO_BLEND</ID>
+              <FromID>CRACK_EGG</FromID>
+              <ToID>BLEND_THOROUGHLY</ToID>
+            </Transition>
+          </ProcedureLogic>
+        </RecipeElement>
+      </RecipeElement>
+
+      <RecipeElement>
+        <ID>ALTERNATING_ADDITION</ID>
+        <Name>Alternating Dry and Wet Addition</Name>
+        <Description>Add flour mixture and liquid alternately</Description>
+
+        <Formula>
+          <Parameter>
+            <ID>ALTERNATING_SPEED</ID>
+            <Description>Mixer speed for alternating additions</Description>
+            <ParameterType>ProcessParameter</ParameterType>
+            <Value>
+              <QuantityString>2</QuantityString>
+              <UnitOfMeasure>speed_setting</UnitOfMeasure>
+            </Value>
+          </Parameter>
+          <Parameter>
+            <ID>MIX_TIME_BETWEEN</ID>
+            <Description>Mix time between additions</Description>
+            <ParameterType>ProcessParameter</ParameterType>
+            <Value>
+              <QuantityString>20</QuantityString>
+              <UnitOfMeasure>seconds</UnitOfMeasure>
+            </Value>
+          </Parameter>
+        </Formula>
+
+        <ProcedureLogic>
+          <Step>
+            <ID>ADD_FLOUR_1</ID>
+            <Name>Add First Third of Flour</Name>
+            <EquipmentRequirement>
+              <EquipmentID>STAND_MIXER_001</EquipmentID>
+            </EquipmentRequirement>
+          </Step>
+          <Step>
+            <ID>ADD_MILK_1</ID>
+            <Name>Add Half of Milk</Name>
+            <EquipmentRequirement>
+              <EquipmentID>STAND_MIXER_001</EquipmentID>
+            </EquipmentRequirement>
+          </Step>
+          <Step>
+            <ID>ADD_FLOUR_2</ID>
+            <Name>Add Second Third of Flour</Name>
+            <EquipmentRequirement>
+              <EquipmentID>STAND_MIXER_001</EquipmentID>
+            </EquipmentRequirement>
+          </Step>
+          <Step>
+            <ID>ADD_MILK_2</ID>
+            <Name>Add Remaining Milk</Name>
+            <EquipmentRequirement>
+              <EquipmentID>STAND_MIXER_001</EquipmentID>
+            </EquipmentRequirement>
+          </Step>
+          <Step>
+            <ID>ADD_FLOUR_3</ID>
+            <Name>Add Final Third of Flour</Name>
+            <EquipmentRequirement>
+              <EquipmentID>STAND_MIXER_001</EquipmentID>
+            </EquipmentRequirement>
+          </Step>
+          <Transition>
+            <ID>FLOUR1_TO_MILK1</ID>
+            <FromID>ADD_FLOUR_1</FromID>
+            <ToID>ADD_MILK_1</ToID>
+          </Transition>
+          <Transition>
+            <ID>MILK1_TO_FLOUR2</ID>
+            <FromID>ADD_MILK_1</FromID>
+            <ToID>ADD_FLOUR_2</ToID>
+          </Transition>
+          <Transition>
+            <ID>FLOUR2_TO_MILK2</ID>
+            <FromID>ADD_FLOUR_2</FromID>
+            <ToID>ADD_MILK_2</ToID>
+          </Transition>
+          <Transition>
+            <ID>MILK2_TO_FLOUR3</ID>
+            <FromID>ADD_MILK_2</FromID>
+            <ToID>ADD_FLOUR_3</ToID>
+          </Transition>
+        </ProcedureLogic>
+      </RecipeElement>
+    </RecipeElement>
+
+    <RecipeElement>
+      <ID>BAKING_PHASE</ID>
+      <Name>Baking Phase</Name>
+      <Description>Bake cake layers with temperature control</Description>
+
+      <Formula>
+        <Parameter>
+          <ID>OVEN_TEMP</ID>
+          <Description>Baking temperature</Description>
+          <ParameterType>ProcessParameter</ParameterType>
+          <Value>
+            <QuantityString>350</QuantityString>
+            <UnitOfMeasure>F</UnitOfMeasure>
+          </Value>
+        </Parameter>
+        <Parameter>
+          <ID>BAKE_TIME</ID>
+          <Description>Total baking time</Description>
+          <ParameterType>ProcessParameter</ParameterType>
+          <Value>
+            <QuantityString>25</QuantityString>
+            <UnitOfMeasure>minutes</UnitOfMeasure>
+          </Value>
+        </Parameter>
+      </Formula>
+
+      <ProcedureLogic>
+        <Step>
+          <ID>PREHEAT_OVEN</ID>
+          <Name>Preheat Oven</Name>
+          <RecipeElementID>OVEN_PREHEATING</RecipeElementID>
+          <EquipmentRequirement>
+            <EquipmentID>CONVECTION_OVEN_001</EquipmentID>
+          </EquipmentRequirement>
+        </Step>
+        <Step>
+          <ID>BAKE_LAYERS</ID>
+          <Name>Bake Cake Layers</Name>
+          <RecipeElementID>LAYER_BAKING</RecipeElementID>
+          <EquipmentRequirement>
+            <EquipmentID>CONVECTION_OVEN_001</EquipmentID>
+          </EquipmentRequirement>
+        </Step>
+        <Transition>
+          <ID>PREHEAT_TO_BAKE</ID>
+          <FromID>PREHEAT_OVEN</FromID>
+          <ToID>BAKE_LAYERS</ToID>
+        </Transition>
+      </ProcedureLogic>
+
+      <RecipeElement>
+        <ID>OVEN_PREHEATING</ID>
+        <Name>Oven Preheating Process</Name>
+        <Description>Properly preheat oven to ensure even baking</Description>
+
+        <Formula>
+          <Parameter>
+            <ID>PREHEAT_TIME</ID>
+            <Description>Time to fully preheat oven</Description>
+            <ParameterType>ProcessParameter</ParameterType>
+            <Value>
+              <QuantityString>15</QuantityString>
+              <UnitOfMeasure>minutes</UnitOfMeasure>
+            </Value>
+          </Parameter>
+        </Formula>
+
+        <ProcedureLogic>
+          <Step>
+            <ID>SET_TEMPERATURE</ID>
+            <Name>Set Oven Temperature</Name>
+            <EquipmentRequirement>
+              <EquipmentID>CONVECTION_OVEN_001</EquipmentID>
+            </EquipmentRequirement>
+          </Step>
+          <Step>
+            <ID>WAIT_FOR_READY</ID>
+            <Name>Wait for Ready Signal</Name>
+            <EquipmentRequirement>
+              <EquipmentID>CONVECTION_OVEN_001</EquipmentID>
+            </EquipmentRequirement>
+          </Step>
+          <Transition>
+            <ID>SET_TO_WAIT</ID>
+            <FromID>SET_TEMPERATURE</FromID>
+            <ToID>WAIT_FOR_READY</ToID>
+          </Transition>
+        </ProcedureLogic>
+      </RecipeElement>
+
+      <RecipeElement>
+        <ID>LAYER_BAKING</ID>
+        <Name>Layer Baking Process</Name>
+        <Description>Bake cake layers with doneness testing</Description>
+
+        <Formula>
+          <Parameter>
+            <ID>ROTATION_TIME</ID>
+            <Description>When to rotate pans</Description>
+            <ParameterType>ProcessParameter</ParameterType>
+            <Value>
+              <QuantityString>12</QuantityString>
+              <UnitOfMeasure>minutes</UnitOfMeasure>
+            </Value>
+          </Parameter>
+          <Parameter>
+            <ID>TEST_START_TIME</ID>
+            <Description>When to start doneness testing</Description>
+            <ParameterType>ProcessParameter</ParameterType>
+            <Value>
+              <QuantityString>20</QuantityString>
+              <UnitOfMeasure>minutes</UnitOfMeasure>
+            </Value>
+          </Parameter>
+        </Formula>
+
+        <ProcedureLogic>
+          <Step>
+            <ID>INITIAL_BAKE</ID>
+            <Name>Initial Baking Period</Name>
+            <EquipmentRequirement>
+              <EquipmentID>CONVECTION_OVEN_001</EquipmentID>
+            </EquipmentRequirement>
+          </Step>
+          <Step>
+            <ID>ROTATE_PANS</ID>
+            <Name>Rotate Cake Pans</Name>
+            <EquipmentRequirement>
+              <EquipmentID>CONVECTION_OVEN_001</EquipmentID>
+            </EquipmentRequirement>
+          </Step>
+          <Step>
+            <ID>TEST_DONENESS</ID>
+            <Name>Test for Doneness</Name>
+            <RecipeElementID>DONENESS_TESTING</RecipeElementID>
+            <EquipmentRequirement>
+              <EquipmentID>TOOTHPICK_TESTER</EquipmentID>
+            </EquipmentRequirement>
+          </Step>
+          <Transition>
+            <ID>INITIAL_TO_ROTATE</ID>
+            <FromID>INITIAL_BAKE</FromID>
+            <ToID>ROTATE_PANS</ToID>
+          </Transition>
+          <Transition>
+            <ID>ROTATE_TO_TEST</ID>
+            <FromID>ROTATE_PANS</FromID>
+            <ToID>TEST_DONENESS</ToID>
+          </Transition>
+        </ProcedureLogic>
+
+        <RecipeElement>
+          <ID>DONENESS_TESTING</ID>
+          <Name>Doneness Testing Procedure</Name>
+          <Description>Test cake layers for proper doneness</Description>
+
+          <Formula>
+            <Parameter>
+              <ID>TEST_CRITERIA</ID>
+              <Description>What to look for in doneness test</Description>
+              <ParameterType>QualityParameter</ParameterType>
+              <Value>
+                <QuantityString>clean_toothpick_springs_back</QuantityString>
+                <UnitOfMeasure>test_result</UnitOfMeasure>
+              </Value>
+            </Parameter>
+            <Parameter>
+              <ID>RETEST_INTERVAL</ID>
+              <Description>How often to retest if not done</Description>
+              <ParameterType>ProcessParameter</ParameterType>
+              <Value>
+                <QuantityString>2</QuantityString>
+                <UnitOfMeasure>minutes</UnitOfMeasure>
+              </Value>
+            </Parameter>
+          </Formula>
+
+          <ProcedureLogic>
+            <Step>
+              <ID>TOOTHPICK_TEST</ID>
+              <Name>Insert Toothpick Test</Name>
+              <EquipmentRequirement>
+                <EquipmentID>TOOTHPICK_TESTER</EquipmentID>
+              </EquipmentRequirement>
+            </Step>
+            <Step>
+              <ID>SPRING_TEST</ID>
+              <Name>Center Spring Back Test</Name>
+              <EquipmentRequirement>
+                <EquipmentID>MANUAL_TEST</EquipmentID>
+              </EquipmentRequirement>
+            </Step>
+            <Transition>
+              <ID>TOOTHPICK_TO_SPRING</ID>
+              <FromID>TOOTHPICK_TEST</FromID>
+              <ToID>SPRING_TEST</ToID>
+            </Transition>
+          </ProcedureLogic>
+        </RecipeElement>
+      </RecipeElement>
+    </RecipeElement>
+
+    <ProcedureLogic>
+      <Step>
+        <ID>PREPARE_BATTER</ID>
+        <Name>Prepare Cake Batter</Name>
+        <RecipeElementID>BATTER_PREPARATION</RecipeElementID>
+      </Step>
+      <Step>
+        <ID>BAKE_CAKE</ID>
+        <Name>Bake Cake Layers</Name>
+        <RecipeElementID>BAKING_PHASE</RecipeElementID>
+      </Step>
+      <Transition>
+        <ID>BATTER_TO_BAKING</ID>
+        <FromID>PREPARE_BATTER</FromID>
+        <ToID>BAKE_CAKE</ToID>
+      </Transition>
+    </ProcedureLogic>
+  </MasterRecipe>
+</BatchML>
